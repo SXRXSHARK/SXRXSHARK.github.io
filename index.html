@@ -208,6 +208,27 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .pb button{position:relative;width:26px;height:26px;border:2px solid #2a2046;border-radius:7px;background:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;color:#2a2046}
 .pb button::after{content:"";position:absolute;inset:-5px -2px}
 .pb svg{width:11px;height:11px}
+/* start menu + shut down */
+.smenu{position:fixed;left:10px;bottom:64px;z-index:10001;width:230px;padding:8px;background:var(--win);color:var(--ink);border:2px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 rgba(26,14,58,.5);display:grid;gap:2px;transform-origin:bottom left;animation:pop .18s cubic-bezier(.2,.9,.3,1.2)}
+.smenu[hidden]{display:none}
+.smenu .who2{display:flex;align-items:center;gap:10px;padding:6px 8px 10px;margin-bottom:4px;border-bottom:2px dashed var(--chip)}
+.smenu .who2 i{width:36px;height:36px;border-radius:50%;background:var(--pink);border:2px solid #2a2046;display:grid;place-items:center;font:600 18px var(--px);font-style:normal;color:#2a2046}
+.smenu .who2 b{font:600 15px var(--px)}
+.smenu button{display:flex;align-items:center;gap:12px;width:100%;min-height:42px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:16px var(--px);text-align:start}
+.smenu button:hover,.smenu button:focus-visible{background:var(--chip)}
+.smenu button svg{width:22px;height:22px;flex:none}
+.start[aria-expanded=true]{background:#ff9ecb}
+.off{position:fixed;inset:0;z-index:19500;display:grid;place-items:center;align-content:center;gap:16px;text-align:center;color:#fff;background:#120c2e;opacity:0;transition:opacity .8s ease}
+.off[hidden]{display:none}
+.off.on{opacity:1}
+.off .bye{font:700 28px/1.2 Gaegu,cursive;color:#ffd3e7;margin:0;transition:opacity .6s}
+.pwr{width:92px;height:92px;border-radius:50%;border:3px solid #2a2046;background:#ffb3d4;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,179,212,.25),5px 5px 0 rgba(0,0,0,.4);opacity:0;transition:opacity .6s}
+.pwr svg{width:44px;height:44px;color:#2a2046}
+.pwr:hover{background:#ff9ecb}
+.off .hint2{font-size:15px;color:#cfc2f0;margin:0;opacity:0;transition:opacity .6s}
+.off.ready .pwr,.off.ready .hint2{opacity:1}
+.off.ready .bye{opacity:.0}
+@media(prefers-reduced-motion:reduce){.smenu{animation:none}.off,.pwr,.off .hint2,.off .bye{transition:none}}
 /* sleep mode */
 .sleep{position:fixed;inset:0;z-index:19000;display:grid;place-items:center;align-content:center;gap:6px;padding:24px;text-align:center;color:#fff;cursor:pointer;
   background:radial-gradient(circle at 80% 18%,rgba(231,220,255,.22),transparent 26%),linear-gradient(#0f0a2a,#2b1d52 60%,#4a3384);opacity:0;transition:opacity .6s ease}
@@ -440,8 +461,23 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <p class="snore">shh… sara.os is taking a little nap<small>Click, tap or press any key to wake it up</small></p>
 </div>
 
+<div class="smenu" id="smenu" role="menu" aria-label="Start menu" hidden>
+  <div class="who2" aria-hidden="true"><i>S</i><b>Sara Anurag Somani</b></div>
+  <button role="menuitem" data-sm="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.8 6.2 6.7.7-5 4.6 1.4 6.6L12 16.8 6.1 20.1l1.4-6.6-5-4.6 6.7-.7z" fill="#ffb3d4"/></svg>Welcome</button>
+  <button role="menuitem" data-sm="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="#cbb8ff"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>Lock</button>
+  <button role="menuitem" data-sm="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 3a8.5 8.5 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#e6ddff"/></svg>Sleep</button>
+  <button role="menuitem" data-sm="shutdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>Shut down</button>
+  <button role="menuitem" data-sm="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v4.8h4.8"/></svg>Restart</button>
+</div>
+
+<div class="off" id="off" role="dialog" aria-modal="true" aria-label="sara.os is shut down" hidden>
+  <p class="bye">shutting down… see you soon ✦</p>
+  <button class="pwr" id="pwr" aria-label="Turn sara.os back on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg></button>
+  <p class="hint2">sara.os is off. Press the button to turn it back on.</p>
+</div>
+
 <footer class="bar" id="bar">
-  <button class="start" id="start" aria-label="Open welcome window">
+  <button class="start" id="start" aria-label="Start menu" aria-haspopup="menu" aria-expanded="false" aria-controls="smenu">
     <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.8 6.4.7-4.8 4.3 1.4 6.2L10 14.8 4.4 18l1.4-6.2L1 7.5l6.4-.7z" fill="#fff" stroke="#2a2046" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <span>sara.os</span>
   </button>
@@ -786,7 +822,7 @@ function body(id) {
   const f = FS[id];
   if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
     <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>
-    <p class="fine" style="display:flex;gap:16px;flex-wrap:wrap"><button class="undo" data-restart>Restart sara.os</button><button class="undo" data-sleep>Put sara.os to sleep</button></p>`;
+    <p class="fine">Tip: the sara.os button at the bottom left has Lock, Sleep, Shut down and Restart.</p>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
   if (f.kind === 'licard') return liBody();
@@ -898,7 +934,28 @@ document.addEventListener('click', e => {
     if (active) { w.classList.add('min'); focusWin(null); } else openWin(t.dataset.task); return; }
   if (e.target.closest('[data-radio]')) toggleRadio();
 });
-$('#start').addEventListener('click', () => openWin('welcome'));
+const smenu = $('#smenu'), startBtn = $('#start');
+function menuOpen(on) {
+  smenu.hidden = !on; startBtn.setAttribute('aria-expanded', on);
+  if (on) smenu.querySelector('[role=menuitem]').focus();
+}
+startBtn.addEventListener('click', e => { e.stopPropagation(); menuOpen(smenu.hidden); });
+document.addEventListener('pointerdown', e => { if (!smenu.hidden && !smenu.contains(e.target) && !startBtn.contains(e.target)) menuOpen(false); });
+smenu.addEventListener('keydown', e => {
+  const items = [...smenu.querySelectorAll('[role=menuitem]')], i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+  if (e.key === 'Escape') { e.stopPropagation(); menuOpen(false); startBtn.focus(); }
+});
+smenu.addEventListener('click', e => {
+  const b = e.target.closest('[data-sm]'); if (!b) return;
+  menuOpen(false);
+  const a = b.dataset.sm;
+  if (a === 'welcome') openWin('welcome');
+  else if (a === 'sleep') sleepNow(true);
+  else if (a === 'lock') lockScreen();
+  else if (a === 'restart') restartOS();
+  else if (a === 'shutdown') shutDown();
+});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   const id = Object.keys(open).find(k => open[k].el.classList.contains('on'));
@@ -1217,6 +1274,23 @@ function poke() { clearTimeout(idleT); idleT = setTimeout(() => sleepNow(false),
 setInterval(() => { if (asleep) sclock(); }, 15000);
 document.addEventListener('click', e => { if (e.target.closest('[data-sleep]')) sleepNow(true); });
 poke();
+
+/* ---------- lock, restart, shut down ---------- */
+function lockScreen() { boot.hidden = false; boot.classList.remove('out'); toLogin(); }
+function restartOS() { for (const k of Object.keys(open)) closeWin(k); startBoot(); }
+const off = $('#off');
+function shutDown() {
+  for (const k of Object.keys(open)) closeWin(k);
+  if (radioOn) toggleRadio();
+  const f = document.querySelector('#spw-f'); if (f && SPOT.embed) f.src = 'about:blank';
+  off.hidden = false; off.classList.remove('ready');
+  requestAnimationFrame(() => requestAnimationFrame(() => off.classList.add('on')));
+  setTimeout(() => { off.classList.add('ready'); $('#pwr').focus(); }, still.matches ? 0 : 1800);
+}
+$('#pwr').addEventListener('click', () => {
+  if (SPOT.embed) $('#spw-f').src = spEmbed();
+  startBoot(); off.classList.remove('on'); setTimeout(() => { off.hidden = true; }, 400);
+});
 
 /* ---------- boot screen: once per visit ---------- */
 const boot = $('#boot'), MSG = ['waking up the moon…', 'tuning the lofi radio…', 'checking the sky over New York…', 'watering the desk plant…', 'polishing achievements…', 'almost ready…'];
