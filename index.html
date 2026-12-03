@@ -1250,26 +1250,34 @@ function sendPanel(n) {
   const fb = `<div class="ntools"><a class="mini" href="${esc(gmail(n.body))}" target="_blank" rel="noopener">Open in Gmail</a><button class="mini" data-copy-note>Copy note</button></div><p class="nmsg" style="color:var(--soft)">Or email it to ${esc(ME.email)}</p>`;
   const res = NT.res === 'ok' ? `<p class="nmsg"><b>Sent!</b> Your note is on its way to Sara's inbox.</p>`
     : NT.res === 'empty' ? `<p class="nmsg">Write something in the note first.</p>`
-    : NT.res === 'err' ? `<p class="nmsg">The note couldn't be sent from here. You can still send it:</p>${fb}` : '';
+    : NT.res === 'bademail' ? `<p class="nmsg">That email address doesn't look quite right. Check it, or leave it empty.</p>`
+    : NT.res === 'act' ? `<p class="nmsg"><b>Almost there!</b> Sara's inbox needs a quick one-time activation before notes can arrive. Your note is saved here, so you can try again later or send it now:</p>${fb}`
+    : NT.res === 'err' ? `<p class="nmsg">The note couldn't be sent${NT.why ? ` (${esc(NT.why)})` : ''}. You can still send it:</p>${fb}` : '';
   return `<form class="nsend" data-nsend novalidate>
     <label>Your name<input name="name" autocomplete="name" value="${esc(NT.from.name)}" data-nfrom="name"></label>
     <label>Your email, so Sara can reply<input name="email" type="email" autocomplete="email" value="${esc(NT.from.email)}" data-nfrom="email"></label>
     <div class="ntools"><button class="btn c-violet" type="submit" ${NT.sending ? 'disabled' : ''}>${NT.sending ? 'Sending…' : 'Send note'}</button><button class="mini" type="button" data-nsendopen>Cancel</button></div>
-    ${res}${NT.res === 'err' ? '' : `<p class="nmsg" style="color:var(--soft)">No email app needed. It goes straight to Sara.</p>`}</form>`;
+    ${res}${['err', 'act'].includes(NT.res) ? '' : `<p class="nmsg" style="color:var(--soft)">No email app needed. It goes straight to Sara.</p>`}</form>`;
 }
 document.addEventListener('submit', async e => {
   if (!e.target.matches('[data-nsend]')) return;
   e.preventDefault();
   const n = ncur(); if (!n || NT.sending) return;
   if (!n.body.trim()) { NT.res = 'empty'; nrender(); return; }
+  const em = (NT.from.email || '').trim();
+  if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { NT.res = 'bademail'; nrender(); return; }
   try { localStorage.setItem('notes-from', JSON.stringify(NT.from)); } catch (err) {}
-  NT.sending = true; NT.res = ''; nrender();
+  NT.sending = true; NT.res = ''; NT.why = ''; nrender();
   try {
-    const r = await fetch(`https://formsubmit.co/ajax/${ME.email}`, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'},
-      body: JSON.stringify({name: NT.from.name || 'Someone', email: NT.from.email || undefined, message: n.body, _subject: SUBJ, _template: 'box', _captcha: 'false'})});
+    const body = {name: (NT.from.name || '').trim() || 'Someone', message: n.body, _subject: SUBJ, _template: 'box', _captcha: 'false'};
+    if (em) { body.email = em; body._replyto = em; }
+    const r = await fetch(`https://formsubmit.co/ajax/${ME.email}`, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)});
     const j = await r.json().catch(() => ({}));
-    NT.res = r.ok && String(j.success) === 'true' ? 'ok' : 'err';
-  } catch (err) { NT.res = 'err'; }
+    const msg = String(j.message || '');
+    if (r.ok && String(j.success) === 'true') NT.res = 'ok';
+    else if (/activat/i.test(msg)) NT.res = 'act';
+    else { NT.res = 'err'; NT.why = msg.slice(0, 140); }
+  } catch (err) { NT.res = 'err'; NT.why = navigator.onLine === false ? 'you seem to be offline' : ''; }
   NT.sending = false; nrender();
 });
 document.addEventListener('click', async e => {
