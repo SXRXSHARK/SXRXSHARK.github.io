@@ -1068,7 +1068,7 @@ function notesBody() {
       <ul class="nlist">${nlistHTML()}</ul></div>
     <div class="npaper">${n ? `<textarea class="ntext" aria-label="Note" data-ntext style="--nc:${NCOL[n.color]}">${esc(n.body)}</textarea>
       <div class="ntools">${Object.keys(NCOL).map(c => `<button class="sw" data-ncol="${c}" style="background:${NCOL[c]}" aria-label="Make this note ${c}" aria-pressed="${n.color === c}"></button>`).join('')}
-        <span class="gap"></span><button class="mini" data-npin aria-pressed="${!!n.pinned}">${n.pinned ? 'Unpin' : 'Pin to desktop'}</button><button class="mini" data-nsendopen aria-expanded="${NT.send}">Send to Sara</button><button class="mini" data-ndel>Delete</button></div>${NT.send ? sendPanel(n) : ''}`
+        <span class="gap"></span><button class="mini" data-npin aria-pressed="${!!n.pinned}">${n.pinned ? 'Unpin' : 'Pin'}</button><button class="mini" data-nsendopen aria-expanded="${NT.send}">Send to Sara</button><button class="mini" data-ndel>Delete</button></div>${NT.send ? sendPanel(n) : ''}`
       : `<p class="empty">Make a new note to start writing.</p>`}</div></div>`;
 }
 function nrender(focus) {
@@ -1214,7 +1214,7 @@ document.addEventListener('click', e => {
     const n = ncur(); if (!n) return;
     n.pinned = !n.pinned;
     if (n.pinned && !n.px && !n.py) { const k = NT.list.filter(x => x.pinned).length - 1; n.px = desk.clientWidth * .52 + k * 28; n.py = 40 + k * 28; }
-    NT.msg = n.pinned ? (small.matches ? 'Pinned to your desktop.' : 'Pinned to your desktop. Drag it anywhere.') : 'Unpinned from your desktop.';
+    NT.msg = n.pinned ? (small.matches ? 'Pinned. Scroll down on the desktop to see it.' : 'Pinned. Drag it anywhere on the desktop.') : 'Unpinned.';
     nsave(); nrender(); renderPins(); clearTimeout(NT.mt); NT.mt = setTimeout(() => { NT.msg = ''; nrender(); }, 4000);
   } else if (ed) { NT.cur = +ed.dataset.pedit; if (open.notes) { open.notes.el.classList.remove('min'); nrender(true); focusWin('notes'); } else { openWin('notes'); const t = open.notes.el.querySelector('.ntext'); if (t) t.focus(); } }
   else if (un) { const n = NT.list.find(x => x.id === +un.dataset.punpin); if (n) { n.pinned = false; nsave(); renderPins(); nrender(); } }
