@@ -282,6 +282,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .cd{position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:spin 3.2s linear infinite;
   background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 3px,rgba(255,255,255,.16) 3px 4px),conic-gradient(#e6ddff,#ffd3e7,#cfe6ff,#fff1c4,#e6ddff,#ffc3dd,#c9dcff,#f0e3ff,#e6ddff)}
 .cd svg{position:absolute;inset:0;width:100%;height:100%}
+.mcd{position:relative;display:inline-block;width:var(--s,30px);height:var(--s,30px);border-radius:50%;flex:none;filter:drop-shadow(2px 2px 0 rgba(26,14,58,.45))}
+.spw header .mcd{flex:none}
+.mcd .cd svg,.sp-head .mcd svg{position:absolute;inset:0;width:100%;height:100%}
+.mcd .cd{border-width:max(1.5px,calc(var(--s,30px) * .018))}
+.mcd::after{content:"";position:absolute;inset:1px;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.3))}
 .cdw::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.3))}
 @keyframes spin{to{transform:rotate(1turn)}}
 .av-big{width:104px;height:104px;border-radius:50%;border:3px solid #fff;background:#ffb3d4;display:grid;place-items:center;font:600 50px var(--px);color:#2a2046;box-shadow:5px 5px 0 rgba(26,14,58,.5)}
@@ -417,7 +422,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </aside>
 
   <section class="spw" id="spw" aria-label="Spotify player">
-    <header><svg aria-hidden="true"><use href="#i-vinyl"/></svg><span>now playing</span>
+    <header><span class="mcd" style="--s:30px" aria-hidden="true"><span class="cd"><svg viewBox="0 0 168 168"><defs><path id="cdlw" d="M84 84m-29 0a29 29 0 1 1 58 0a29 29 0 1 1-58 0"/></defs><circle cx="84" cy="84" r="40" fill="#ffb3d4" stroke="#2a2046" stroke-width="2.5"/><text fill="#2a2046" font-family="Pixelify Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1"><textPath href="#cdlw" textLength="178" lengthAdjust="spacing">SARA ANURAG SOMANI ✦ SARA.OS ✦</textPath></text><circle cx="84" cy="84" r="14" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="84" cy="84" r="6.5" fill="#2b1d52"/></svg></span></span><span>now playing</span>
       <button data-open="spotify" aria-label="Open the full Spotify player"><svg><use href="#x-max"/></svg></button>
       <button id="spw-x" aria-label="Hide the Spotify widget"><svg><use href="#x-close"/></svg></button></header>
     <iframe id="spw-f" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
@@ -867,7 +872,7 @@ function body(id) {
     <p class="fine" style="margin:0">Discord may ask you to log in before it shows my profile.</p>
     <button class="undo" data-open="games">See the games I play</button></div>`;
   if (f.kind === 'weather') return weatherBody();
-  if (f.kind === 'spotify') return `<div class="sp"><div class="sp-head"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>What I've got on while I work. Press play.</p></div></div>
+  if (f.kind === 'spotify') return `<div class="sp"><div class="sp-head"><span class="mcd" style="--s:80px" aria-hidden="true"><span class="cd"><svg viewBox="0 0 168 168"><defs><path id="cdls" d="M84 84m-29 0a29 29 0 1 1 58 0a29 29 0 1 1-58 0"/></defs><circle cx="84" cy="84" r="40" fill="#ffb3d4" stroke="#2a2046" stroke-width="2.5"/><text fill="#2a2046" font-family="Pixelify Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1"><textPath href="#cdls" textLength="178" lengthAdjust="spacing">SARA ANURAG SOMANI ✦ SARA.OS ✦</textPath></text><circle cx="84" cy="84" r="14" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="84" cy="84" r="6.5" fill="#2b1d52"/></svg></span></span><div><h2>${esc(SPOT.name)}</h2><p>What I've got on while I work. Press play.</p></div></div>
     ${SPOT.embed ? `<iframe src="${esc(spEmbed())}" title="Spotify player: ${esc(SPOT.embedName)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
     <div class="row">${SPOT.embed ? `<a class="btn c-pink" href="${esc(SPOT.embed)}" target="_blank" rel="noopener">Open in Spotify</a>` : ''}<a class="btn c-violet" href="${esc(SPOT.url)}" target="_blank" rel="noopener">My Spotify profile</a></div></div>`;
   if (f.kind === 'folder') return f.kids.length ? `<div class="files">${f.kids.map(fileBtn).join('')}</div>` : `<p class="empty">This folder is empty.</p>`;
