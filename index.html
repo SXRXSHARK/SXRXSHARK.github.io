@@ -1203,7 +1203,7 @@ function liBody() {
 /* ---------- notes app: saved in the visitor's own browser ---------- */
 const NCOL = {pink:'#ffd3e7', blue:'#d6ebff', violet:'#e6ddff'};
 const NT = {ok:true, list:null, cur:null, q:'', msg:'', gone:null, timer:0, send:false, sending:false, res:'', from:{name:'', email:''}};
-try { Object.assign(NT.from, JSON.parse(localStorage.getItem('notes-from') || '{}')); } catch (e) {}
+try { localStorage.removeItem('notes-from'); } catch (e) {}
 try { NT.list = JSON.parse(localStorage.getItem('notes') || 'null'); localStorage.setItem('notes-test', '1'); } catch (e) { NT.ok = false; NT.list = null; }
 if (!Array.isArray(NT.list)) NT.list = [{id:Date.now(), body:"hi, welcome to notes!\nWrite anything here: ideas, a to-do list, or a message for me. Your notes stay in this browser, and you can email one to me with the button below.\n\nSara", color:'pink', at:Date.now()}];
 NT.list = NT.list.filter(n => n && typeof n.body === 'string').map(n => ({id:+n.id || Date.now(), body:n.body, color:NCOL[n.color] ? n.color : 'pink', at:+n.at || Date.now(), pinned:!!n.pinned, px:+n.px || 0, py:+n.py || 0}));
@@ -1256,8 +1256,8 @@ function sendPanel(n) {
     : NT.res === 'act' ? `<p class="nmsg"><b>Almost there!</b> Sara's inbox needs a quick one-time activation before notes can arrive. Your note is saved here, so you can try again later or send it now:</p>${fb}`
     : NT.res === 'err' ? `<p class="nmsg">The note couldn't be sent${NT.why ? ` (${esc(NT.why)})` : ''}. You can still send it:</p>${fb}` : '';
   return `<form class="nsend" data-nsend novalidate>
-    <label>Your name<input name="name" autocomplete="name" value="${esc(NT.from.name)}" data-nfrom="name"></label>
-    <label>Your email, so Sara can reply<input name="email" type="email" autocomplete="email" value="${esc(NT.from.email)}" data-nfrom="email"></label>
+    <label>Your name<input name="name" autocomplete="off" value="${esc(NT.from.name)}" data-nfrom="name"></label>
+    <label>Your email, so Sara can reply<input name="email" type="email" autocomplete="off" value="${esc(NT.from.email)}" data-nfrom="email"></label>
     <div class="ntools"><button class="btn c-violet" type="submit" ${NT.sending ? 'disabled' : ''}>${NT.sending ? 'Sending…' : 'Send note'}</button><button class="mini" type="button" data-nsendopen>Cancel</button></div>
     ${res}${['err', 'act'].includes(NT.res) ? '' : `<p class="nmsg" style="color:var(--soft)">No email app needed. It goes straight to Sara.</p>`}</form>`;
 }
@@ -1268,7 +1268,6 @@ document.addEventListener('submit', async e => {
   if (!n.body.trim()) { NT.res = 'empty'; nrender(); return; }
   const em = (NT.from.email || '').trim();
   if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { NT.res = 'bademail'; nrender(); return; }
-  try { localStorage.setItem('notes-from', JSON.stringify(NT.from)); } catch (err) {}
   NT.sending = true; NT.res = ''; NT.why = ''; nrender();
   const who = (NT.from.name || '').trim() || 'Someone';
   const post = async (url, data) => {
@@ -1291,7 +1290,7 @@ document.addEventListener('submit', async e => {
       second = await post(`https://formsubmit.co/ajax/${ME.email}`, f);
     } catch (err) { second.msg = 'network error'; }
   }
-  if (first.ok || second.ok) NT.res = 'ok';
+  if (first.ok || second.ok) { NT.res = 'ok'; NT.from = {name:'', email:''}; }
   else if (/activat/i.test(second.msg)) NT.res = 'act';
   else { NT.res = 'err'; NT.why = (second.msg || first.msg).slice(0, 140); }
   NT.sending = false; nrender();
