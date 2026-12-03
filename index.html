@@ -120,7 +120,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .spw header button svg{width:11px;height:11px}
 .spw iframe{display:block;width:calc(100% - 16px);height:152px;margin:8px;border:0;border-radius:12px;background:var(--chip)}
 .spw.hide{display:none}
-@media(max-width:900px),(max-height:620px){.spw{display:none}}
+@media(min-width:701px) and (max-width:900px),(min-width:701px) and (max-height:620px){.spw{display:none}}
 .empty{color:var(--soft);text-align:center;padding:24px 0}
 
 /* radio */
@@ -208,7 +208,6 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .pb button{position:relative;width:26px;height:26px;border:2px solid #2a2046;border-radius:7px;background:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;color:#2a2046}
 .pb button::after{content:"";position:absolute;inset:-5px -2px}
 .pb svg{width:11px;height:11px}
-@media(max-width:700px){.pin{display:none}}
 /* boot screen */
 .boot{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;
   background:radial-gradient(circle at 78% 22%,rgba(255,211,231,.35),transparent 30%),linear-gradient(#1a1240,#3d2b78 55%,#a7649f);transition:opacity .6s ease,visibility .6s}
@@ -290,8 +289,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:700px){
   .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
   .ic{width:100%}
-  .note{display:none}
-  .win,.win.max{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none}
+  .desk{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .wall,.fx,.fog,.flash{position:fixed;top:0;left:0;right:0;bottom:56px;width:100%;height:auto}
+  .wall{height:calc(100% - 56px)}
+  .icons{position:relative;top:auto;left:auto;right:auto;bottom:auto;padding:14px 12px 4px}
+  .note,.spw:not(.hide),.pin{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:auto;max-width:440px;margin:14px auto 0;display:block;touch-action:auto;cursor:default;user-select:auto}
+  .note{width:calc(100% - 40px);transform:rotate(-1.2deg)}
+  .pin{width:calc(100% - 40px);max-height:none;transform:rotate(var(--r))}
+  .spw:not(.hide){width:calc(100% - 32px)}
+  .spw header{touch-action:auto;cursor:default}
+  #pins{padding-bottom:28px}
+  .win,.win.max{position:fixed;left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 80px)!important;max-height:none}
   .tb{cursor:default}
   .ctl .mx{display:none}
   .start span{display:none}
@@ -1200,7 +1208,7 @@ document.addEventListener('click', e => {
     const n = ncur(); if (!n) return;
     n.pinned = !n.pinned;
     if (n.pinned && !n.px && !n.py) { const k = NT.list.filter(x => x.pinned).length - 1; n.px = desk.clientWidth * .52 + k * 28; n.py = 40 + k * 28; }
-    NT.msg = n.pinned ? (small.matches ? 'Pinned. Pinned notes show on bigger screens.' : 'Pinned to your desktop. Drag it anywhere.') : 'Unpinned from your desktop.';
+    NT.msg = n.pinned ? (small.matches ? 'Pinned to your desktop.' : 'Pinned to your desktop. Drag it anywhere.') : 'Unpinned from your desktop.';
     nsave(); nrender(); renderPins(); clearTimeout(NT.mt); NT.mt = setTimeout(() => { NT.msg = ''; nrender(); }, 4000);
   } else if (ed) { NT.cur = +ed.dataset.pedit; if (open.notes) { open.notes.el.classList.remove('min'); nrender(true); focusWin('notes'); } else { openWin('notes'); const t = open.notes.el.querySelector('.ntext'); if (t) t.focus(); } }
   else if (un) { const n = NT.list.find(x => x.id === +un.dataset.punpin); if (n) { n.pinned = false; nsave(); renderPins(); nrender(); } }
