@@ -513,15 +513,17 @@ const FS = {
   welcome:{name:'welcome.txt',kind:'welcome',c:'pink',icon:'star',w:540},
   about:{name:'about_me.txt',kind:'about',c:'pink',icon:'doc',w:500},
 
-  ach:{name:'achievements',kind:'folder',c:'pink',icon:'folder',kids:['a1','a2','a3']},
+  ach:{name:'achievements',kind:'folder',c:'pink',icon:'folder',kids:['a1','a4','a2','a3']},
   a1:{name:'deepmind_badge',kind:'item',c:'pink',icon:'award',t:'Virtual badge, APRIL AI × Google DeepMind internship',when:'July 2025',where:'Edinburgh, United Kingdom',
       what:'Awarded for presenting my work on skyrmion-MTJ logic and compact modelling on the final day of the internship, including a poster session. I also contributed to a collaborative research paper on the project outcomes.',tags:['research','spintronics','poster']},
   a2:{name:'first_class_results',kind:'item',c:'pink',icon:'award',t:'First-class results, BEng Mechatronics and Robotics',when:'2024 to 2026',where:'University of Leeds',
       what:'Achieved a 1:1 (first class) in both my second and final years.',tags:['academics']},
+  a4:{name:'best_project_award',kind:'item',c:'pink',icon:'award',t:'Best project award: M5Stack safe distancer',where:'Nanyang Polytechnic, Singapore',
+      what:'Our M5Stack safe distancer won best project, recognised as one of the most efficient designs for managing crowds and keeping people safely distanced during COVID-19.',tags:['M5Stack','COVID-19','team project'],see:'n1'},
   a3:{name:'excellence_award',kind:'item',c:'pink',icon:'award',t:'Good Progress and Excellence Award',where:'Nanyang Polytechnic, Singapore',
       what:'Recognised for outstanding performance during my internship at Systems on Silicon Manufacturing Company, and for consistent academic improvement and dedication in the Electronic and Computer Engineering programme.',tags:['internship','academics']},
 
-  proj:{name:'projects',kind:'folder',c:'blue',icon:'folder',kids:['fyp','drone','pg','pi']},
+  proj:{name:'projects',kind:'folder',c:'blue',icon:'folder',kids:['fyp','drone','pg','pi','pn']},
   fyp:{name:'lidar_robot_navigation',kind:'item',c:'blue',icon:'star',w:560,t:'XAI-guided LiDAR perception for autonomous robot navigation in confined spaces',when:'2025 to 2026',where:'Final year project, University of Leeds',
       what:'A ROS 2 perception system for autonomous inspection inside a simulated aircraft wing fuel tank, using LiDAR and an IMU.',
       pts:['Aligned LiDAR scans with a CAD model using FCGF, TEASER++ and ICP point-cloud registration.','Built a labelled point-cloud dataset from ROS 2 bag recordings and trained a Point Transformer classifier in Python and PyTorch.','Used SHAP explainable AI to investigate high-confidence prediction errors and to support waypoint validation and rescanning.','Reached 99.89% offline classification accuracy; the validate-and-rescan step raised simulated waypoint accuracy from 75.0% to 91.7%.'],
@@ -537,6 +539,13 @@ const FS = {
       what:'Engineered a catapult that launches softballs 1 to 5 m, sized with energy and trajectory calculations.',tags:['mechanics','design']},
   g4:{name:'crank_slider',kind:'item',c:'blue',icon:'doc',t:'Crank-slider mechanism',where:'Group project',
       what:'A precision mechanism that transfers objects from a moving train onto a platform.',tags:['mechanisms','design']},
+  pn:{name:'polytechnic_projects',kind:'folder',c:'blue',icon:'folder',kids:['n1','n2','n3']},
+  n1:{name:'m5stack_safe_distancer',kind:'item',c:'blue',icon:'award',t:'M5Stack safe distancer',where:'Group project, Nanyang Polytechnic, Singapore',
+      what:'A device built on the M5Stack platform to help manage crowds and keep safe distancing in place during COVID-19. It won the best project award for being one of the most efficient solutions for keeping people safely apart.',tags:['M5Stack','embedded','COVID-19','best project'],see:'a4',seeLabel:'See the award'},
+  n2:{name:'automated_fan',kind:'item',c:'blue',icon:'doc',t:'Microcontroller-automated fan',where:'Group project, Nanyang Polytechnic, Singapore',
+      what:'Programmed a microcontroller to run a fan automatically, with no manual switching needed.',tags:['microcontroller','automation']},
+  n3:{name:'smart_checkout_cart',kind:'item',c:'blue',icon:'doc',t:'Arduino shopping cart checkout',where:'Group project, Nanyang Polytechnic, Singapore',
+      what:'An Arduino-based shopping cart system that sorts orders by even and odd order numbers at checkout to help organise payment.',tags:['Arduino','logic','embedded']},
   pi:{name:'solo_projects',kind:'folder',c:'blue',icon:'folder',kids:['i1','i2','i3']},
   i1:{name:'spaceship_warriors',repo:'Spaceship-Warriors-Project',kind:'item',c:'blue',icon:'doc',t:'Spaceship Warriors (C++)',where:'Individual project',
       what:'A game on an LCD display, with my own graphics rendering and player controls.',tags:['C++','embedded','game']},
@@ -744,7 +753,7 @@ function body(id) {
   if (f.kind === 'folder') return f.kids.length ? `<div class="files">${f.kids.map(fileBtn).join('')}</div>` : `<p class="empty">This folder is empty.</p>`;
   if (f.kind === 'item') return `<div class="head">${ico(f.icon)}<div><h2>${esc(f.t)}</h2></div></div>
     ${f.when || f.where ? `<dl class="meta">${f.when ? `<dt>When</dt><dd>${esc(f.when)}</dd>` : ''}${f.where ? `<dt>Where</dt><dd>${esc(f.where)}</dd>` : ''}</dl>` : ''}
-    <p>${esc(f.what)}</p>${f.pts ? `<ul class="pts">${f.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${f.tags.length ? `<ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${f.repo ? `<a class="btn c-blue codelink" href="https://github.com/${GH_USER}/${esc(f.repo)}" target="_blank" rel="noopener">View code on GitHub</a>` : ''}`;
+    <p>${esc(f.what)}</p>${f.pts ? `<ul class="pts">${f.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${f.tags.length ? `<ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${f.see ? `<button class="btn c-pink codelink" data-open="${f.see}" style="margin-right:10px">${esc(f.seeLabel || 'See the project')}</button>` : ''}${f.repo ? `<a class="btn c-blue codelink" href="https://github.com/${GH_USER}/${esc(f.repo)}" target="_blank" rel="noopener">View code on GitHub</a>` : ''}`;
   if (f.kind === 'about') return `<h2>${esc(ME.full)}</h2>
     <p>I'm a cheerful, curious computer science master's student at NYU Tandon with a background in mechatronics and robotics. I love learning something new every day, and I'm happiest building things that let me be creative, especially where hardware meets software.</p>
     <p>I've studied in Singapore, Leeds and now New York, moving from electronics and semiconductors to robotics and now computer science. Along the way I've worked in a wafer fab cleanroom, done research with APRIL AI and Google DeepMind, and taught maths and science.</p>
