@@ -208,6 +208,28 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .pb button{position:relative;width:26px;height:26px;border:2px solid #2a2046;border-radius:7px;background:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;color:#2a2046}
 .pb button::after{content:"";position:absolute;inset:-5px -2px}
 .pb svg{width:11px;height:11px}
+/* sleep mode */
+.sleep{position:fixed;inset:0;z-index:19000;display:grid;place-items:center;align-content:center;gap:6px;padding:24px;text-align:center;color:#fff;cursor:pointer;
+  background:radial-gradient(circle at 80% 18%,rgba(231,220,255,.22),transparent 26%),linear-gradient(#0f0a2a,#2b1d52 60%,#4a3384);opacity:0;transition:opacity .6s ease}
+.sleep[hidden]{display:none}
+.sleep.on{opacity:1}
+.sleep .st{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sleep .tw{animation:tw 3s ease-in-out infinite alternate}
+.moon2{position:absolute;top:8%;right:10%;width:70px;height:70px;border-radius:50%;box-shadow:-14px 10px 0 0 #ffe3f1;transform:rotate(-20deg);filter:drop-shadow(0 0 14px rgba(255,227,241,.5))}
+.sclock{display:grid;gap:2px;position:relative}
+.sclock time{font:600 clamp(56px,12vw,88px)/1 var(--px);text-shadow:3px 3px 0 #e8579b}
+.sclock span{font-size:17px;color:#e6dcff}
+.kitty{width:min(320px,80vw);height:auto;margin-top:18px;position:relative;overflow:visible}
+.breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035,1.06)}}
+.tail{transform-box:fill-box;transform-origin:0% 50%;animation:tail 4.2s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(-5deg)}}
+.zz{font:600 26px var(--px);fill:#ffd3e7;opacity:0;animation:zz 3.6s ease-in infinite}
+.zz:nth-of-type(2){animation-delay:1.2s;font-size:32px}.zz:nth-of-type(3){animation-delay:2.4s;font-size:40px}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(34px,-70px)}}
+.snore{font:700 22px/1.25 Gaegu,cursive;color:#ffd3e7;margin:6px 0 0;position:relative}
+.snore small{display:block;font:15px Nunito,sans-serif;color:#cfc2f0;margin-top:4px}
+@media(prefers-reduced-motion:reduce){.breathe,.tail,.sleep .tw{animation:none}.zz{animation:none;opacity:.8}.sleep{transition:none}}
 /* boot screen */
 .boot{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;
   background:radial-gradient(circle at 78% 22%,rgba(255,211,231,.35),transparent 30%),linear-gradient(#1a1240,#3d2b78 55%,#a7649f);transition:opacity .6s ease,visibility .6s}
@@ -387,6 +409,35 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <p class="tag">welcome to my little corner of the internet</p>
     <button class="btn c-pink" id="blogbtn">Log in</button>
   </div>
+</div>
+
+<div class="sleep" id="sleep" role="dialog" aria-modal="true" aria-label="sara.os is asleep. Click or press any key to wake it." hidden>
+  <svg class="st" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="sleepstars" fill="#fff"></svg>
+  <div class="moon2" aria-hidden="true"></div>
+  <div class="sclock"><time id="stime"></time><span id="sdate"></span></div>
+  <svg class="kitty" viewBox="0 0 260 190" aria-hidden="true">
+    <text class="zz" x="104" y="64">z</text><text class="zz" x="112" y="60">z</text><text class="zz" x="120" y="56">Z</text>
+    <ellipse cx="130" cy="160" rx="118" ry="24" fill="#e8579b" stroke="#2a2046" stroke-width="3"/>
+    <ellipse cx="130" cy="152" rx="112" ry="22" fill="#ffb3d4" stroke="#2a2046" stroke-width="3"/>
+    <ellipse cx="130" cy="146" rx="92" ry="12" fill="#ffd3e7"/>
+    <g class="breathe">
+      <g class="tail"><path d="M206 136c30 6 34 26 10 30-18 3-52 1-82-1" fill="none" stroke="#2a2046" stroke-width="19" stroke-linecap="round"/>
+        <path d="M206 136c30 6 34 26 10 30-18 3-52 1-82-1" fill="none" stroke="#e6ddff" stroke-width="13" stroke-linecap="round"/></g>
+      <ellipse cx="150" cy="126" rx="70" ry="38" fill="#e6ddff" stroke="#2a2046" stroke-width="3"/>
+      <path d="M150 90q-6 14 0 26M172 94q-5 12 1 22M128 92q-5 12 0 24" fill="none" stroke="#cbb8ff" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="104" cy="150" rx="15" ry="8" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+      <ellipse cx="128" cy="152" rx="13" ry="7" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+      <path d="M58 98L60 64l26 22z" fill="#e6ddff" stroke="#2a2046" stroke-width="3" stroke-linejoin="round"/><path d="M63 92l1-18 13 12z" fill="#ffb3d4"/>
+      <path d="M100 86l22-20 4 32z" fill="#e6ddff" stroke="#2a2046" stroke-width="3" stroke-linejoin="round"/><path d="M106 88l13-12 2 18z" fill="#ffb3d4"/>
+      <ellipse cx="90" cy="120" rx="40" ry="34" fill="#e6ddff" stroke="#2a2046" stroke-width="3"/>
+      <path d="M68 118q7 7 14 0M98 118q7 7 14 0" fill="none" stroke="#2a2046" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="66" cy="130" r="6" fill="#ff9ecb" opacity=".7"/><circle cx="114" cy="130" r="6" fill="#ff9ecb" opacity=".7"/>
+      <path d="M86 127h8l-4 4z" fill="#e8579b" stroke="#2a2046" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M90 131q-3 5-7 3M90 131q3 5 7 3" fill="none" stroke="#2a2046" stroke-width="2" stroke-linecap="round"/>
+      <path d="M52 124h-14M52 130l-13 4M128 124h14M128 130l13 4" stroke="#2a2046" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </svg>
+  <p class="snore">shh… sara.os is taking a little nap<small>Click, tap or press any key to wake it up</small></p>
 </div>
 
 <footer class="bar" id="bar">
@@ -735,7 +786,7 @@ function body(id) {
   const f = FS[id];
   if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
     <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>
-    <p class="fine"><button class="undo" data-restart>Restart sara.os</button></p>`;
+    <p class="fine" style="display:flex;gap:16px;flex-wrap:wrap"><button class="undo" data-restart>Restart sara.os</button><button class="undo" data-sleep>Put sara.os to sleep</button></p>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
   if (f.kind === 'licard') return liBody();
@@ -1141,6 +1192,31 @@ document.addEventListener('input', e => {
   } else if (e.target.matches('[data-nfrom]')) { NT.from[e.target.dataset.nfrom] = e.target.value;
   } else if (e.target.matches('[data-nq]')) { NT.q = e.target.value; open.notes.el.querySelector('.nlist').innerHTML = nlistHTML(); }
 });
+
+/* ---------- sleep mode: after 3 minutes of no activity, or on request ---------- */
+const sl = $('#sleep'), IDLE = 3 * 60 * 1000;
+let idleT = 0, asleep = false, sleptAt = 0, manualSleep = false;
+$('#sleepstars').innerHTML = Array.from({length:90}, (_, i) => `<circle cx="${(Math.random()*1600)|0}" cy="${(Math.random()*1000)|0}" r="${(Math.random()*1.8+.5).toFixed(1)}" opacity="${(Math.random()*.6+.3).toFixed(2)}"${i % 3 ? '' : ` class="tw" style="animation-delay:-${(Math.random()*3).toFixed(1)}s"`}/>`).join('');
+function sclock() { const d = new Date(); $('#stime').textContent = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); $('#sdate').textContent = d.toLocaleDateString([], {weekday:'long', month:'long', day:'numeric'}); }
+function sleepNow(manual) {
+  if (asleep || !boot.hidden) return;
+  asleep = true; manualSleep = !!manual; sleptAt = Date.now(); clearTimeout(idleT);
+  sclock(); sl.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sl.classList.add('on')));
+}
+function wakeUp() {
+  asleep = false; sl.classList.remove('on'); setTimeout(() => { if (!asleep) sl.hidden = true; }, still.matches ? 0 : 600); poke();
+}
+function poke() { clearTimeout(idleT); idleT = setTimeout(() => sleepNow(false), IDLE); }
+['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'].forEach(ev => addEventListener(ev, e => {
+  if (!asleep) { poke(); return; }
+  if (Date.now() - sleptAt < 800) return;
+  if (manualSleep && (e.type === 'pointermove' || e.type === 'wheel' || e.type === 'scroll')) return;
+  if (e.type === 'keydown' || e.type === 'pointerdown') e.preventDefault();
+  wakeUp();
+}, {passive:false, capture:true}));
+setInterval(() => { if (asleep) sclock(); }, 15000);
+document.addEventListener('click', e => { if (e.target.closest('[data-sleep]')) sleepNow(true); });
+poke();
 
 /* ---------- boot screen: once per visit ---------- */
 const boot = $('#boot'), MSG = ['waking up the moon…', 'tuning the lofi radio…', 'checking the sky over New York…', 'watering the desk plant…', 'polishing achievements…', 'almost ready…'];
