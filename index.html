@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara's desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, late-night, a little playful; a bedroom desktop at 1am with the radio on.
+   IDEA: the portfolio is a personal computer: folders, files, windows, a taskbar.
+   PICTURE: full-screen dusk wallpaper (violet sky, moon, pink clouds, glowing city) behind real draggable windows.
+   COLOUR and TYPE: night violet, cotton pink, sky blue, lilac; Pixelify Sans for the OS chrome, Nunito for reading.
+   LAYOUT: icons in a column on the left, windows float and stack; on phones icons grid up top and windows fill the screen. */
+:root{color-scheme:light dark;
+  --win:light-dark(#fbf8ff,#221a3d);--ink:light-dark(#2a2046,#f1eaff);--soft:light-dark(#6a5d8e,#bfb2e6);
+  --line:light-dark(#2a2046,#0e0920);--bar:light-dark(#f1e9ff,#1a1333);--chip:light-dark(#efe7ff,#2f2552);
+  --pink:#ffb3d4;--blue:#a9d4ff;--violet:#cbb8ff;--night:#2b1d52;--px:'Pixelify Sans',ui-rounded,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px dashed #ff7fb8;outline-offset:2px}
+.desk{position:fixed;inset:0 0 56px 0;overflow:clip}
+.wall{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* desktop icons */
+.icons{position:absolute;top:14px;left:12px;bottom:14px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,100px);gap:4px 6px;align-content:start;z-index:1}
+.ic{width:104px;height:96px;background:none;border:0;border-radius:12px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px 4px;font:14px/1.15 var(--px)}
+.ic svg{width:50px;height:44px;flex:none;filter:drop-shadow(0 3px 0 rgba(26,14,58,.45))}
+.ic span{background:rgba(36,24,74,.62);padding:2px 7px;border-radius:7px;max-width:100%;text-align:center;font-size:13px}
+.ic:hover{background:rgba(255,255,255,.14)}
+.c-pink{--c:var(--pink);color:var(--pink)}.c-blue{--c:var(--blue);color:var(--blue)}.c-violet{--c:var(--violet);color:var(--violet)}
+.ic.c-pink,.ic.c-blue,.ic.c-violet{color:#fff}
+.ic.c-pink svg{color:var(--pink)}.ic.c-blue svg{color:var(--blue)}.ic.c-violet svg{color:var(--violet)}
+
+.note{position:absolute;right:26px;top:24px;width:210px;padding:14px 16px 16px;background:#ffd3e7;color:#3a2457;border:2px solid #2a2046;border-radius:4px 4px 14px 4px;box-shadow:5px 5px 0 rgba(26,14,58,.45);transform:rotate(2.5deg);font-size:15px;line-height:1.45;z-index:1}
+.note b{font:600 16px var(--px);display:block;margin-bottom:4px}
+
+/* windows */
+.win{position:absolute;display:flex;flex-direction:column;background:var(--win);color:var(--ink);border:2px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 rgba(26,14,58,.5);max-height:calc(100% - 20px);overflow:hidden;animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+.win.on{box-shadow:9px 9px 0 rgba(26,14,58,.72)}
+.win.min{display:none}
+.win.max{left:10px!important;top:10px!important;width:calc(100% - 20px)!important;height:calc(100% - 20px)!important}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.95)}}
+.tb{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;background:var(--c);color:#2a2046;border-bottom:2px solid var(--line);cursor:grab;touch-action:none;user-select:none;flex:none}
+.win:not(.on) .tb{filter:saturate(.45) brightness(1.04)}
+.tb:active{cursor:grabbing}
+.tb svg{width:22px;height:20px;flex:none;color:#fff}
+.tt{font:600 16px var(--px);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctl{display:flex;gap:6px}
+.ctl button{position:relative;width:30px;height:30px;border:2px solid #2a2046;border-radius:9px;background:rgba(255,255,255,.7);color:#2a2046;display:grid;place-items:center;padding:0}
+.ctl button::after{content:"";position:absolute;inset:-6px -3px}
+.ctl button:hover{background:#fff}
+.ctl svg{width:12px;height:12px;color:#2a2046}
+.bd{padding:22px 24px 24px;overflow:auto;flex:1}
+.status{flex:none;border-top:2px solid var(--line);padding:4px 14px;font:13px var(--px);color:var(--soft);background:var(--chip)}
+
+/* window contents */
+.hi{font:600 clamp(36px,6vw,50px)/1.05 var(--px);margin:0 0 12px;text-wrap:balance}
+h2{font:600 28px/1.1 var(--px);margin:0 0 10px;text-wrap:balance}
+h3{font:600 18px var(--px);margin:22px 0 8px}
+p{margin:0 0 12px;max-width:62ch}
+.fine{font-size:13px;color:var(--soft);margin-top:16px}
+.quick{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{min-height:44px;padding:8px 16px;border:2px solid #2a2046;border-radius:12px;background:var(--c,var(--pink));color:#2a2046;font:600 16px var(--px);box-shadow:3px 3px 0 #2a2046}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #2a2046}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #2a2046}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.file{background:none;border:0;border-radius:12px;padding:12px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font:14px/1.2 var(--px);text-align:center;overflow-wrap:anywhere;color:var(--ink)}
+.file svg{width:46px;height:52px;color:var(--c)}
+.file:hover{background:var(--chip)}
+.head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.head svg{width:54px;height:62px;flex:none;color:var(--c)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0 0 16px;font-size:15px}
+.meta dt{color:var(--soft)}.meta dd{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:14px 0 0;list-style:none}
+.tags li{background:var(--c);color:#2a2046;border:2px solid #2a2046;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.links li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.links span{font:15px var(--px);color:var(--soft);width:80px}
+a{color:inherit;text-decoration-color:#ff7fb8;text-decoration-thickness:2px;text-underline-offset:3px}
+.pts{margin:0 0 8px;padding-left:20px;max-width:62ch}.pts li{margin-bottom:6px}.pts li::marker{color:#ff7fb8}
+/* github + spotify */
+.gh-top{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.av{position:relative;width:64px;height:64px;flex:none;border:2px solid #2a2046;border-radius:16px;background:var(--pink);display:grid;place-items:center;font:600 30px var(--px);color:#2a2046;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gh-top h2{margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--soft)}
+.cal{overflow-x:auto;margin:4px 0 6px}.cal svg{display:block;width:100%;min-width:520px;height:auto}
+.cal text{fill:var(--soft);font:15px Nunito,system-ui,sans-serif}
+.l0{fill:var(--chip)}.l1{fill:#d9ccff}.l2{fill:#b69cff}.l3{fill:#ff9ecb}.l4{fill:#e8579b}
+.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:18px}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.legend svg{width:12px;height:12px}
+.repos{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.repo{border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.rn{font:600 17px var(--px);overflow-wrap:anywhere}
+.repo p{font-size:15px;margin:4px 0 8px}
+.rmeta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}
+.lang{display:inline-flex;align-items:center;gap:6px}.lang i{width:10px;height:10px;border-radius:50%;border:1.5px solid #2a2046}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.codelink{margin-top:16px}
+.sp{display:grid;justify-items:center;text-align:center;gap:14px}
+.sp>svg{width:150px;height:150px;color:var(--pink)}
+.sp h2{margin:0}
+.sp iframe{width:100%;height:352px;border:0;border-radius:12px}
+.empty{color:var(--soft);text-align:center;padding:24px 0}
+
+/* radio */
+.radio{display:grid;gap:16px;justify-items:center;text-align:center}
+.eq{display:flex;align-items:flex-end;gap:5px;height:56px}
+.eq i{width:12px;height:12px;background:var(--violet);border:2px solid #2a2046;border-radius:4px}
+.playing .eq i{animation:eq 1.1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s;background:var(--pink)}.eq i:nth-child(3){animation-delay:-.7s;background:var(--blue)}
+.eq i:nth-child(4){animation-delay:-.5s}.eq i:nth-child(5){animation-delay:-.9s;background:var(--pink)}
+@keyframes eq{to{height:52px}}
+.np{font:600 22px var(--px)}
+
+/* taskbar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--bar);border-top:2px solid var(--line);z-index:9999}
+.start{height:40px;padding:0 14px;border:2px solid #2a2046;border-radius:11px;background:var(--pink);color:#2a2046;font:600 16px var(--px);display:flex;align-items:center;gap:8px;flex:none;box-shadow:2px 2px 0 #2a2046}
+.start svg{width:18px;height:18px}
+.tasks{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.task{flex:none;height:40px;max-width:180px;padding:0 12px;border:2px solid var(--line);border-radius:11px;background:var(--win);font:15px var(--px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.task[aria-pressed=true]{background:var(--c);color:#2a2046}
+.tray{display:flex;align-items:center;gap:12px;flex:none;font:15px var(--px);color:var(--ink);padding-right:4px}
+.when{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+#date{font-size:13px;color:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid #2a2046;display:none}
+.playing .dot{display:inline-block}
+
+@media(max-width:700px){
+  .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
+  .ic{width:100%}
+  .note{display:none}
+  .win,.win.max{left:8px!important;top:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;max-height:none}
+  .tb{cursor:default}
+  .ctl .mx{display:none}
+  .start span{display:none}
+  .task{max-width:120px}
+}
+@media(prefers-reduced-motion:reduce){.win{animation:none}.playing .eq i{animation:none;height:34px}}
+</style>
+</head>
+<body>
+<div class="desk" id="desk">
+  <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#22174a"/><stop offset=".42" stop-color="#5a3f9e"/>
+        <stop offset=".72" stop-color="#d77fb6"/><stop offset="1" stop-color="#ffc3d9"/>
+      </linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe3f1" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3f1" stop-opacity="0"/></radialGradient>
+      <radialGradient id="moonf" cx=".4" cy=".35"><stop offset="0" stop-color="#fff6fb"/><stop offset="1" stop-color="#ffd0e6"/></radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <circle cx="1210" cy="250" r="260" fill="url(#glow)"/>
+    <circle cx="1210" cy="250" r="92" fill="url(#moonf)"/>
+    <circle cx="1180" cy="228" r="14" fill="#f6bcd8" opacity=".6"/><circle cx="1238" cy="282" r="9" fill="#f6bcd8" opacity=".6"/>
+    <g fill="#ffb3d4" opacity=".55">
+      <ellipse cx="1120" cy="330" rx="150" ry="22"/><ellipse cx="1220" cy="314" rx="90" ry="20"/>
+      <ellipse cx="420" cy="420" rx="210" ry="26"/><ellipse cx="530" cy="402" rx="110" ry="22"/>
+      <ellipse cx="820" cy="560" rx="260" ry="28" opacity=".8"/>
+    </g>
+    <path d="M0 745C250 690 470 780 720 735S1220 680 1600 745V1000H0Z" fill="#8f72d6" opacity=".55"/>
+    <g id="city"></g>
+    <path d="M0 905C300 865 520 935 820 902S1310 862 1600 912V1000H0Z" fill="#241a4d"/>
+    <path d="M0 905C300 865 520 935 820 902S1310 862 1600 912" fill="none" stroke="#ffb3d4" stroke-opacity=".35" stroke-width="3"/>
+  </svg>
+
+  <nav class="icons" id="icons" aria-label="Desktop"></nav>
+
+  <aside class="note" aria-label="Sticky note">
+    <b>currently</b>
+    first semester of my CS master's at NYU: operating systems, networking and search engines, plus a data science bootcamp.
+  </aside>
+
+  <div id="wins"></div>
+</div>
+
+<footer class="bar" id="bar">
+  <button class="start" id="start" aria-label="Open welcome window">
+    <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.8 6.4.7-4.8 4.3 1.4 6.2L10 14.8 4.4 18l1.4-6.2L1 7.5l6.4-.7z" fill="#fff" stroke="#2a2046" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>sara.os</span>
+  </button>
+  <div class="tasks" id="tasks" role="toolbar" aria-label="Open windows"></div>
+  <div class="tray"><span class="dot" title="Radio is playing"></span><div class="when"><time id="clock"></time><time id="date"></time></div></div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-folder" viewBox="0 0 64 54">
+    <path d="M2 8a4 4 0 0 1 4-4h18l6 6h28a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M2 8a4 4 0 0 1 4-4h18l6 6h28a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#2a2046" opacity=".22"/>
+    <rect x="8" y="12" width="44" height="14" rx="2" fill="#fff" stroke="#2a2046" stroke-width="2"/>
+    <path d="M2 21a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M7 21.5h50" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 48 58">
+    <path d="M4 3h28l12 12v40H4z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 3v12h12z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="currentColor"><rect x="10" y="24" width="26" height="4" rx="2"/><rect x="10" y="33" width="28" height="4" rx="2"/><rect x="10" y="42" width="18" height="4" rx="2"/></g>
+  </symbol>
+  <symbol id="i-award" viewBox="0 0 48 58">
+    <path d="M14 30L8 54l9-5 5 7 5-23zM34 30l6 24-9-5-5 7-5-23z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="24" cy="22" r="17" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M24 12l3 6.4 7 .8-5.2 4.7 1.4 6.9L24 27.3l-6.2 3.5 1.4-6.9L14 19.2l7-.8z" fill="#fff" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-radio" viewBox="0 0 64 54">
+    <path d="M18 14V8a4 4 0 0 1 4-4h20a4 4 0 0 1 4 4v6" fill="none" stroke="#2a2046" stroke-width="3"/>
+    <rect x="2" y="14" width="60" height="36" rx="7" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
+    <circle cx="17" cy="33" r="10" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="17" cy="33" r="4" fill="#2a2046"/>
+    <circle cx="47" cy="33" r="10" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="47" cy="33" r="4" fill="#2a2046"/>
+    <rect x="27" y="20" width="10" height="6" rx="2" fill="#fff" stroke="#2a2046" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-trash" viewBox="0 0 48 58">
+    <rect x="4" y="8" width="40" height="7" rx="3" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M18 8V4h12v4" fill="none" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M8 15h32l-3 39H11z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M18 22v25M24 22v25M30 22v25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-code" viewBox="0 0 64 54">
+    <rect x="2" y="4" width="60" height="46" rx="7" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M2 11a7 7 0 0 1 7-7h46a7 7 0 0 1 7 7v5H2z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M22 26l-8 7 8 7M42 26l8 7-8 7M35 23l-6 20" fill="none" stroke="#2a2046" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-vinyl" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="29" fill="#2a2046" stroke="#2a2046" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="23" fill="none" stroke="#5a4a92" stroke-width="1.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#5a4a92" stroke-width="1.5"/>
+    <path d="M14 18a24 24 0 0 1 14-9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="32" cy="32" r="11" fill="currentColor"/><circle cx="32" cy="32" r="2.5" fill="#fff"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 48 58">
+    <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="x-close" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="x-min" viewBox="0 0 12 12"><path d="M2 9h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="x-max" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+</svg>
+
+<script>
+{
+/* ---------- edit your content here ---------- */
+const ME = {
+  name: 'Sara', full: 'Sara Anurag Somani',
+  bio: "I'm a computer science master's student at NYU Tandon with a background in mechatronics and robotics. I like building where hardware meets software: LiDAR perception for robots, H-bridges from scratch, games on tiny LCD screens. Open a folder and look around.",
+  email: 'sarasomani23@gmail.com',
+  links: [['GitHub','https://github.com/SXRXSHARK','github.com/SXRXSHARK'],['Spotify','https://open.spotify.com/user/sarasomani23','SXRX ✨'],['LinkedIn','https://www.linkedin.com/in/sara-somani-b30052217','linkedin.com/in/sara-somani-b30052217']]
+};
+
+const FS = {
+  welcome:{name:'welcome.txt',kind:'welcome',c:'pink',icon:'star',w:540},
+  about:{name:'about_me.txt',kind:'about',c:'pink',icon:'doc',w:500},
+
+  ach:{name:'achievements',kind:'folder',c:'pink',icon:'folder',kids:['a1','a2','a3']},
+  a1:{name:'deepmind_badge',kind:'item',c:'pink',icon:'award',t:'Virtual badge, APRIL AI × Google DeepMind internship',when:'July 2025',where:'Edinburgh, United Kingdom',
+      what:'Awarded for presenting my work on skyrmion-MTJ logic and compact modelling on the final day of the internship, including a poster session. I also contributed to a collaborative research paper on the project outcomes.',tags:['research','spintronics','poster']},
+  a2:{name:'first_class_results',kind:'item',c:'pink',icon:'award',t:'First-class results, BEng Mechatronics and Robotics',when:'2024 to 2026',where:'University of Leeds',
+      what:'Achieved a 1:1 (first class) in both my second and final years.',tags:['academics']},
+  a3:{name:'excellence_award',kind:'item',c:'pink',icon:'award',t:'Good Progress and Excellence Award',where:'Nanyang Polytechnic, Singapore',
+      what:'Recognised for outstanding performance during my internship at Systems on Silicon Manufacturing Company, and for consistent academic improvement and dedication in the Electronic and Computer Engineering programme.',tags:['internship','academics']},
+
+  proj:{name:'projects',kind:'folder',c:'blue',icon:'folder',kids:['fyp','drone','pg','pi']},
+  fyp:{name:'lidar_robot_navigation',kind:'item',c:'blue',icon:'star',w:560,t:'XAI-guided LiDAR perception for autonomous robot navigation in confined spaces',when:'2025 to 2026',where:'Final year project, University of Leeds',
+      what:'A ROS 2 perception system for autonomous inspection inside a simulated aircraft wing fuel tank, using LiDAR and an IMU.',
+      pts:['Aligned LiDAR scans with a CAD model using FCGF, TEASER++ and ICP point-cloud registration.','Built a labelled point-cloud dataset from ROS 2 bag recordings and trained a Point Transformer classifier in Python and PyTorch.','Used SHAP explainable AI to investigate high-confidence prediction errors and to support waypoint validation and rescanning.','Reached 99.89% offline classification accuracy; the validate-and-rescan step raised simulated waypoint accuracy from 75.0% to 91.7%.'],
+      tags:['ROS 2','LiDAR','PyTorch','Point Transformer','SHAP','point clouds']},
+  drone:{name:'drone_thrust_rig',kind:'item',c:'blue',icon:'doc',t:'Bidirectional cage-drone propeller and thrust test rig',where:'Individual project',
+      what:'Designed a three-blade bidirectional propeller and protective cage in SolidWorks, then built a load-cell thrust test rig with an Arduino, HX711 amplifier, ESC and brushless motor to compare forward and reverse thrust, with and without the cage.',tags:['SolidWorks','Arduino','HX711','test rig']},
+  pg:{name:'group_projects',kind:'folder',c:'blue',icon:'folder',kids:['g1','g2','g3','g4']},
+  g1:{name:'autonomous_buggy',kind:'item',c:'blue',icon:'doc',t:'Autonomous buggy',where:'Group project',
+      what:'Designed and assembled an H-bridge from scratch to drive the wheels, built a custom controller, and added headlights and a speaker.',tags:['H-bridge','circuit design','embedded']},
+  g2:{name:'statistics_calculator',repo:'Statistics_Calculator',kind:'item',c:'blue',icon:'doc',t:'Statistics calculator',where:'Group project',
+      what:'A tool that computes statistical measures from manual input, CSV files and images, using parsing and processing algorithms.',tags:['software','parsing','data']},
+  g3:{name:'mechanical_catapult',kind:'item',c:'blue',icon:'doc',t:'Mechanical catapult',where:'Group project',
+      what:'Engineered a catapult that launches softballs 1 to 5 m, sized with energy and trajectory calculations.',tags:['mechanics','design']},
+  g4:{name:'crank_slider',kind:'item',c:'blue',icon:'doc',t:'Crank-slider mechanism',where:'Group project',
+      what:'A precision mechanism that transfers objects from a moving train onto a platform.',tags:['mechanisms','design']},
+  pi:{name:'solo_projects',kind:'folder',c:'blue',icon:'folder',kids:['i1','i2','i3']},
+  i1:{name:'spaceship_warriors',repo:'Spaceship-Warriors-Project',kind:'item',c:'blue',icon:'doc',t:'Spaceship Warriors (C++)',where:'Individual project',
+      what:'A game on an LCD display, with my own graphics rendering and player controls.',tags:['C++','embedded','game']},
+  i2:{name:'smart_washing_machine',repo:'Washing_Machine',kind:'item',c:'blue',icon:'doc',t:'Smart washing machine',where:'Individual project',
+      what:'A prototype with a countdown timer and an LDR light sensor for automated operation.',tags:['Arduino','sensors']},
+  i3:{name:'morse_code',repo:'morsecode_widget',kind:'item',c:'blue',icon:'doc',t:'Morse code encoder and decoder (Python)',where:'Individual project',
+      what:'A Python program that encodes and decodes Morse code for text communication.',tags:['Python']},
+
+  exp:{name:'experience',kind:'folder',c:'violet',icon:'folder',kids:['e1','e2','e3','e4','vol']},
+  e1:{name:'deepmind_research_intern',kind:'item',c:'violet',icon:'doc',t:'Research intern, APRIL AI × Google DeepMind',when:'June to July 2025',where:'Edinburgh, United Kingdom',
+      what:'Studied skyrmions and MTJ-based logic devices, built schematics for MTJ and skyrmion logic circuits and analysed their behaviour.',
+      pts:['Learned LaTeX for research writing and produced a technical poster.','Presented in academic discussions and project showcases.','Taught older adults to use AI tools through the ACE x IT programme.'],tags:['research','circuits','LaTeX']},
+  e2:{name:'ssmc_wafer_engineer',kind:'item',c:'violet',icon:'doc',t:'Wafer engineer, Technology Department',when:'March to August 2022',where:'Systems on Silicon Manufacturing Company (SSMC), Singapore',
+      what:'Spotted bottlenecks in wafer tracking and built a tracking system with Excel VBA macros that made it faster for the team to locate wafers.',
+      pts:['Processed wafers in the cleanroom for shipment, scrap or termination, following each procedure exactly.','Managed several tasks at once to meet shipment deadlines.'],tags:['VBA','semiconductors','cleanroom']},
+  e3:{name:'tuition_teacher',kind:'item',c:'violet',icon:'doc',t:'Tuition and student care teacher',when:'February to August 2023',where:'EDUFirst Learning Centre, Singapore',
+      what:'Taught mainly maths and science with lesson plans tailored to each student, tracked progress, and mentored students on time management and exam strategy.',tags:['teaching','mentoring']},
+  e4:{name:'social_committee',kind:'item',c:'violet',icon:'doc',t:'Secretary, social committee',when:'2024 to 2025',where:'Ellerslie Global Residence, University of Leeds',
+      what:'Organised residence events and was the main point of contact between committee members and residents.',tags:['leadership','events']},
+  vol:{name:'volunteering',kind:'folder',c:'violet',icon:'folder',kids:['v1','v2','v3','v4']},
+  v1:{name:'sinda_youth_club',kind:'item',c:'violet',icon:'doc',t:'SINDA Youth Club',where:'Singapore',
+      what:'Spoke with migrant workers in Singapore to understand their challenges, and proposed transport safety reforms.',tags:['community']},
+  v2:{name:'lions_community_service',kind:'item',c:'violet',icon:'doc',t:'Lions Community Service Foundation',where:'Singapore',
+      what:'Helped underprivileged families, older people and young people through local community service projects.',tags:['community']},
+  v3:{name:'hong_kong_exchange',kind:'item',c:'violet',icon:'doc',t:'Foreign exchange programme',where:'Hong Kong',
+      what:'Worked with local students on community initiatives, joined cross-cultural workshops and supported underprivileged communities.',tags:['exchange','community']},
+  v4:{name:'ai_club',kind:'item',c:'violet',icon:'doc',t:'AI Club',
+      what:'Joined discussions and hands-on projects on artificial intelligence and its uses in engineering.',tags:['AI']},
+
+  edu:{name:'education',kind:'folder',c:'pink',icon:'folder',kids:['d1','d2','d3','d4']},
+  d1:{name:'nyu_msc_cs',kind:'item',c:'pink',icon:'doc',t:'MSc Computer Science',when:'2026 to 2028',where:'New York University, Tandon School of Engineering',
+      what:'In progress. First semester: Intro to Operating Systems, Computer Networking and Web Search Engines, alongside a data science bootcamp.',tags:['in progress']},
+  d2:{name:'leeds_beng',kind:'item',c:'pink',icon:'doc',t:'BEng Mechatronics and Robotics',when:'2023 to 2026',where:'University of Leeds, United Kingdom',
+      what:'First class (1:1) in second and final year, 2:1 in first year. Final year project on XAI-guided LiDAR perception for robots.',tags:['robotics','1:1']},
+  d3:{name:'nyp_diploma',kind:'item',c:'pink',icon:'doc',t:'Diploma in Electronic and Computer Engineering',when:'2020 to 2023',where:'Nanyang Polytechnic, Singapore',
+      what:'Focused on the semiconductor industry.',tags:['electronics','semiconductors']},
+  d4:{name:'o_levels',kind:'item',c:'pink',icon:'doc',t:'GCE O-Levels',when:'2016 to 2019',where:'Yuying Secondary School, Singapore',
+      what:'Triple maths and combined physics and chemistry.',tags:[]},
+
+  github:{name:'github',kind:'github',c:'blue',icon:'code',w:640},
+  spotify:{name:'spotify',kind:'spotify',c:'pink',icon:'vinyl',w:420},
+  skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
+  contact:{name:'contact.txt',kind:'contact',c:'violet',icon:'doc',w:500},
+  radio:{name:'lofi.radio',kind:'radio',c:'violet',icon:'radio',w:340},
+  trash:{name:'trash',kind:'folder',c:'blue',icon:'trash',kids:['t1']},
+  t1:{name:'self_doubt.txt',kind:'item',c:'blue',icon:'doc',t:'self_doubt.txt',when:'deleted',where:'trash',what:'This file was moved to the trash and will not be restored.',tags:[]}
+};
+const SKILLS = [
+  ['Programming',['C / C++','Python','HTML, CSS & JavaScript','Excel VBA macros','Arduino','HDL']],
+  ['Robotics & AI',['ROS 2','LiDAR & IMU','point-cloud registration (ICP, TEASER++, FCGF)','PyTorch','Point Transformer','SHAP']],
+  ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','H-bridge & motor control','SolidWorks']],
+  ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
+  ['Languages',['English','Hindi']]];
+const DESK = ['about','ach','proj','exp','edu','skills','contact','github','spotify','radio','trash'];
+
+/* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
+const GH_USER = 'SXRXSHARK';
+const GH = {live:false, tried:false, followers:1, publicRepos:5, total:29, snapDate:'Dec 3, 2026',
+  repos:[
+    {name:'cs6913-hw3-bm25-vs-dense',lang:'C++',stars:0,pushed:'2026-11-17'},
+    {name:'morsecode_widget',lang:'HTML',stars:0,pushed:'2026-09-19'},
+    {name:'Spaceship-Warriors-Project',lang:'C++',stars:0,pushed:'2026-09-19'},
+    {name:'Statistics_Calculator',lang:'C++',stars:0,pushed:'2026-09-19'},
+    {name:'Washing_Machine',lang:'C++',stars:0,pushed:'2026-09-19'}],
+  counts:{'2026-09-19':18,'2026-10-03':1,'2026-10-04':7,'2026-10-18':1,'2026-11-04':1,'2026-11-05':1},
+  first:'2025-11-30', last:'2026-12-03', days:null};
+/* your own descriptions win over GitHub's; repos not listed here use GitHub's description */
+const GH_DESC = {
+  'cs6913-hw3-bm25-vs-dense':"Compares BM25 keyword ranking with dense vector retrieval, for NYU's Web Search Engines course (CS 6913).",
+  'morsecode_widget':'A Morse code encoder and decoder that runs in the browser.',
+  'Spaceship-Warriors-Project':'A Space Invaders-style game for the STM32 Nucleo board, with start-screen animations and player controls on an LCD.',
+  'Statistics_Calculator':'A C++ command-line tool that computes statistics from typed input or CSV files, behind a validated menu.',
+  'Washing_Machine':'An embedded washing machine controller with on/off logic, audio feedback, a countdown timer and a light sensor.'};
+const LANG = {'C++':'#f34b7d','HTML':'#e34c26','Python':'#3572a5','JavaScript':'#f1e05a','C':'#555555','CSS':'#663399','Jupyter Notebook':'#da5b0b'};
+
+/* Spotify: put a public playlist link in embed to show a playable player (works once the site is hosted on its own) */
+const SPOT = {name:'SXRX ✨', url:'https://open.spotify.com/user/sarasomani23', embed:''};
+/* -------------------------------------------- */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico = (n) => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const desk = $('#desk'), wins = $('#wins'), tasks = $('#tasks');
+const open = {}; let z = 10, count = 0;
+const small = matchMedia('(max-width:700px)');
+
+/* wallpaper: stars and a glowing skyline, from a seeded random so it never shifts */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+$('#stars').innerHTML = Array.from({length:70}, () => `<circle cx="${(rnd()*1600)|0}" cy="${(rnd()*480)|0}" r="${(rnd()*1.8+.6).toFixed(1)}" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
+let city = '', x = -20;
+while (x < 1620) {
+  const w = 44 + rnd()*80, h = 90 + rnd()*210, y = 900 - h;
+  city += `<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h+40|0}" fill="${rnd()<.5?'#3a2a78':'#45338a'}"/>`;
+  for (let wy = y + 14; wy < 880; wy += 20) for (let wx = x + 9; wx < x + w - 12; wx += 15)
+    if (rnd() < .22) city += `<rect x="${wx|0}" y="${wy|0}" width="7" height="10" rx="1" fill="${rnd()<.7?'#ffc7e0':'#bfe0ff'}" opacity=".9"/>`;
+  x += w + 4 + rnd()*10;
+}
+$('#city').innerHTML = city;
+
+/* desktop icons */
+$('#icons').innerHTML = DESK.map(id => `<button class="ic c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`).join('');
+
+/* window bodies */
+const fileBtn = id => `<button class="file c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`;
+const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const fmt = (d, o) => d.toLocaleDateString('en-US', o);
+const lvl = n => n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 11 ? 3 : 4;
+function calendar() {
+  let days = GH.days;
+  if (!days) { days = []; for (let d = ymd(GH.first); d <= ymd(GH.last); d.setDate(d.getDate() + 1)) days.push({date:key(d), count:GH.counts[key(d)] || 0}); }
+  const pad = ymd(days[0].date).getDay(), S = 13, top = 24;
+  const cols = Math.ceil((days.length + pad) / 7);
+  let cells = '', labels = '', lastCol = -9;
+  days.forEach((d, i) => {
+    const dt = ymd(d.date), idx = i + pad, c = Math.floor(idx / 7), r = idx % 7;
+    cells += `<rect x="${c * S}" y="${top + r * S}" width="10" height="10" rx="2.5" class="l${lvl(+d.count || 0)}"><title>${+d.count || 0} on ${fmt(dt, {month:'short', day:'numeric', year:'numeric'})}</title></rect>`;
+    if (dt.getDate() <= 7 && r === 0 && c - lastCol > 2) { labels += `<text x="${c * S}" y="15">${fmt(dt, {month:'short'})}</text>`; lastCol = c; }
+  });
+  return `<div class="cal"><svg viewBox="0 0 ${cols * S} ${top + 7 * S}" role="img" aria-label="${GH.total} contributions in the last year">${labels}${cells}</svg></div>`;
+}
+function githubBody() {
+  const sw = n => `<svg viewBox="0 0 12 12"><rect width="12" height="12" rx="3" class="l${n}"/></svg>`;
+  const repos = [...GH.repos].sort((a, b) => b.pushed.localeCompare(a.pushed));
+  return `<div class="gh-top"><div class="av" aria-hidden="true">S<img src="https://avatars.githubusercontent.com/${GH_USER}" alt="" onerror="this.remove()"></div>
+    <div><h2>Sara Anurag Somani</h2><div class="stats"><span>@${GH_USER}</span><span>New York</span><span>${GH.publicRepos} public repos</span><span>${GH.followers} ${GH.followers === 1 ? 'follower' : 'followers'}</span></div></div></div>
+    <h3 style="margin-top:0">${GH.total} contributions in the last year</h3>${calendar()}
+    <div class="legend"><span>Busiest day: ${busiest()}</span><span>Less ${[0,1,2,3,4].map(sw).join('')} More</span></div>
+    <h3>Repositories</h3><ul class="repos">${repos.map(r => `<li class="repo"><a class="rn" href="https://github.com/${GH_USER}/${encodeURIComponent(r.name)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+      ${GH_DESC[r.name] || r.desc ? `<p>${esc(GH_DESC[r.name] || r.desc)}</p>` : ''}
+      <div class="rmeta">${r.lang ? `<span class="lang"><i style="background:${LANG[r.lang] || '#b69cff'}"></i>${esc(r.lang)}</span>` : ''}${r.stars ? `<span>${r.stars} ★</span>` : ''}<span>Updated ${fmt(ymd(r.pushed), {month:'short', day:'numeric', year:'numeric'})}</span></div></li>`).join('')}</ul>
+    <a class="btn c-blue" href="https://github.com/${GH_USER}" target="_blank" rel="noopener">Open my GitHub</a>`;
+}
+function busiest() {
+  const all = GH.days ? GH.days.map(d => [d.date, +d.count]) : Object.entries(GH.counts);
+  const [d, n] = all.reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
+  return n ? `${n} on ${fmt(ymd(d), {month:'short', day:'numeric'})}` : 'none yet';
+}
+async function ghLive() {
+  if (GH.tried) return; GH.tried = true;
+  try {
+    const [u, r, c] = await Promise.allSettled([
+      fetch(`https://api.github.com/users/${GH_USER}`).then(x => x.ok ? x.json() : Promise.reject()),
+      fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=pushed`).then(x => x.ok ? x.json() : Promise.reject()),
+      fetch(`https://github-contributions-api.jogruber.de/v4/${GH_USER}?y=last`).then(x => x.ok ? x.json() : Promise.reject())]);
+    if (u.status === 'fulfilled') { GH.followers = +u.value.followers || 0; GH.publicRepos = +u.value.public_repos || 0; GH.live = true; }
+    if (r.status === 'fulfilled' && Array.isArray(r.value)) { GH.repos = r.value.filter(x => !x.fork).map(x => ({name:String(x.name), desc:x.description ? String(x.description) : '', lang:x.language ? String(x.language) : '', stars:+x.stargazers_count || 0, pushed:String(x.pushed_at || '').slice(0, 10)})); GH.live = true; }
+    if (c.status === 'fulfilled' && Array.isArray(c.value.contributions)) { GH.days = c.value.contributions; GH.total = +(c.value.total && c.value.total.lastYear) || 0; GH.live = true; }
+  } catch (e) {}
+  if (GH.live && open.github) { open.github.el.querySelector('.bd').innerHTML = githubBody(); open.github.el.querySelector('.status').textContent = statusText('github'); open.github.el.querySelectorAll('.cal').forEach(c => { c.scrollLeft = c.scrollWidth; }); }
+}
+function statusText(id) {
+  const f = FS[id];
+  if (f.kind === 'folder') return `${f.kids.length} ${f.kids.length === 1 ? 'item' : 'items'}`;
+  if (f.kind === 'github') return GH.live ? 'Live from GitHub' : `Snapshot from ${GH.snapDate}`;
+  return '';
+}
+function body(id) {
+  const f = FS[id];
+  if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
+    <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
+  if (f.kind === 'github') { ghLive(); return githubBody(); }
+  if (f.kind === 'spotify') return `<div class="sp"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>My corner of Spotify. Come see what I've been listening to.</p></div>
+    <a class="btn c-pink" href="${esc(SPOT.url)}" target="_blank" rel="noopener">Open my Spotify</a>
+    ${SPOT.embed ? `<iframe src="${esc(SPOT.embed.replace('open.spotify.com/', 'open.spotify.com/embed/'))}" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}</div>`;
+  if (f.kind === 'folder') return f.kids.length ? `<div class="files">${f.kids.map(fileBtn).join('')}</div>` : `<p class="empty">This folder is empty.</p>`;
+  if (f.kind === 'item') return `<div class="head">${ico(f.icon)}<div><h2>${esc(f.t)}</h2></div></div>
+    ${f.when || f.where ? `<dl class="meta">${f.when ? `<dt>When</dt><dd>${esc(f.when)}</dd>` : ''}${f.where ? `<dt>Where</dt><dd>${esc(f.where)}</dd>` : ''}</dl>` : ''}
+    <p>${esc(f.what)}</p>${f.pts ? `<ul class="pts">${f.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${f.tags.length ? `<ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${f.repo ? `<a class="btn c-blue codelink" href="https://github.com/${GH_USER}/${esc(f.repo)}" target="_blank" rel="noopener">View code on GitHub</a>` : ''}`;
+  if (f.kind === 'about') return `<h2>${esc(ME.full)}</h2><p>${esc(ME.bio)}</p>
+    <p>I've studied in Singapore, Leeds and now New York, moving from electronics and semiconductors to robotics and now computer science. Along the way I've worked in a wafer fab cleanroom, done research with APRIL AI and Google DeepMind, and taught maths and science.</p>
+    <p>Away from the desk I'm usually travelling, taking photos or out on a cross-country run.</p>
+    <div class="quick"><button class="btn c-pink" data-open="ach">Open achievements</button><button class="btn c-blue" data-open="edu">Open education</button></div>`;
+  if (f.kind === 'skills') return `<h2>What I work with</h2>${SKILLS.map(([g, l]) => `<h3>${esc(g)}</h3><ul class="tags">${l.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}`;
+  if (f.kind === 'contact') return `<h2>Let's talk</h2><p>I'm open to internships, research and engineering roles. Email is the fastest way to reach me.</p>
+    <ul class="links"><li><span>Email</span><a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a></li>
+    ${ME.links.map(([n, u, t]) => `<li><span>${esc(n)}</span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+  if (f.kind === 'radio') return `<div class="radio"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div><div class="np">${radioOn ? 'on air' : 'off air'}</div><p class="fine" style="margin:4px 0 0">soft chords and vinyl crackle, made live in your browser</p></div>
+    <button class="btn c-violet rbtn" data-radio>${radioOn ? 'Pause' : 'Play'}</button></div>`;
+  return '';
+}
+
+/* window manager */
+function focusWin(id) {
+  for (const k in open) { open[k].el.classList.toggle('on', k === id); open[k].task.setAttribute('aria-pressed', k === id && !open[k].el.classList.contains('min')); }
+  if (id && open[id]) open[id].el.style.zIndex = ++z;
+}
+function openWin(id) {
+  if (open[id]) { open[id].el.classList.remove('min'); focusWin(id); open[id].el.querySelector('.bd').focus({preventScroll:true}); return; }
+  const f = FS[id], el = document.createElement('section');
+  el.className = `win c-${f.c}`; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', f.name);
+  el.innerHTML = `<header class="tb">${ico(f.icon)}<span class="tt">${esc(f.name)}</span><div class="ctl">
+    <button data-act="min" aria-label="Minimize"><svg><use href="#x-min"/></svg></button>
+    <button class="mx" data-act="max" aria-label="Maximize"><svg><use href="#x-max"/></svg></button>
+    <button data-act="close" aria-label="Close"><svg><use href="#x-close"/></svg></button></div></header>
+    <div class="bd" tabindex="-1">${body(id)}</div>${statusText(id) ? `<div class="status">${statusText(id)}</div>` : ''}`;
+  const dw = desk.clientWidth, dh = desk.clientHeight;
+  const w = Math.min(f.w || (f.kind === 'folder' ? 540 : 470), dw - 20);
+  const n = count++ % 6;
+  const iw = small.matches ? 0 : $('#icons').offsetWidth + 10;
+  let left = id === 'welcome' ? Math.max(iw + 10, (dw - w) / 2 + 40) : iw + 20 + n * 32 + (f.kind === 'item' ? 120 : 0);
+  let top = id === 'welcome' ? Math.max(10, dh * .14) : 30 + n * 30;
+  left = Math.min(Math.max(10, left), Math.max(10, dw - w - 10));
+  el.style.cssText = `left:${left}px;top:${Math.min(top, dh - 200)}px;width:${w}px;z-index:${++z}`;
+  wins.appendChild(el);
+  el.querySelectorAll('.cal').forEach(c => { c.scrollLeft = c.scrollWidth; });
+  if (!small.matches) el.style.top = Math.max(10, Math.min(el.offsetTop, dh - el.offsetHeight - 10)) + 'px';
+  const task = document.createElement('button');
+  task.className = `task c-${f.c}`; task.textContent = f.name; task.dataset.task = id;
+  tasks.appendChild(task);
+  open[id] = {el, task};
+  drag(el, el.querySelector('.tb'));
+  el.addEventListener('pointerdown', () => focusWin(id));
+  el.addEventListener('click', e => {
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    if (a.dataset.act === 'close') closeWin(id);
+    if (a.dataset.act === 'min') { el.classList.add('min'); focusWin(null); }
+    if (a.dataset.act === 'max') el.classList.toggle('max');
+  });
+  el.querySelector('.tb').addEventListener('dblclick', e => { if (!e.target.closest('button')) el.classList.toggle('max'); });
+  focusWin(id); el.querySelector('.bd').focus({preventScroll:true});
+}
+function closeWin(id) {
+  if (!open[id]) return;
+  open[id].el.remove(); open[id].task.remove(); delete open[id];
+  const top = Object.keys(open).filter(k => !open[k].el.classList.contains('min')).sort((a, b) => open[b].el.style.zIndex - open[a].el.style.zIndex)[0];
+  focusWin(top || null);
+}
+function drag(el, handle) {
+  let sx, sy, ox, oy, on = false;
+  handle.addEventListener('pointerdown', e => {
+    if (e.target.closest('button') || small.matches || el.classList.contains('max')) return;
+    on = true; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+    handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!on) return;
+    const dw = desk.clientWidth, dh = desk.clientHeight;
+    el.style.left = Math.min(Math.max(ox + e.clientX - sx, 80 - el.offsetWidth), dw - 80) + 'px';
+    el.style.top = Math.min(Math.max(oy + e.clientY - sy, 0), dh - 44) + 'px';
+  });
+  const stop = () => { on = false; };
+  handle.addEventListener('pointerup', stop); handle.addEventListener('pointercancel', stop);
+}
+
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]'); if (o) { openWin(o.dataset.open); return; }
+  const t = e.target.closest('[data-task]');
+  if (t) { const w = open[t.dataset.task].el; const active = w.classList.contains('on') && !w.classList.contains('min');
+    if (active) { w.classList.add('min'); focusWin(null); } else openWin(t.dataset.task); return; }
+  if (e.target.closest('[data-radio]')) toggleRadio();
+});
+$('#start').addEventListener('click', () => openWin('welcome'));
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const id = Object.keys(open).find(k => open[k].el.classList.contains('on'));
+  if (id) { closeWin(id); const next = Object.keys(open).find(k => open[k].el.classList.contains('on')); if (next) open[next].el.querySelector('.bd').focus({preventScroll:true}); }
+});
+
+/* clock */
+const tick = () => { const d = new Date();
+  $('#clock').textContent = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  $('#date').textContent = d.toLocaleDateString([], {weekday:'short', month:'short', day:'numeric', year:'numeric'});
+  $('#date').dateTime = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+tick(); setInterval(tick, 15000);
+
+/* lofi radio: chords + bass + vinyl crackle, synthesized with Web Audio */
+let ac = null, bus = null, radioOn = false, loop = null, step = 0;
+const CH = [[174.61,220,261.63,329.63],[164.81,196,246.94,293.66],[146.83,174.61,220,261.63],[130.81,164.81,196,246.94]];
+function chord() {
+  const f = CH[step++ % 4], t = ac.currentTime + .05;
+  f.forEach((hz, i) => {
+    const o = ac.createOscillator(), g = ac.createGain(), s = t + i * .04;
+    o.type = 'triangle'; o.frequency.value = hz; o.detune.value = (Math.random() - .5) * 14;
+    g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.14, s + .06); g.gain.exponentialRampToValueAtTime(.001, s + 2.9);
+    o.connect(g).connect(bus); o.start(s); o.stop(s + 3);
+  });
+  const b = ac.createOscillator(), bg = ac.createGain();
+  b.type = 'sine'; b.frequency.value = f[0] / 2;
+  bg.gain.setValueAtTime(.32, t); bg.gain.exponentialRampToValueAtTime(.001, t + 2.4);
+  b.connect(bg).connect(bus); b.start(t); b.stop(t + 2.5);
+}
+function setup() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300;
+  const master = ac.createGain(); master.gain.value = .5;
+  bus = lp; lp.connect(master).connect(ac.destination);
+  const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() < .0007 ? (Math.random() * 2 - 1) * .7 : (Math.random() * 2 - 1) * .012;
+  const n = ac.createBufferSource(), ng = ac.createGain(); n.buffer = buf; n.loop = true; ng.gain.value = .6;
+  n.connect(ng).connect(master); n.start();
+}
+function toggleRadio() {
+  try {
+    if (!ac) setup();
+    radioOn = !radioOn;
+    if (radioOn) { ac.resume(); chord(); loop = setInterval(chord, 2800); }
+    else { clearInterval(loop); ac.suspend(); }
+  } catch (err) { radioOn = false; }
+  document.body.classList.toggle('playing', radioOn);
+  document.querySelectorAll('.rbtn').forEach(b => b.textContent = radioOn ? 'Pause' : 'Play');
+  document.querySelectorAll('.np').forEach(b => b.textContent = radioOn ? 'on air' : 'off air');
+}
+
+openWin('welcome');
+}
+</script>
+</body>
+</html>
