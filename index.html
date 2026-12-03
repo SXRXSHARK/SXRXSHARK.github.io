@@ -132,6 +132,42 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid #2a2046;display:none}
 .playing .dot{display:inline-block}
 
+/* living wallpaper */
+.wall stop{transition:stop-color 2.5s ease}
+.s0{stop-color:var(--k0)}.s1{stop-color:var(--k1)}.s2{stop-color:var(--k2)}.s3{stop-color:var(--k3)}
+.stars,.orb,#clouds,#lit{transition:opacity 2.5s ease}
+.tw{animation:tw 3.5s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.15}}
+.cl{fill:var(--cloud);animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-520px)}to{transform:translateX(2100px)}}
+.fx,.flash,.fog{position:absolute;inset:0;pointer-events:none}
+.fx{width:100%;height:100%}
+.flash{background:#f3eaff;opacity:0}
+.flash.go{animation:flash .7s ease-out}
+@keyframes flash{0%,30%{opacity:.55}10%{opacity:.1}100%{opacity:0}}
+.fog{opacity:0;transition:opacity 2.5s ease;overflow:hidden}
+.fog i{position:absolute;left:-30%;width:160%;height:28%;border-radius:50%;background:radial-gradient(closest-side,rgba(236,228,255,.55),transparent);filter:blur(10px);animation:fog 40s ease-in-out infinite alternate}
+.fog i:nth-child(1){top:38%}.fog i:nth-child(2){top:55%;animation-duration:55s;animation-delay:-20s}.fog i:nth-child(3){top:70%;animation-duration:47s;animation-delay:-9s}
+@keyframes fog{to{transform:translateX(18%)}}
+/* weather app */
+.wx-now{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:6px}
+.wx-now>svg{width:96px;height:96px;flex:none}
+.temp{font:600 clamp(48px,9vw,64px)/1 var(--px)}
+.cond{font:600 20px var(--px);margin:4px 0 0}
+.wx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.wx-grid div{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--chip)}
+.wx-grid dt{font-size:13px;color:var(--soft)}.wx-grid dd{margin:0;font:600 18px var(--px)}.wx-grid dd span{white-space:nowrap}
+.hours{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.hours div{flex:none;width:68px;display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:12px;background:var(--chip);font-size:14px}
+.hours svg{width:30px;height:30px}.hours b{font:600 16px var(--px)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.seg button{min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--win);font:15px var(--px);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--c,var(--blue));color:#2a2046;border-color:#2a2046}
+.wx-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+/* tray buttons */
+.tbtn{height:40px;min-width:40px;padding:0 10px;border:2px solid var(--line);border-radius:11px;background:var(--win);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:15px var(--px);flex:none}
+.tbtn svg{width:24px;height:24px;flex:none}
+.tbtn:hover{background:var(--chip)}
 @media(max-width:700px){
   .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
   .ic{width:100%}
@@ -140,37 +176,42 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .tb{cursor:default}
   .ctl .mx{display:none}
   .start span{display:none}
+  .wchip span{display:none}
+  .tray{gap:6px}
   .task{max-width:120px}
 }
-@media(prefers-reduced-motion:reduce){.win{animation:none}.playing .eq i{animation:none;height:34px}}
+@media(prefers-reduced-motion:reduce){.win{animation:none}.tw,.cl,.fog i{animation:none}.flash.go{animation:none}.playing .eq i{animation:none;height:34px}}
 </style>
 </head>
 <body>
 <div class="desk" id="desk">
-  <svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="wall" id="wall" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#22174a"/><stop offset=".42" stop-color="#5a3f9e"/>
-        <stop offset=".72" stop-color="#d77fb6"/><stop offset="1" stop-color="#ffc3d9"/>
+        <stop offset="0" class="s0"/><stop offset=".42" class="s1"/><stop offset=".72" class="s2"/><stop offset="1" class="s3"/>
       </linearGradient>
       <radialGradient id="glow"><stop offset="0" stop-color="#ffe3f1" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3f1" stop-opacity="0"/></radialGradient>
+      <radialGradient id="sunglow"><stop offset="0" stop-color="#fff1c9" stop-opacity=".7"/><stop offset="1" stop-color="#ffd6e8" stop-opacity="0"/></radialGradient>
       <radialGradient id="moonf" cx=".4" cy=".35"><stop offset="0" stop-color="#fff6fb"/><stop offset="1" stop-color="#ffd0e6"/></radialGradient>
+      <radialGradient id="sunf" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe9"/><stop offset="1" stop-color="#ffd9a8"/></radialGradient>
     </defs>
     <rect width="1600" height="1000" fill="url(#sky)"/>
-    <g id="stars" fill="#fff"></g>
-    <circle cx="1210" cy="250" r="260" fill="url(#glow)"/>
-    <circle cx="1210" cy="250" r="92" fill="url(#moonf)"/>
-    <circle cx="1180" cy="228" r="14" fill="#f6bcd8" opacity=".6"/><circle cx="1238" cy="282" r="9" fill="#f6bcd8" opacity=".6"/>
-    <g fill="#ffb3d4" opacity=".55">
-      <ellipse cx="1120" cy="330" rx="150" ry="22"/><ellipse cx="1220" cy="314" rx="90" ry="20"/>
-      <ellipse cx="420" cy="420" rx="210" ry="26"/><ellipse cx="530" cy="402" rx="110" ry="22"/>
-      <ellipse cx="820" cy="560" rx="260" ry="28" opacity=".8"/>
+    <g id="stars" class="stars" fill="#fff"></g>
+    <g id="sun" class="orb"><circle cx="1210" cy="260" r="300" fill="url(#sunglow)"/><circle cx="1210" cy="260" r="84" fill="url(#sunf)"/></g>
+    <g id="moon" class="orb">
+      <circle cx="1210" cy="250" r="260" fill="url(#glow)"/>
+      <circle cx="1210" cy="250" r="92" fill="url(#moonf)"/>
+      <circle cx="1180" cy="228" r="14" fill="#f6bcd8" opacity=".6"/><circle cx="1238" cy="282" r="9" fill="#f6bcd8" opacity=".6"/>
     </g>
+    <g id="clouds"></g>
     <path d="M0 745C250 690 470 780 720 735S1220 680 1600 745V1000H0Z" fill="#8f72d6" opacity=".55"/>
     <g id="city"></g>
     <path d="M0 905C300 865 520 935 820 902S1310 862 1600 912V1000H0Z" fill="#241a4d"/>
     <path d="M0 905C300 865 520 935 820 902S1310 862 1600 912" fill="none" stroke="#ffb3d4" stroke-opacity=".35" stroke-width="3"/>
   </svg>
+  <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+  <div class="flash" id="flash" aria-hidden="true"></div>
 
   <nav class="icons" id="icons" aria-label="Desktop"></nav>
 
@@ -188,7 +229,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <span>sara.os</span>
   </button>
   <div class="tasks" id="tasks" role="toolbar" aria-label="Open windows"></div>
-  <div class="tray"><span class="dot" title="Radio is playing"></span><div class="when"><time id="clock"></time><time id="date"></time></div></div>
+  <div class="tray"><span class="dot" title="Radio is playing"></span><button class="tbtn wchip" id="wchip" data-open="weather" aria-label="Open weather"><svg><use href="#w-sun"/></svg><span id="wtemp">--</span></button><button class="tbtn" id="theme"><svg><use href="#t-moon"/></svg></button><div class="when"><time id="clock"></time><time id="date"></time></div></div>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -233,6 +274,22 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <path d="M14 18a24 24 0 0 1 14-9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="32" cy="32" r="11" fill="currentColor"/><circle cx="32" cy="32" r="2.5" fill="#fff"/>
   </symbol>
+  <symbol id="i-weather" viewBox="0 0 64 54">
+    <circle cx="24" cy="20" r="13" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M18 48h32a10 10 0 0 0 0-20 14 14 0 0 0-27 3 8.5 8.5 0 0 0-5 17z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M27 33a9 9 0 0 1 9-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-opacity=".8"/>
+  </symbol>
+  <symbol id="w-sun" viewBox="0 0 48 48"><g stroke="#2a2046" stroke-width="2.5" stroke-linecap="round"><path d="M24 3v6M24 39v6M3 24h6M39 24h6M9 9l4 4M35 35l4 4M9 39l4-4M35 13l4-4"/></g><circle cx="24" cy="24" r="10" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/></symbol>
+  <symbol id="w-moon" viewBox="0 0 48 48"><path d="M30 6a17 17 0 1 0 12 26A14 14 0 0 1 30 6z" fill="#e7dcff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="w-cloud" viewBox="0 0 48 48"><path d="M13 38h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#cbb8ff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="w-partly" viewBox="0 0 48 48"><circle cx="18" cy="16" r="9" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/><path d="M15 41h22a7.5 7.5 0 0 0 0-15 10 10 0 0 0-19 2 6.5 6.5 0 0 0-3 13z" fill="#cbb8ff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="w-partlyn" viewBox="0 0 48 48"><path d="M22 4a12 12 0 1 0 9 19A10 10 0 0 1 22 4z" fill="#e7dcff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 41h22a7.5 7.5 0 0 0 0-15 10 10 0 0 0-19 2 6.5 6.5 0 0 0-3 13z" fill="#cbb8ff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+  <symbol id="w-rain" viewBox="0 0 48 48"><path d="M13 30h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#a9d4ff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 35l-2 6M25 35l-2 6M34 35l-2 6" stroke="#5b8fe8" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="w-snow" viewBox="0 0 48 48"><path d="M13 30h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#e7dcff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><g fill="#a9d4ff" stroke="#2a2046" stroke-width="1.5"><circle cx="15" cy="38" r="2.6"/><circle cx="24" cy="42" r="2.6"/><circle cx="33" cy="38" r="2.6"/></g></symbol>
+  <symbol id="w-storm" viewBox="0 0 48 48"><path d="M13 30h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#9f8fc7" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M25 28l-6 10h6l-3 8 9-12h-6l3-6z" fill="#ffe2a6" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="w-fog" viewBox="0 0 48 48"><path d="M13 26h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#d9d2ee" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 33h32M12 39h28M8 45h24" stroke="#2a2046" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="t-sun" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><circle cx="12" cy="12" r="4.5" fill="#ffe2a6" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="t-moon" viewBox="0 0 24 24"><path d="M15 3a8.5 8.5 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#cbb8ff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
@@ -320,6 +377,7 @@ const FS = {
 
   github:{name:'github',kind:'github',c:'blue',icon:'code',w:640},
   spotify:{name:'spotify',kind:'spotify',c:'pink',icon:'vinyl',w:420},
+  weather:{name:'weather',kind:'weather',c:'blue',icon:'weather',w:560},
   skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
   contact:{name:'contact.txt',kind:'contact',c:'violet',icon:'doc',w:500},
   radio:{name:'lofi.radio',kind:'radio',c:'violet',icon:'radio',w:340},
@@ -332,7 +390,7 @@ const SKILLS = [
   ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','H-bridge & motor control','SolidWorks']],
   ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
   ['Languages',['English','Hindi']]];
-const DESK = ['about','ach','proj','exp','edu','skills','contact','github','spotify','radio','trash'];
+const DESK = ['about','ach','proj','exp','edu','skills','contact','github','spotify','weather','radio','trash'];
 
 /* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
 const GH_USER = 'SXRXSHARK';
@@ -365,18 +423,23 @@ const desk = $('#desk'), wins = $('#wins'), tasks = $('#tasks');
 const open = {}; let z = 10, count = 0;
 const small = matchMedia('(max-width:700px)');
 
-/* wallpaper: stars and a glowing skyline, from a seeded random so it never shifts */
+/* wallpaper: stars, clouds and a glowing skyline, from a seeded random so it never shifts */
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-$('#stars').innerHTML = Array.from({length:70}, () => `<circle cx="${(rnd()*1600)|0}" cy="${(rnd()*480)|0}" r="${(rnd()*1.8+.6).toFixed(1)}" opacity="${(rnd()*.6+.3).toFixed(2)}"/>`).join('');
-let city = '', x = -20;
+$('#stars').innerHTML = Array.from({length:80}, (_, i) => `<circle cx="${(rnd()*1600)|0}" cy="${(rnd()*520)|0}" r="${(rnd()*1.8+.6).toFixed(1)}" opacity="${(rnd()*.6+.3).toFixed(2)}"${i % 4 ? '' : ` class="tw" style="animation-delay:-${(rnd()*4).toFixed(1)}s"`}/>`).join('');
+let city = '', lit = '', x = -20;
 while (x < 1620) {
   const w = 44 + rnd()*80, h = 90 + rnd()*210, y = 900 - h;
   city += `<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h+40|0}" fill="${rnd()<.5?'#3a2a78':'#45338a'}"/>`;
   for (let wy = y + 14; wy < 880; wy += 20) for (let wx = x + 9; wx < x + w - 12; wx += 15)
-    if (rnd() < .22) city += `<rect x="${wx|0}" y="${wy|0}" width="7" height="10" rx="1" fill="${rnd()<.7?'#ffc7e0':'#bfe0ff'}" opacity=".9"/>`;
+    if (rnd() < .22) lit += `<rect x="${wx|0}" y="${wy|0}" width="7" height="10" rx="1" fill="${rnd()<.7?'#ffc7e0':'#bfe0ff'}" opacity=".9"/>`;
   x += w + 4 + rnd()*10;
 }
-$('#city').innerHTML = city;
+$('#city').innerHTML = city + `<g id="lit">${lit}</g>`;
+const puff = (cx, cy, k) => [[0,0,90,24],[-55,8,60,18],[60,6,70,20],[15,-16,55,22]].map(([dx, dy, rx, ry]) => `<ellipse cx="${(cx + dx * k)|0}" cy="${(cy + dy * k)|0}" rx="${(rx * k)|0}" ry="${(ry * k)|0}"/>`).join('');
+$('#clouds').innerHTML = Array.from({length:14}, (_, i) => {
+  const k = .7 + rnd() * 1.1, y = 90 + rnd() * 560, dur = 140 + rnd() * 160;
+  return `<g class="cl ${i < 5 ? 'c-a' : 'c-b'}" style="animation-duration:${dur|0}s;animation-delay:-${(rnd()*dur)|0}s">${puff(0, y, k)}</g>`;
+}).join('');
 
 /* desktop icons */
 $('#icons').innerHTML = DESK.map(id => `<button class="ic c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`).join('');
@@ -434,6 +497,7 @@ function statusText(id) {
   const f = FS[id];
   if (f.kind === 'folder') return `${f.kids.length} ${f.kids.length === 1 ? 'item' : 'items'}`;
   if (f.kind === 'github') return GH.live ? 'Live from GitHub' : `Snapshot from ${GH.snapDate}`;
+  if (f.kind === 'weather') return WX.data ? `Updated ${WX.updated.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}, refreshes every 15 minutes` : 'Forecast from Open-Meteo';
   return '';
 }
 function body(id) {
@@ -441,6 +505,7 @@ function body(id) {
   if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
     <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
+  if (f.kind === 'weather') return weatherBody();
   if (f.kind === 'spotify') return `<div class="sp"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>My corner of Spotify. Come see what I've been listening to.</p></div>
     <a class="btn c-pink" href="${esc(SPOT.url)}" target="_blank" rel="noopener">Open my Spotify</a>
     ${SPOT.embed ? `<iframe src="${esc(SPOT.embed.replace('open.spotify.com/', 'open.spotify.com/embed/'))}" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}</div>`;
@@ -583,6 +648,144 @@ function toggleRadio() {
   document.querySelectorAll('.rbtn').forEach(b => b.textContent = radioOn ? 'Pause' : 'Play');
   document.querySelectorAll('.np').forEach(b => b.textContent = radioOn ? 'on air' : 'off air');
 }
+
+/* ---------- weather: live New York weather drives the sky ---------- */
+const PLACE = {name:'New York', lat:40.7128, lon:-74.006, tz:'America/New_York'};
+const WX = {data:null, failed:false, updated:null, unit:'F', pk:null, pp:null};
+try { WX.unit = localStorage.getItem('wxunit') || 'F'; } catch (e) {}
+const KINDS = {clear:'Clear', partly:'Partly cloudy', cloudy:'Cloudy', fog:'Foggy', drizzle:'Drizzle', rain:'Rain', snow:'Snow', storm:'Thunderstorm'};
+const kindOf = c => c === 0 ? 'clear' : c <= 2 ? 'partly' : c === 3 ? 'cloudy' : c <= 48 ? 'fog' : c <= 57 ? 'drizzle' : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'rain' : c <= 86 ? 'snow' : 'storm';
+const glyph = (k, day) => ({clear: day ? 'sun' : 'moon', partly: day ? 'partly' : 'partlyn', cloudy:'cloud', fog:'fog', drizzle:'rain', rain:'rain', snow:'snow', storm:'storm'})[k];
+const deg = f => WX.unit === 'F' ? Math.round(f) : Math.round((f - 32) * 5 / 9);
+const nyNow = () => { const o = {}; new Intl.DateTimeFormat('en-US', {timeZone:PLACE.tz, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}).formatToParts(new Date()).forEach(p => o[p.type] = p.value); return o; };
+const hrs = t => { const [h, m] = t.slice(11, 16).split(':').map(Number); return h + m / 60; };
+const clock12 = t => { const h = +t.slice(11, 13), m = t.slice(14, 16); return `${h % 12 || 12}${m === '00' ? '' : ':' + m} ${h < 12 ? 'AM' : 'PM'}`; };
+function phaseNow() {
+  const n = nyNow(), h = +n.hour + n.minute / 60, mo = +n.month - 1;
+  let rise = [7.2,6.9,7.1,6.6,5.9,5.4,5.5,6,6.6,7.1,6.6,7.1][mo], set = [16.9,17.5,19,19.5,20,20.4,20.3,19.8,19.1,18.3,16.8,16.5][mo];
+  const d = WX.data && WX.data.daily; if (d) { rise = hrs(d.sunrise[0]); set = hrs(d.sunset[0]); }
+  return Math.abs(h - rise) < .75 ? 'dawn' : Math.abs(h - set) < .75 ? 'dusk' : h > rise && h < set ? 'day' : 'night';
+}
+const liveKind = () => WX.data ? kindOf(WX.data.current.weather_code) : 'clear';
+
+/* sky colours per time of day, greyed toward the weather */
+const SKY = {night:['#0f0a2a','#22174a','#3d2b78','#5a3f9e'], dawn:['#2e2470','#7a5cc0','#e79ac4','#ffd0c8'], day:['#6aa8ff','#97c4ff','#c9dcff','#ffd6ea'], dusk:['#22174a','#5a3f9e','#d77fb6','#ffc3d9']};
+const GREY = {cloudy:['#8f89a8',.45], drizzle:['#8a86a6',.5], rain:['#77739a',.6], storm:['#4d4870',.7], snow:['#d6d1ea',.45], fog:['#c3bdd6',.55], partly:['#a9a3c4',.15], clear:['#000000',0]};
+const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+const wall = $('#wall'), fx = $('#fx'), ctx = fx.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+let drops = [], fxKind = '', raf = 0, bolt = 0;
+function applySky() {
+  const k = WX.pk || liveKind(), ph = WX.pp || phaseNow(), dark = ph === 'night' || ph === 'dusk';
+  const [g, t] = GREY[k], night = ph === 'night';
+  SKY[ph].forEach((c, i) => wall.style.setProperty('--k' + i, mix(c, night ? mix(g, '#0f0a2a', .65) : g, t)));
+  const heavy = !['clear', 'partly'].includes(k);
+  $('#stars').style.opacity = night ? (heavy ? .08 : 1) : ph === 'dusk' ? .4 : 0;
+  $('#moon').style.opacity = dark ? (heavy ? .25 : 1) : 0;
+  $('#sun').style.opacity = dark ? 0 : heavy ? .2 : 1;
+  $('#sun').style.transform = ph === 'dawn' ? 'translateY(180px)' : '';
+  $('#lit').style.opacity = ph === 'day' ? .35 : 1;
+  wall.style.setProperty('--cloud', night ? '#5e4d99' : ph === 'day' ? (heavy ? '#d7d2ea' : '#ffffff') : '#ffb3d4');
+  document.querySelectorAll('.c-a').forEach(c => c.style.opacity = k === 'clear' ? .35 : .6);
+  document.querySelectorAll('.c-b').forEach(c => c.style.opacity = k === 'clear' ? 0 : k === 'partly' ? .45 : .8);
+  document.querySelector('.fog').style.opacity = k === 'fog' ? 1 : ['rain', 'drizzle', 'snow'].includes(k) ? .35 : 0;
+  setFx(k);
+  const rp = phaseNow(), g2 = glyph(liveKind(), rp === 'day' || rp === 'dawn');
+  $('#wchip use').setAttribute('href', '#w-' + g2);
+  $('#wtemp').textContent = WX.data ? deg(WX.data.current.temperature_2m) + '°' : '--';
+  $('#wchip').setAttribute('aria-label', WX.data ? `Weather: ${KINDS[liveKind()]}, ${deg(WX.data.current.temperature_2m)} degrees in ${PLACE.name}` : 'Open weather');
+}
+function setFx(k) {
+  const n = {drizzle:90, rain:260, storm:360, snow:170}[k] || 0;
+  if (k !== fxKind || drops.length !== n) {
+    fxKind = k; drops = Array.from({length:n}, () => ({x:Math.random(), y:Math.random(), v:.6 + Math.random() * .6, s:Math.random()}));
+  }
+  cancelAnimationFrame(raf); size();
+  if (!n) { ctx.clearRect(0, 0, fx.width, fx.height); return; }
+  if (still.matches) draw(0); else { let last = performance.now(); const loop = t => { draw(Math.min(.05, (t - last) / 1000)); last = t; raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); }
+}
+function size() { const r = devicePixelRatio || 1; fx.width = fx.clientWidth * r; fx.height = fx.clientHeight * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+function draw(dt) {
+  const W = fx.clientWidth, H = fx.clientHeight, snow = fxKind === 'snow';
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(226,220,255,.5)'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.3; ctx.beginPath();
+  for (const d of drops) {
+    if (snow) { d.y += dt * d.v * .09; d.x += dt * Math.sin(d.y * 12 + d.s * 6) * .012; }
+    else { d.y += dt * d.v * (fxKind === 'drizzle' ? .9 : 1.5); d.x += dt * .12; }
+    if (d.y > 1) { d.y -= 1; d.x = Math.random(); } if (d.x > 1) d.x -= 1;
+    const px = d.x * W, py = d.y * H;
+    if (snow) { ctx.moveTo(px + 1.5 + d.s * 1.5, py); ctx.arc(px, py, 1.5 + d.s * 1.5, 0, 7); }
+    else { const L = fxKind === 'drizzle' ? 8 : 16 + d.s * 8; ctx.moveTo(px, py); ctx.lineTo(px - L * .12, py - L); }
+  }
+  snow ? ctx.fill() : ctx.stroke();
+  if (fxKind === 'storm' && !still.matches && (bolt -= dt) < 0) { bolt = 5 + Math.random() * 9; const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+}
+new ResizeObserver(() => setFx(fxKind)).observe(fx);
+document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else setFx(fxKind); });
+
+async function loadWeather() {
+  const u = `https://api.open-meteo.com/v1/forecast?latitude=${PLACE.lat}&longitude=${PLACE.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=${encodeURIComponent(PLACE.tz)}&forecast_days=2`;
+  try {
+    const r = await fetch(u); if (!r.ok) throw 0;
+    const j = await r.json(); if (!j.current || !j.hourly || !j.daily) throw 0;
+    WX.data = j; WX.failed = false; WX.updated = new Date();
+  } catch (e) { WX.failed = !WX.data; }
+  applySky(); refreshWeatherWin();
+}
+function weatherBody() {
+  const d = WX.data, ph = WX.pp || phaseNow(), day = ph === 'day' || ph === 'dawn';
+  const pk = WX.pk, pp = WX.pp;
+  const seg = (list, cur, attr) => `<div class="seg" role="group">${list.map(([v, l]) => `<button ${attr}="${v}" aria-pressed="${cur === v}">${l}</button>`).join('')}</div>`;
+  let now = '';
+  if (d) {
+    const c = d.current, k = kindOf(c.weather_code), n = nyNow(), stamp = `${n.year}-${n.month}-${n.day}T${n.hour}`;
+    let i = d.hourly.time.findIndex(t => t.slice(0, 13) === stamp); if (i < 0) i = 0;
+    const hours = d.hourly.time.slice(i + 1, i + 13).map((t, j) => { const h = +t.slice(11, 13), dd = h >= 7 && h < 17;
+      return `<div><span>${clock12(t).replace(':00', '')}</span><svg aria-hidden="true"><use href="#w-${glyph(kindOf(d.hourly.weather_code[i + 1 + j]), dd)}"/></svg><b>${deg(d.hourly.temperature_2m[i + 1 + j])}°</b><span style="font-size:13px;color:var(--soft)">${d.hourly.precipitation_probability[i + 1 + j] ?? 0}%</span></div>`; }).join('');
+    now = `<div class="wx-now"><svg aria-hidden="true"><use href="#w-${glyph(k, day)}"/></svg><div><div class="temp">${deg(c.temperature_2m)}°${WX.unit}</div><p class="cond">${KINDS[k]} in ${PLACE.name}</p></div></div>
+      <dl class="wx-grid"><div><dt>Feels like</dt><dd>${deg(c.apparent_temperature)}°</dd></div><div><dt>High and low</dt><dd>${deg(d.daily.temperature_2m_max[0])}° / ${deg(d.daily.temperature_2m_min[0])}°</dd></div>
+      <div><dt>Chance of rain</dt><dd>${d.daily.precipitation_probability_max[0] ?? 0}%</dd></div><div><dt>Humidity</dt><dd>${Math.round(c.relative_humidity_2m)}%</dd></div>
+      <div><dt>Wind</dt><dd>${WX.unit === 'F' ? Math.round(c.wind_speed_10m) + ' mph' : Math.round(c.wind_speed_10m * 1.609) + ' km/h'}</dd></div><div><dt>Sunrise and sunset</dt><dd><span>${clock12(d.daily.sunrise[0])} /</span> <span>${clock12(d.daily.sunset[0])}</span></dd></div></dl>
+      <h3>Next 12 hours</h3><div class="hours">${hours}</div>`;
+  } else {
+    now = `<h2>${WX.failed ? 'Weather is unavailable right now' : 'Checking the sky…'}</h2><p>${WX.failed ? `The live forecast for ${PLACE.name} couldn't be loaded here. The wallpaper still follows the time of day in ${PLACE.name}, and you can try every kind of sky below.` : 'Loading the latest forecast.'}</p>`;
+  }
+  return `<div class="wx-head"><span style="color:var(--soft)">The wallpaper follows the real sky in ${PLACE.name}.</span>${d ? seg([['F', '°F'], ['C', '°C']], WX.unit, 'data-unit') : ''}</div>${now}
+    <h3>Try a different sky</h3>${seg(Object.entries(KINDS), pk, 'data-sky')}${seg([['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']], pp, 'data-phase')}
+    ${pk || pp ? `<button class="btn c-blue" data-live style="margin-top:8px">Back to the real sky</button>` : ''}`;
+}
+function refreshWeatherWin() {
+  if (!open.weather) return;
+  const bd = open.weather.el.querySelector('.bd'), top = bd.scrollTop;
+  bd.innerHTML = weatherBody(); bd.scrollTop = top;
+  open.weather.el.querySelector('.status').textContent = statusText('weather');
+}
+document.addEventListener('click', e => {
+  const u = e.target.closest('[data-unit]'), k = e.target.closest('[data-sky]'), p = e.target.closest('[data-phase]'), l = e.target.closest('[data-live]');
+  if (u) { WX.unit = u.dataset.unit; try { localStorage.setItem('wxunit', WX.unit); } catch (err) {} }
+  else if (k) WX.pk = WX.pk === k.dataset.sky ? null : k.dataset.sky;
+  else if (p) WX.pp = WX.pp === p.dataset.phase ? null : p.dataset.phase;
+  else if (l) { WX.pk = WX.pp = null; }
+  else return;
+  applySky(); refreshWeatherWin();
+});
+
+/* ---------- light and dark mode ---------- */
+const root = document.documentElement, themeBtn = $('#theme');
+let theme = null;
+try { theme = localStorage.getItem('theme'); } catch (e) {}
+if (!theme) theme = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+function applyTheme() {
+  root.dataset.theme = theme;
+  themeBtn.querySelector('use').setAttribute('href', theme === 'dark' ? '#t-sun' : '#t-moon');
+  themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  themeBtn.title = themeBtn.getAttribute('aria-label');
+}
+themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); try { localStorage.setItem('theme', theme); } catch (e) {} });
+applyTheme();
+
+applySky(); loadWeather();
+setInterval(loadWeather, 15 * 60 * 1000);
+setInterval(applySky, 60 * 1000);
 
 openWin('welcome');
 }
