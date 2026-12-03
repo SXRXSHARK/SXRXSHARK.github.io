@@ -182,6 +182,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tbtn{height:40px;min-width:40px;padding:0 10px;border:2px solid var(--line);border-radius:11px;background:var(--win);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:15px var(--px);flex:none}
 .tbtn svg{width:24px;height:24px;flex:none}
 .tbtn:hover{background:var(--chip)}
+/* games shelf + discord */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:14px 0 18px}
+.cart{border:2px solid #2a2046;border-radius:14px 14px 10px 10px;background:var(--win);overflow:hidden;box-shadow:4px 4px 0 rgba(26,14,58,.35);display:flex;flex-direction:column}
+.cart-top{position:relative;height:92px;background:var(--gc);border-bottom:2px solid #2a2046;display:grid;place-items:center}
+.cart-top::before{content:"";position:absolute;top:8px;left:12px;right:12px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,rgba(42,32,70,.35) 0 6px,transparent 6px 10px)}
+.cart-top svg{width:56px;height:56px}
+.cart-body{padding:10px 12px 12px;display:grid;gap:4px}
+.cart h3{margin:0;font:600 18px/1.15 var(--px)}
+.genre{justify-self:start;font-size:12px;font-weight:800;color:#2a2046;background:var(--gc);border:1.5px solid #2a2046;border-radius:99px;padding:0 8px}
+.cart p{margin:2px 0 0;font-size:14px;line-height:1.45}
+.gbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:12px;padding:10px 14px}
+.gbar p{margin:0;flex:1;min-width:180px}
+.dc{display:grid;justify-items:center;text-align:center;gap:12px}
+.dc>svg{width:96px;height:96px}
+.dc .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* draggable widgets and pinned notes */
 .note,.pin{cursor:grab;touch-action:none;user-select:none}
 .spw header{cursor:grab;touch-action:none;user-select:none}
@@ -449,6 +464,24 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <circle cx="24" cy="30" r="19" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
     <path d="M5 30h38M24 11c-7 8-7 30 0 38M24 11c7 8 7 30 0 38M8 21h32M8 39h32" fill="none" stroke="#2a2046" stroke-width="2"/>
   </symbol>
+  <symbol id="i-pad" viewBox="0 0 64 54">
+    <path d="M14 14h36a12 12 0 0 1 11.6 9l3 13a8 8 0 0 1-13.4 7.6L45 38H19l-6.2 5.6A8 8 0 0 1-.6 36l3-13A12 12 0 0 1 14 14z" transform="translate(1 0) scale(.97)" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M17 22v10M12 27h10" stroke="#2a2046" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="23" r="3" fill="#ffb3d4" stroke="#2a2046" stroke-width="1.8"/><circle cx="50" cy="29" r="3" fill="#a9d4ff" stroke="#2a2046" stroke-width="1.8"/>
+    <path d="M22 18h20" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-chat" viewBox="0 0 64 54">
+    <path d="M8 6h34a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H22l-9 8v-8H8a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M52 18h4a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-3v7l-8-7H32a6 6 0 0 1-6-6v-2" fill="#ffb3d4" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="#2a2046"><circle cx="15" cy="20" r="2.8"/><circle cx="25" cy="20" r="2.8"/><circle cx="35" cy="20" r="2.8"/></g>
+  </symbol>
+  <symbol id="g-chute" viewBox="0 0 48 48"><path d="M6 20a18 14 0 0 1 36 0q-4.5-3-9 0-4.5-3-9 0-4.5-3-9 0-4.5-3-9 0z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 20l15 14M42 20L27 34M24 20v14" stroke="#2a2046" stroke-width="2"/><rect x="19" y="33" width="10" height="9" rx="2" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/></symbol>
+  <symbol id="g-torch" viewBox="0 0 48 48"><path d="M20 22L46 8v32z" fill="#fff6c9" opacity=".9"/><rect x="2" y="17" width="20" height="10" rx="3" fill="#2b1d52" stroke="#2a2046" stroke-width="2.5"/><rect x="18" y="14" width="6" height="16" rx="2" fill="#cbb8ff" stroke="#2a2046" stroke-width="2.5"/></symbol>
+  <symbol id="g-flag" viewBox="0 0 48 48"><path d="M10 6v38" stroke="#2a2046" stroke-width="3" stroke-linecap="round"/><rect x="10" y="7" width="30" height="20" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><g fill="#2a2046"><rect x="10" y="7" width="7.5" height="5"/><rect x="25" y="7" width="7.5" height="5"/><rect x="17.5" y="12" width="7.5" height="5"/><rect x="32.5" y="12" width="7.5" height="5"/><rect x="10" y="17" width="7.5" height="5"/><rect x="25" y="17" width="7.5" height="5"/><rect x="17.5" y="22" width="7.5" height="5"/><rect x="32.5" y="22" width="7.5" height="5"/></g></symbol>
+  <symbol id="g-aim" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="7" fill="none" stroke="#e8579b" stroke-width="2.5"/><path d="M24 3v11M24 34v11M3 24h11M34 24h11" stroke="#2a2046" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="24" r="2" fill="#e8579b"/></symbol>
+  <symbol id="g-blocks" viewBox="0 0 48 48"><g stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="24" width="17" height="17" rx="2" fill="#fff"/><rect x="25" y="24" width="17" height="17" rx="2" fill="#ffe2a6"/><rect x="15.5" y="6" width="17" height="17" rx="2" fill="#a9d4ff" transform="rotate(8 24 14.5)"/></g></symbol>
+  <symbol id="g-shield" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="13" fill="#fff" stroke="#2a2046" stroke-width="2"/><path d="M24 11v26M11 24h26" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="4.5" fill="#e8579b" stroke="#2a2046" stroke-width="2"/></symbol>
+  <symbol id="g-car" viewBox="0 0 48 48"><path d="M6 30v-5l5-9a4 4 0 0 1 3.5-2h19a4 4 0 0 1 3.5 2l5 9v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 24l3.5-6h15l3.5 6z" fill="#a9d4ff" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="34" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="9" cy="27" r="1.8" fill="#ffe2a6"/><circle cx="39" cy="27" r="1.8" fill="#ffe2a6"/></symbol>
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
@@ -465,7 +498,7 @@ const ME = {
   name: 'Sara', full: 'Sara Anurag Somani',
   bio: "I'm a computer science master's student at NYU Tandon with a background in mechatronics and robotics. I like building where hardware meets software: LiDAR perception for robots, H-bridges from scratch, games on tiny LCD screens. Open a folder and look around.",
   email: 'sarasomani23@gmail.com',
-  links: [['GitHub','https://github.com/SXRXSHARK','github.com/SXRXSHARK'],['Spotify','https://open.spotify.com/user/sarasomani23','SXRX ✨'],['LinkedIn','https://www.linkedin.com/in/sara-somani-b30052217','linkedin.com/in/sara-somani-b30052217']]
+  links: [['GitHub','https://github.com/SXRXSHARK','github.com/SXRXSHARK'],['Spotify','https://open.spotify.com/user/sarasomani23','SXRX ✨'],['LinkedIn','https://www.linkedin.com/in/sara-somani-b30052217','linkedin.com/in/sara-somani-b30052217'],['Discord','https://discord.com/users/701636907465179197','Message me on Discord']]
 };
 
 const FS = {
@@ -542,6 +575,8 @@ const FS = {
   li_card:{name:'profile_card',kind:'licard',c:'blue',icon:'card',w:560},
   li_link:{name:'open_linkedin',kind:'link',c:'blue',icon:'web',href:'https://www.linkedin.com/in/sara-somani-b30052217'},
   notes:{name:'notes',kind:'notes',c:'violet',icon:'notes',w:660},
+  games:{name:'games.exe',kind:'games',c:'violet',icon:'pad',w:660},
+  discord:{name:'discord',kind:'discord',c:'violet',icon:'chat',w:420},
   skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
   contact:{name:'contact.txt',kind:'contact',c:'violet',icon:'doc',w:500},
   radio:{name:'lofi.radio',kind:'radio',c:'violet',icon:'radio',w:340},
@@ -554,7 +589,16 @@ const SKILLS = [
   ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','H-bridge & motor control','SolidWorks']],
   ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
   ['Languages',['English','Hindi']]];
-const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','weather','notes','radio','trash'];
+const DISCORD = 'https://discord.com/users/701636907465179197';
+const GAMES = [
+  ['Fortnite', 'Battle royale', 'chute', '#cbb8ff', 'Drop in, loot up, build fast and try to be the last one standing.'],
+  ['Resident Evil', 'Survival horror', 'torch', '#ffb3d4', 'Dark hallways, scarce ammo, tricky puzzles and plenty of jump scares.'],
+  ['Mario Kart', 'Kart racing', 'flag', '#a9d4ff', 'Chaotic races full of items and shortcuts, where friendships get tested.'],
+  ['Call of Duty', 'First-person shooter', 'aim', '#ffe2a6', 'Fast multiplayer matches and big cinematic campaigns.'],
+  ['Roblox', 'Sandbox', 'blocks', '#cbb8ff', 'A huge world of player-made games, from obbies to tycoons to hangouts.'],
+  ['God of War', 'Action adventure', 'shield', '#ffb3d4', 'An epic journey through Greek and Norse myth with powerful combat and a big heart.'],
+  ['GTA', 'Open world', 'car', '#a9d4ff', 'Heists, chaos and cruising around a huge city with no rules.']];
+const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','discord','games','weather','notes','radio','trash'];
 
 /* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
 const GH_USER = 'SXRXSHARK';
@@ -676,6 +720,15 @@ function body(id) {
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
   if (f.kind === 'licard') return liBody();
+  if (f.kind === 'games') return `<h2>games i love to play</h2><p>When I'm not studying or building robots, you'll probably find me in one of these.</p>
+    <div class="shelf">${GAMES.map(([n, g, icon, c, d]) => `<article class="cart" style="--gc:${c}"><div class="cart-top"><svg aria-hidden="true"><use href="#g-${icon}"/></svg></div>
+      <div class="cart-body"><h3>${esc(n)}</h3><span class="genre">${esc(g)}</span><p>${esc(d)}</p></div></article>`).join('')}</div>
+    <div class="gbar"><p>Want to squad up or race me in Mario Kart? Find me on Discord.</p><button class="btn c-violet" data-open="discord">Open Discord</button></div>`;
+  if (f.kind === 'discord') return `<div class="dc"><svg aria-hidden="true" style="color:var(--violet)"><use href="#i-chat"/></svg>
+    <div><h2>find me on Discord</h2><p style="margin:0 auto">Message me about a project, a job, or a round of Fortnite.</p></div>
+    <div class="row"><a class="btn c-violet" href="${esc(DISCORD)}" target="_blank" rel="noopener">Open my Discord profile</a><button class="btn c-pink" data-copy="${esc(DISCORD)}">Copy profile link</button></div>
+    <p class="fine" style="margin:0">Discord may ask you to log in before it shows my profile.</p>
+    <button class="undo" data-open="games">See the games I play</button></div>`;
   if (f.kind === 'weather') return weatherBody();
   if (f.kind === 'spotify') return `<div class="sp"><div class="sp-head"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>What I've got on while I work. Press play.</p></div></div>
     ${SPOT.embed ? `<iframe src="${esc(spEmbed())}" title="Spotify player: ${esc(SPOT.embedName)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
