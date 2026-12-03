@@ -504,7 +504,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 /* ---------- edit your content here ---------- */
 const ME = {
   name: 'Sara', full: 'Sara Anurag Somani',
-  bio: "I'm a computer science master's student at NYU Tandon with a background in mechatronics and robotics. I like building where hardware meets software: LiDAR perception for robots, H-bridges from scratch, games on tiny LCD screens. Open a folder and look around.",
+  bio: "I'm a cheerful, curious computer science master's student at NYU Tandon with a background in mechatronics and robotics. I love learning something new every day, building things that spark my creativity, and any excuse to upgrade my tech. Open a folder and look around.",
   email: 'sarasomani23@gmail.com',
   links: [['GitHub','https://github.com/SXRXSHARK','github.com/SXRXSHARK'],['Spotify','https://open.spotify.com/user/sarasomani23','SXRX ✨'],['LinkedIn','https://www.linkedin.com/in/sara-somani-b30052217','linkedin.com/in/sara-somani-b30052217'],['Discord','https://discord.com/users/701636907465179197','Message me on Discord']]
 };
@@ -594,7 +594,7 @@ const FS = {
 const SKILLS = [
   ['Programming',['C / C++','Python','HTML, CSS & JavaScript','Excel VBA macros','Arduino','HDL']],
   ['Robotics & AI',['ROS 2','LiDAR & IMU','point-cloud registration (ICP, TEASER++, FCGF)','PyTorch','Point Transformer','SHAP']],
-  ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','H-bridge & motor control','SolidWorks']],
+  ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','Raspberry Pi 5','H-bridge & motor control','SolidWorks']],
   ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
   ['Languages',['English','Hindi']]];
 const DISCORD = 'https://discord.com/users/701636907465179197';
@@ -745,9 +745,14 @@ function body(id) {
   if (f.kind === 'item') return `<div class="head">${ico(f.icon)}<div><h2>${esc(f.t)}</h2></div></div>
     ${f.when || f.where ? `<dl class="meta">${f.when ? `<dt>When</dt><dd>${esc(f.when)}</dd>` : ''}${f.where ? `<dt>Where</dt><dd>${esc(f.where)}</dd>` : ''}</dl>` : ''}
     <p>${esc(f.what)}</p>${f.pts ? `<ul class="pts">${f.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${f.tags.length ? `<ul class="tags">${f.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${f.repo ? `<a class="btn c-blue codelink" href="https://github.com/${GH_USER}/${esc(f.repo)}" target="_blank" rel="noopener">View code on GitHub</a>` : ''}`;
-  if (f.kind === 'about') return `<h2>${esc(ME.full)}</h2><p>${esc(ME.bio)}</p>
+  if (f.kind === 'about') return `<h2>${esc(ME.full)}</h2>
+    <p>I'm a cheerful, curious computer science master's student at NYU Tandon with a background in mechatronics and robotics. I love learning something new every day, and I'm happiest building things that let me be creative, especially where hardware meets software.</p>
     <p>I've studied in Singapore, Leeds and now New York, moving from electronics and semiconductors to robotics and now computer science. Along the way I've worked in a wafer fab cleanroom, done research with APRIL AI and Google DeepMind, and taught maths and science.</p>
-    <p>Away from the desk I'm usually travelling, taking photos or out on a cross-country run.</p>
+    <h3>How I work</h3>
+    <p>I'm easy to work with and equally comfortable focusing on my own or collaborating with a team. I like to understand things properly: a new topic can take me a little longer at first, but once it clicks, I know it inside out.</p>
+    <h3>Outside of work</h3>
+    <p>You'll usually find me tinkering on a project with my Arduino or Raspberry Pi 5, gaming, or listening to music. I love a good murder mystery novel, long walks and late-night drives, and I never pass up a chance to upgrade my tech.</p>
+    <ul class="tags">${['gaming', 'music', 'Arduino projects', 'Raspberry Pi 5', 'murder mysteries', 'long walks', 'late-night drives', 'tech upgrades'].map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="quick"><button class="btn c-pink" data-open="ach">Open achievements</button><button class="btn c-blue" data-open="edu">Open education</button></div>`;
   if (f.kind === 'skills') return `<h2>What I work with</h2>${SKILLS.map(([g, l]) => `<h3>${esc(g)}</h3><ul class="tags">${l.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}`;
   if (f.kind === 'contact') return `<h2>Let's talk</h2><p>I'm open to internships, research and engineering roles. Email is the fastest way to reach me.</p>
@@ -1031,7 +1036,7 @@ function liBody() {
       <p class="li-head">MSc Computer Science at NYU Tandon | BEng Mechatronics and Robotics, University of Leeds</p>
       <p class="li-loc">New York, United States</p>
       <div class="quick" style="margin-top:0"><a class="btn c-blue" href="${esc(FS.li_link.href)}" target="_blank" rel="noopener">View my LinkedIn</a><button class="btn c-pink" data-open="contact">Get in touch</button></div>
-      <section class="li-sec"><h3>About</h3><p style="margin:0">Engineer moving from hardware to software: semiconductors in Singapore, robotics in Leeds, and now computer science in New York. I like using technology to solve real-world problems, and I've led teams, taught students and volunteered along the way.</p></section>
+      <section class="li-sec"><h3>About</h3><p style="margin:0">Engineer moving from hardware to software: semiconductors in Singapore, robotics in Leeds, and now computer science in New York. I'm a cheerful, curious learner who is easy to work with, and I love building things that let me be creative, from robotics research to Arduino and Raspberry Pi projects. I've also led teams, taught students and volunteered along the way.</p></section>
       <section class="li-sec"><h3>Experience</h3>${['e1', 'e2', 'e3', 'e4'].map(row).join('')}</section>
       <section class="li-sec"><h3>Education</h3>${['d1', 'd2', 'd3'].map(row).join('')}</section>
       <section class="li-sec"><h3>Top skills</h3><ul class="tags" style="margin:0">${['ROS 2', 'Python', 'C / C++', 'PyTorch', 'LiDAR perception', 'PCB design', 'Excel VBA'].map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
