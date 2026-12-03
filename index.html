@@ -201,6 +201,17 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .bmsg{font:16px var(--px);min-height:1.6em;color:#f4ecff;margin:0}
 .skip{position:absolute;top:16px;right:16px;min-height:40px;padding:4px 14px;border:2px solid rgba(255,255,255,.7);border-radius:10px;background:transparent;color:#fff;font:15px var(--px)}
 .skip[hidden]{display:none}
+.shoot{position:absolute;pointer-events:none;transform:rotate(var(--a,148deg))}
+.shoot i{display:block;width:var(--w,150px);height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,227,241,.9) 75%,#fff);opacity:0;animation:shoot var(--d,6s) ease-in infinite;animation-delay:var(--dl,0s);position:relative}
+.shoot i::after{content:"";position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,211,231,.9)}
+@keyframes shoot{0%{transform:translateX(0);opacity:0}3%{opacity:1}18%{transform:translateX(var(--go,700px));opacity:0}100%{transform:translateX(var(--go,700px));opacity:0}}
+.boot .tw{animation:tw 2.8s ease-in-out infinite alternate}
+.cdw{position:relative;width:168px;height:168px;border-radius:50%;filter:drop-shadow(6px 6px 0 rgba(26,14,58,.5)) drop-shadow(0 0 30px rgba(255,179,212,.45))}
+.cd{position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:spin 3.2s linear infinite;
+  background:repeating-radial-gradient(circle,rgba(255,255,255,0) 0 3px,rgba(255,255,255,.16) 3px 4px),conic-gradient(#e6ddff,#ffd3e7,#cfe6ff,#fff1c4,#e6ddff,#ffc3dd,#c9dcff,#f0e3ff,#e6ddff)}
+.cd svg{position:absolute;inset:0;width:100%;height:100%}
+.cdw::after{content:"";position:absolute;inset:3px;border-radius:50%;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.3))}
+@keyframes spin{to{transform:rotate(1turn)}}
 .av-big{width:104px;height:104px;border-radius:50%;border:3px solid #fff;background:#ffb3d4;display:grid;place-items:center;font:600 50px var(--px);color:#2a2046;box-shadow:5px 5px 0 rgba(26,14,58,.5)}
 .who{font:600 26px var(--px);margin:0}
 .boot .btn{min-width:160px;font-size:18px}
@@ -224,6 +235,11 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .ntools .gap{flex:1}
 .mini{min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--win);color:var(--ink);font:15px var(--px);text-decoration:none;display:inline-flex;align-items:center}
 .mini:hover{background:var(--chip)}
+.nsend{border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;background:var(--chip)}
+.nsend label{font-size:14px;color:var(--soft);display:grid;gap:3px}
+.nsend input{min-height:42px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--win);color:var(--ink);font:16px Nunito,sans-serif}
+.nsend .btn[disabled]{opacity:.6;cursor:progress}
+.nmsg{font-size:15px;margin:0}
 .undo{background:none;border:0;padding:0 4px;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#ff7fb8}
 /* linkedin card */
 .li{margin:-22px -24px 0}
@@ -242,7 +258,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .li-row b{display:block;font-size:16px}
 .li-row span{display:block;font-size:14px;color:var(--soft)}
 @media(max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}.nlist{max-height:150px}}
-@media(prefers-reduced-motion:reduce){.mascot,.blink{animation:none}.boot{transition:none}}
+@media(prefers-reduced-motion:reduce){.mascot,.blink,.cd,.boot .tw{animation:none}.shoot{display:none}.boot{transition:none}}
 @media(max-width:700px){
   .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
   .ic{width:100%}
@@ -324,7 +340,12 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <p class="bmsg" id="bmsg" aria-live="polite">booting up…</p>
   </div>
   <div class="stage" id="blogin" hidden>
-    <div class="av-big" aria-hidden="true">S</div>
+    <div class="cdw" aria-hidden="true"><div class="cd"><svg viewBox="0 0 168 168">
+      <defs><path id="cdlbl" d="M84 84m-29 0a29 29 0 1 1 58 0a29 29 0 1 1-58 0"/></defs>
+      <circle cx="84" cy="84" r="40" fill="#ffb3d4" stroke="#2a2046" stroke-width="2.5"/>
+      <text fill="#2a2046" font-family="Pixelify Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="1"><textPath href="#cdlbl" textLength="178" lengthAdjust="spacing">SARA ANURAG SOMANI ✦ SARA.OS ✦</textPath></text>
+      <circle cx="84" cy="84" r="14" fill="#fff" stroke="#2a2046" stroke-width="2.5"/><circle cx="84" cy="84" r="6.5" fill="#2b1d52"/>
+    </svg></div></div>
     <p class="who">Sara Anurag Somani</p>
     <p class="hint">welcome to my little corner of the internet</p>
     <button class="btn c-pink" id="blogbtn">Log in</button>
@@ -656,7 +677,8 @@ function body(id) {
   if (f.kind === 'skills') return `<h2>What I work with</h2>${SKILLS.map(([g, l]) => `<h3>${esc(g)}</h3><ul class="tags">${l.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}`;
   if (f.kind === 'contact') return `<h2>Let's talk</h2><p>I'm open to internships, research and engineering roles. Email is the fastest way to reach me.</p>
     <ul class="links"><li><span>Email</span><a href="mailto:${esc(ME.email)}">${esc(ME.email)}</a></li>
-    ${ME.links.map(([n, u, t]) => `<li><span>${esc(n)}</span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>`;
+    ${ME.links.map(([n, u, t]) => `<li><span>${esc(n)}</span><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>
+    <div class="quick"><a class="btn c-pink" href="${esc(gmail(''))}" target="_blank" rel="noopener">Write to me in Gmail</a><button class="btn c-violet" data-copy="${esc(ME.email)}">Copy my email</button><button class="btn c-blue" data-open="notes">Leave a note</button></div>`;
   if (f.kind === 'radio') return `<div class="radio"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div><div class="np">${radioOn ? 'on air' : 'off air'}</div><p class="fine" style="margin:4px 0 0">soft chords and vinyl crackle, made live in your browser</p></div>
     <button class="btn c-violet rbtn" data-radio>${radioOn ? 'Pause' : 'Play'}</button></div>`;
@@ -943,7 +965,8 @@ function liBody() {
 
 /* ---------- notes app: saved in the visitor's own browser ---------- */
 const NCOL = {pink:'#ffd3e7', blue:'#d6ebff', violet:'#e6ddff'};
-const NT = {ok:true, list:null, cur:null, q:'', msg:'', gone:null, timer:0};
+const NT = {ok:true, list:null, cur:null, q:'', msg:'', gone:null, timer:0, send:false, sending:false, res:'', from:{name:'', email:''}};
+try { Object.assign(NT.from, JSON.parse(localStorage.getItem('notes-from') || '{}')); } catch (e) {}
 try { NT.list = JSON.parse(localStorage.getItem('notes') || 'null'); localStorage.setItem('notes-test', '1'); } catch (e) { NT.ok = false; NT.list = null; }
 if (!Array.isArray(NT.list)) NT.list = [{id:Date.now(), body:"hi, welcome to notes!\nWrite anything here: ideas, a to-do list, or a message for me. Your notes stay in this browser, and you can email one to me with the button below.\n\nSara", color:'pink', at:Date.now()}];
 NT.list = NT.list.filter(n => n && typeof n.body === 'string').map(n => ({id:+n.id || Date.now(), body:n.body, color:NCOL[n.color] ? n.color : 'pink', at:+n.at || Date.now()}));
@@ -964,7 +987,7 @@ function notesBody() {
       <ul class="nlist">${nlistHTML()}</ul></div>
     <div class="npaper">${n ? `<textarea class="ntext" aria-label="Note" data-ntext style="--nc:${NCOL[n.color]}">${esc(n.body)}</textarea>
       <div class="ntools">${Object.keys(NCOL).map(c => `<button class="sw" data-ncol="${c}" style="background:${NCOL[c]}" aria-label="Make this note ${c}" aria-pressed="${n.color === c}"></button>`).join('')}
-        <span class="gap"></span><a class="mini" data-nmail href="#">Email to Sara</a><button class="mini" data-ndel>Delete</button></div>`
+        <span class="gap"></span><button class="mini" data-nsendopen aria-expanded="${NT.send}">Send to Sara</button><button class="mini" data-ndel>Delete</button></div>${NT.send ? sendPanel(n) : ''}`
       : `<p class="empty">Make a new note to start writing.</p>`}</div></div>`;
 }
 function nrender(focus) {
@@ -981,20 +1004,58 @@ document.addEventListener('click', e => {
   else if (t.closest('[data-ndel]')) { const i = NT.list.findIndex(n => n.id === NT.cur); NT.gone = {note:NT.list[i], i}; NT.list.splice(i, 1); NT.cur = NT.list[0] ? NT.list[0].id : null; nsave(); nrender();
     clearTimeout(NT.timer); NT.timer = setTimeout(() => { NT.gone = null; nrender(); }, 6000); }
   else if (t.closest('[data-nundo]')) { if (NT.gone) { NT.list.splice(NT.gone.i, 0, NT.gone.note); NT.cur = NT.gone.note.id; NT.gone = null; nsave(); nrender(); } }
-  else if (t.closest('[data-nmail]')) { e.preventDefault(); const n = ncur(); if (!n) return;
-    location.href = `mailto:${ME.email}?subject=${encodeURIComponent('A note from your portfolio')}&body=${encodeURIComponent(n.body)}`;
-    NT.msg = `Opening your email app. If nothing opens, write to ${ME.email}`; nrender(); setTimeout(() => { NT.msg = ''; if (!NT.gone) nrender(); }, 7000); }
+  else if (t.closest('[data-nsendopen]')) { NT.send = !NT.send; NT.res = ''; nrender(); if (NT.send) { const i = open.notes.el.querySelector('.nsend input'); if (i) i.focus(); } }
+});
+/* sending: notes go straight to Sara's inbox through FormSubmit, with Gmail and copy as backups */
+const SUBJ = 'A note from your portfolio';
+function gmail(body) { return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ME.email)}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(body)}`; }
+function sendPanel(n) {
+  const fb = `<div class="ntools"><a class="mini" href="${esc(gmail(n.body))}" target="_blank" rel="noopener">Open in Gmail</a><button class="mini" data-copy-note>Copy note</button></div><p class="nmsg" style="color:var(--soft)">Or email it to ${esc(ME.email)}</p>`;
+  const res = NT.res === 'ok' ? `<p class="nmsg"><b>Sent!</b> Your note is on its way to Sara's inbox.</p>`
+    : NT.res === 'empty' ? `<p class="nmsg">Write something in the note first.</p>`
+    : NT.res === 'err' ? `<p class="nmsg">The note couldn't be sent from here. You can still send it:</p>${fb}` : '';
+  return `<form class="nsend" data-nsend novalidate>
+    <label>Your name<input name="name" autocomplete="name" value="${esc(NT.from.name)}" data-nfrom="name"></label>
+    <label>Your email, so Sara can reply<input name="email" type="email" autocomplete="email" value="${esc(NT.from.email)}" data-nfrom="email"></label>
+    <div class="ntools"><button class="btn c-violet" type="submit" ${NT.sending ? 'disabled' : ''}>${NT.sending ? 'Sending…' : 'Send note'}</button><button class="mini" type="button" data-nsendopen>Cancel</button></div>
+    ${res}${NT.res === 'err' ? '' : `<p class="nmsg" style="color:var(--soft)">No email app needed. It goes straight to Sara.</p>`}</form>`;
+}
+document.addEventListener('submit', async e => {
+  if (!e.target.matches('[data-nsend]')) return;
+  e.preventDefault();
+  const n = ncur(); if (!n || NT.sending) return;
+  if (!n.body.trim()) { NT.res = 'empty'; nrender(); return; }
+  try { localStorage.setItem('notes-from', JSON.stringify(NT.from)); } catch (err) {}
+  NT.sending = true; NT.res = ''; nrender();
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${ME.email}`, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+      body: JSON.stringify({name: NT.from.name || 'Someone', email: NT.from.email || undefined, message: n.body, _subject: SUBJ, _template: 'box', _captcha: 'false'})});
+    const j = await r.json().catch(() => ({}));
+    NT.res = r.ok && String(j.success) === 'true' ? 'ok' : 'err';
+  } catch (err) { NT.res = 'err'; }
+  NT.sending = false; nrender();
+});
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-copy],[data-copy-note]'); if (!c) return;
+  const text = c.dataset.copy || (ncur() ? ncur().body : ''), old = c.textContent;
+  try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; } catch (err) { c.textContent = 'Copy blocked here'; }
+  setTimeout(() => { c.textContent = old; }, 1800);
 });
 document.addEventListener('input', e => {
   if (e.target.matches('[data-ntext]')) {
     const n = ncur(); if (!n) return; n.body = e.target.value; n.at = Date.now(); nsave();
     const b = open.notes.el.querySelector(`[data-note="${n.id}"]`); if (b) { b.querySelector('b').textContent = ntitle(n); b.querySelector('small').textContent = nwhen(n.at); }
+  } else if (e.target.matches('[data-nfrom]')) { NT.from[e.target.dataset.nfrom] = e.target.value;
   } else if (e.target.matches('[data-nq]')) { NT.q = e.target.value; open.notes.el.querySelector('.nlist').innerHTML = nlistHTML(); }
 });
 
 /* ---------- boot screen: once per visit ---------- */
 const boot = $('#boot'), MSG = ['waking up the moon…', 'tuning the lofi radio…', 'checking the sky over New York…', 'watering the desk plant…', 'polishing achievements…', 'almost ready…'];
-$('#bootstars').innerHTML = Array.from({length:60}, () => `<circle cx="${(Math.random()*1600)|0}" cy="${(Math.random()*1000)|0}" r="${(Math.random()*1.8+.6).toFixed(1)}" opacity="${(Math.random()*.6+.3).toFixed(2)}"/>`).join('');
+$('#bootstars').innerHTML = Array.from({length:70}, (_, i) => `<circle cx="${(Math.random()*1600)|0}" cy="${(Math.random()*1000)|0}" r="${(Math.random()*1.8+.6).toFixed(1)}" opacity="${(Math.random()*.6+.3).toFixed(2)}"${i % 3 ? '' : ` class="tw" style="animation-delay:-${(Math.random()*3).toFixed(1)}s"`}/>`).join('');
+boot.insertAdjacentHTML('afterbegin', Array.from({length:8}, (_, i) => {
+  const d = 4.5 + Math.random() * 4;
+  return `<span class="shoot" aria-hidden="true" style="left:${(25 + Math.random() * 80).toFixed(0)}%;top:${(-5 + Math.random() * 45).toFixed(0)}%;--a:${(140 + Math.random() * 18).toFixed(0)}deg"><i style="--w:${(100 + Math.random() * 90)|0}px;--go:${(500 + Math.random() * 500)|0}px;--d:${d.toFixed(1)}s;--dl:${(i * .8 + Math.random() * .6).toFixed(1)}s"></i></span>`;
+}).join(''));
 $('#pbar').innerHTML = '<i></i>'.repeat(12);
 let bootTimer = 0;
 function startBoot() {
