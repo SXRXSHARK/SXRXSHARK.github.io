@@ -151,6 +151,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .wall stop{transition:stop-color 2.5s ease}
 .s0{stop-color:var(--k0)}.s1{stop-color:var(--k1)}.s2{stop-color:var(--k2)}.s3{stop-color:var(--k3)}
 .stars,.orb,#clouds,#lit{transition:opacity 2.5s ease}
+#lit rect{transition:opacity .9s ease}
+#lit rect.off{opacity:.08}
 .tw{animation:tw 3.5s ease-in-out infinite alternate}
 @keyframes tw{to{opacity:.15}}
 .cl{fill:var(--cloud);animation:drift linear infinite}
@@ -771,10 +773,16 @@ while (x < 1620) {
   const w = 44 + rnd()*80, h = 90 + rnd()*210, y = 900 - h;
   city += `<rect x="${x|0}" y="${y|0}" width="${w|0}" height="${h+40|0}" fill="${rnd()<.5?'#3a2a78':'#45338a'}"/>`;
   for (let wy = y + 14; wy < 880; wy += 20) for (let wx = x + 9; wx < x + w - 12; wx += 15)
-    if (rnd() < .22) lit += `<rect x="${wx|0}" y="${wy|0}" width="7" height="10" rx="1" fill="${rnd()<.7?'#ffc7e0':'#bfe0ff'}" opacity=".9"/>`;
+    if (rnd() < .4) lit += `<rect x="${wx|0}" y="${wy|0}" width="7" height="10" rx="1" fill="${rnd()<.7?'#ffc7e0':'#bfe0ff'}" opacity=".9"${rnd() < .55 ? '' : ' class="off"'}/>`;
   x += w + 4 + rnd()*10;
 }
 $('#city').innerHTML = city + `<g id="lit">${lit}</g>`;
+/* city lights: a few windows switch on or off every moment, like people moving between rooms */
+const litWins = [...document.querySelectorAll('#lit rect')], calm = matchMedia('(prefers-reduced-motion: reduce)');
+setInterval(() => {
+  if (document.hidden || calm.matches) return;
+  for (let i = 0, n = 2 + (Math.random() * 3 | 0); i < n; i++) litWins[Math.random() * litWins.length | 0].classList.toggle('off');
+}, 650);
 const puff = (cx, cy, k) => [[0,0,90,24],[-55,8,60,18],[60,6,70,20],[15,-16,55,22]].map(([dx, dy, rx, ry]) => `<ellipse cx="${(cx + dx * k)|0}" cy="${(cy + dy * k)|0}" rx="${(rx * k)|0}" ry="${(ry * k)|0}"/>`).join('');
 $('#clouds').innerHTML = Array.from({length:14}, (_, i) => {
   const k = .7 + rnd() * 1.1, y = 90 + rnd() * 560, dur = 140 + rnd() * 160;
