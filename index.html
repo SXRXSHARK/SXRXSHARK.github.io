@@ -1243,7 +1243,9 @@ document.addEventListener('click', e => {
   else if (t.closest('[data-nundo]')) { if (NT.gone) { NT.list.splice(NT.gone.i, 0, NT.gone.note); NT.cur = NT.gone.note.id; NT.gone = null; nsave(); nrender(); renderPins(); } }
   else if (t.closest('[data-nsendopen]')) { NT.send = !NT.send; NT.res = ''; nrender(); if (NT.send) { const i = open.notes.el.querySelector('.nsend input'); if (i) i.focus(); } }
 });
-/* sending: notes go straight to Sara's inbox through FormSubmit, with Gmail and copy as backups */
+/* sending: notes go straight to Sara's inbox through Web3Forms, with Gmail and copy as backups.
+   The access key is public by design: it only lets people send to Sara, never read anything. */
+const W3F_KEY = 'bc7c6776-f4ad-4f01-b0c2-8adc04df0f49';
 const SUBJ = 'A note from your portfolio';
 function gmail(body) { return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ME.email)}&su=${encodeURIComponent(SUBJ)}&body=${encodeURIComponent(body)}`; }
 function sendPanel(n) {
@@ -1269,9 +1271,10 @@ document.addEventListener('submit', async e => {
   try { localStorage.setItem('notes-from', JSON.stringify(NT.from)); } catch (err) {}
   NT.sending = true; NT.res = ''; NT.why = ''; nrender();
   try {
-    const body = {name: (NT.from.name || '').trim() || 'Someone', message: n.body, _subject: SUBJ, _template: 'box', _captcha: 'false'};
-    if (em) { body.email = em; body._replyto = em; }
-    const r = await fetch(`https://formsubmit.co/ajax/${ME.email}`, {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)});
+    const who = (NT.from.name || '').trim() || 'Someone';
+    const body = {access_key: W3F_KEY, subject: `${SUBJ} from ${who}`, from_name: 'sara\'s pixel nook', name: who, message: n.body, botcheck: false};
+    if (em) body.email = em;
+    const r = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', 'Accept':'application/json'}, body: JSON.stringify(body)});
     const j = await r.json().catch(() => ({}));
     const msg = String(j.message || '');
     if (r.ok && String(j.success) === 'true') NT.res = 'ok';
