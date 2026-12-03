@@ -141,7 +141,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .task{flex:none;height:40px;max-width:180px;padding:0 12px;border:2px solid var(--line);border-radius:11px;background:var(--win);font:15px var(--px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
 .task[aria-pressed=true]{background:var(--c);color:#2a2046}
 .tray{display:flex;align-items:center;gap:12px;flex:none;font:15px var(--px);color:var(--ink);padding-right:4px}
-.when{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2}
+.when{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;background:none;border:0;border-radius:10px;padding:2px 6px;color:var(--ink);font:inherit;min-height:44px;justify-content:center}
+.when:hover{background:var(--chip)}
 #date{font-size:13px;color:var(--soft)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid #2a2046;display:none}
 .playing .dot{display:inline-block}
@@ -182,6 +183,10 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tbtn{height:40px;min-width:40px;padding:0 10px;border:2px solid var(--line);border-radius:11px;background:var(--win);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:15px var(--px);flex:none}
 .tbtn svg{width:24px;height:24px;flex:none}
 .tbtn:hover{background:var(--chip)}
+/* calendar */
+.calw{display:flex;flex-direction:column;gap:12px;height:100%}
+.calw iframe{width:100%;flex:1;min-height:440px;border:2px solid var(--line);border-radius:12px;background:#fff}
+.calw .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 /* games shelf + discord */
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:14px 0 18px}
 .cart{border:2px solid #2a2046;border-radius:14px 14px 10px 10px;background:var(--win);overflow:hidden;box-shadow:4px 4px 0 rgba(26,14,58,.35);display:flex;flex-direction:column}
@@ -395,7 +400,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <span>sara.os</span>
   </button>
   <div class="tasks" id="tasks" role="toolbar" aria-label="Open windows"></div>
-  <div class="tray"><span class="dot" title="Radio is playing"></span><button class="tbtn wchip" id="wchip" data-open="weather" aria-label="Open weather"><svg><use href="#w-sun"/></svg><span id="wtemp">--</span></button><button class="tbtn" id="theme"><svg><use href="#t-moon"/></svg></button><div class="when"><time id="clock"></time><time id="date"></time></div></div>
+  <div class="tray"><span class="dot" title="Radio is playing"></span><button class="tbtn wchip" id="wchip" data-open="weather" aria-label="Open weather"><svg><use href="#w-sun"/></svg><span id="wtemp">--</span></button><button class="tbtn" id="theme"><svg><use href="#t-moon"/></svg></button><button class="when" data-open="calendar" aria-label="Open my calendar"><time id="clock"></time><time id="date"></time></button></div>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -490,6 +495,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <symbol id="g-blocks" viewBox="0 0 48 48"><g stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="24" width="17" height="17" rx="2" fill="#fff"/><rect x="25" y="24" width="17" height="17" rx="2" fill="#ffe2a6"/><rect x="15.5" y="6" width="17" height="17" rx="2" fill="#a9d4ff" transform="rotate(8 24 14.5)"/></g></symbol>
   <symbol id="g-shield" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="13" fill="#fff" stroke="#2a2046" stroke-width="2"/><path d="M24 11v26M11 24h26" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="4.5" fill="#e8579b" stroke="#2a2046" stroke-width="2"/></symbol>
   <symbol id="g-car" viewBox="0 0 48 48"><path d="M6 30v-5l5-9a4 4 0 0 1 3.5-2h19a4 4 0 0 1 3.5 2l5 9v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 24l3.5-6h15l3.5 6z" fill="#a9d4ff" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="34" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="9" cy="27" r="1.8" fill="#ffe2a6"/><circle cx="39" cy="27" r="1.8" fill="#ffe2a6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 48 58">
+    <rect x="3" y="10" width="42" height="42" rx="7" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M3 17a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v7H3z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M14 5v9M34 5v9" stroke="#2a2046" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#cbb8ff"><rect x="10" y="30" width="7" height="6" rx="1.5"/><rect x="20.5" y="30" width="7" height="6" rx="1.5"/><rect x="10" y="40" width="7" height="6" rx="1.5"/><rect x="20.5" y="40" width="7" height="6" rx="1.5"/><rect x="31" y="40" width="7" height="6" rx="1.5"/></g>
+    <rect x="31" y="30" width="7" height="6" rx="1.5" fill="#e8579b"/>
+  </symbol>
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
@@ -583,6 +595,7 @@ const FS = {
   li_card:{name:'profile_card',kind:'licard',c:'blue',icon:'card',w:560},
   li_link:{name:'open_linkedin',kind:'link',c:'blue',icon:'web',href:'https://www.linkedin.com/in/sara-somani-b30052217'},
   notes:{name:'notes',kind:'notes',c:'violet',icon:'notes',w:660},
+  calendar:{name:'calendar',kind:'calendar',c:'pink',icon:'cal',w:760},
   games:{name:'games.exe',kind:'games',c:'violet',icon:'pad',w:660},
   discord:{name:'discord',kind:'discord',c:'violet',icon:'chat',w:420},
   skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
@@ -597,6 +610,9 @@ const SKILLS = [
   ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','Raspberry Pi 5','H-bridge & motor control','SolidWorks']],
   ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
   ['Languages',['English','Hindi']]];
+/* Google Calendar: the calendar must be made public in Google Calendar's settings for this to show */
+const GCAL = {cals:[['sarasomani23@gmail.com', '#E67C73', 'Personal'], ['sas10388@nyu.edu', '#7986CB', 'NYU']], tz:'America/New_York', mode:'WEEK'};
+const gcalSrc = m => `https://calendar.google.com/calendar/embed?${GCAL.cals.map(([id, c]) => `src=${encodeURIComponent(id)}&color=${encodeURIComponent(c)}`).join('&')}&ctz=${encodeURIComponent(GCAL.tz)}&mode=${m}&showTitle=0&showPrint=0&showTabs=0&showCalendars=0&showTz=0&wkst=1&bgcolor=%23ffffff`;
 const DISCORD = 'https://discord.com/users/701636907465179197';
 const GAMES = [
   ['Fortnite', 'Battle royale', 'chute', '#cbb8ff', 'Drop in, loot up, build fast and try to be the last one standing.'],
@@ -606,7 +622,7 @@ const GAMES = [
   ['Roblox', 'Sandbox', 'blocks', '#cbb8ff', 'A huge world of player-made games, from obbies to tycoons to hangouts.'],
   ['God of War', 'Action adventure', 'shield', '#ffb3d4', 'An epic journey through Greek and Norse myth with powerful combat and a big heart.'],
   ['GTA', 'Open world', 'car', '#a9d4ff', 'Heists, chaos and cruising around a huge city with no rules.']];
-const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','discord','games','weather','notes','radio','trash'];
+const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','discord','games','calendar','weather','notes','radio','trash'];
 
 /* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
 const GH_USER = 'SXRXSHARK';
@@ -728,6 +744,11 @@ function body(id) {
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
   if (f.kind === 'licard') return liBody();
+  if (f.kind === 'calendar') return `<div class="calw"><div class="bar2"><span style="color:var(--soft);display:flex;gap:12px;flex-wrap:wrap;align-items:center">${GCAL.cals.map(([, c, l]) => `<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:12px;height:12px;border-radius:4px;border:1.5px solid #2a2046;background:${c}"></i>${esc(l)}</span>`).join('')}<span>New York time</span></span>
+      <div class="seg" role="group" style="margin:0">${[['WEEK', 'Week'], ['MONTH', 'Month'], ['AGENDA', 'Agenda']].map(([m, l]) => `<button data-calmode="${m}" aria-pressed="${GCAL.mode === m}">${l}</button>`).join('')}</div></div>
+    <iframe src="${esc(gcalSrc(GCAL.mode))}" title="Sara's Google Calendar" loading="lazy"></iframe>
+    <div class="bar2"><span class="fine" style="margin:0">Want to meet? Pick a time I'm free and message me.</span>
+      <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-open="contact">Contact me</button><a class="mini" href="${esc(gcalSrc(GCAL.mode))}" target="_blank" rel="noopener">Open full calendar</a></div></div></div>`;
   if (f.kind === 'games') return `<h2>games i love to play</h2><p>When I'm not studying or building robots, you'll probably find me in one of these.</p>
     <div class="shelf">${GAMES.map(([n, g, icon, c, d]) => `<article class="cart" style="--gc:${c}"><div class="cart-top"><svg aria-hidden="true"><use href="#g-${icon}"/></svg></div>
       <div class="cart-body"><h3>${esc(n)}</h3><span class="genre">${esc(g)}</span><p>${esc(d)}</p></div></article>`).join('')}</div>
@@ -1223,6 +1244,15 @@ renderPins();
 addEventListener('resize', () => {
   for (const [el, , k] of stickies) if (WP[k]) place(el, el.offsetLeft, el.offsetTop);
   document.querySelectorAll('.pin').forEach(el => place(el, el.offsetLeft, el.offsetTop));
+});
+
+/* calendar view switch */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-calmode]'); if (!b || !open.calendar) return;
+  GCAL.mode = b.dataset.calmode;
+  const w = open.calendar.el;
+  w.querySelector('iframe').src = gcalSrc(GCAL.mode);
+  w.querySelectorAll('[data-calmode]').forEach(x => x.setAttribute('aria-pressed', x === b));
 });
 
 /* spotify desktop widget */
