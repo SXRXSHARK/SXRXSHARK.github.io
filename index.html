@@ -752,7 +752,8 @@ function body(id) {
     <p>I'm easy to work with and equally comfortable focusing on my own or collaborating with a team. I like to understand things properly: a new topic can take me a little longer at first, but once it clicks, I know it inside out.</p>
     <h3>Outside of work</h3>
     <p>You'll usually find me tinkering on a project with my Arduino or Raspberry Pi 5, gaming, or listening to music. I love a good murder mystery novel, long walks and late-night drives, and I never pass up a chance to upgrade my tech.</p>
-    <ul class="tags">${['gaming', 'music', 'Arduino projects', 'Raspberry Pi 5', 'murder mysteries', 'long walks', 'late-night drives', 'tech upgrades'].map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+    <p>On good days I'm out and about exploring; on slower days I'm winding down with a chill gaming session. I'm always up for something new, I love capturing beautiful moments with friends and family, and I believe in living in the moment.</p>
+    <ul class="tags">${['exploring', 'gaming', 'music', 'capturing moments', 'Arduino projects', 'Raspberry Pi 5', 'murder mysteries', 'long walks', 'late-night drives', 'tech upgrades'].map(t => `<li>${esc(t)}</li>`).join('')}</ul>
     <div class="quick"><button class="btn c-pink" data-open="ach">Open achievements</button><button class="btn c-blue" data-open="edu">Open education</button></div>`;
   if (f.kind === 'skills') return `<h2>What I work with</h2>${SKILLS.map(([g, l]) => `<h3>${esc(g)}</h3><ul class="tags">${l.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`).join('')}`;
   if (f.kind === 'contact') return `<h2>Let's talk</h2><p>I'm open to internships, research and engineering roles. Email is the fastest way to reach me.</p>
