@@ -106,7 +106,21 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .sp{display:grid;justify-items:center;text-align:center;gap:14px}
 .sp>svg{width:150px;height:150px;color:var(--pink)}
 .sp h2{margin:0}
-.sp iframe{width:100%;height:352px;border:0;border-radius:12px}
+.sp iframe{width:100%;height:352px;border:0;border-radius:12px;background:var(--chip)}
+.sp-head{display:flex;align-items:center;gap:14px;width:100%;text-align:start}
+.sp-head svg{width:64px;height:64px;flex:none;color:var(--pink)}
+.sp-head p{margin:0;color:var(--soft);font-size:15px}
+.sp .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spw{position:absolute;right:26px;top:250px;width:330px;border:2px solid #2a2046;border-radius:14px;overflow:hidden;background:var(--win);box-shadow:5px 5px 0 rgba(26,14,58,.45);z-index:1}
+.spw header{display:flex;align-items:center;gap:8px;padding:4px 5px 4px 10px;background:var(--pink);border-bottom:2px solid #2a2046;font:600 15px var(--px);color:#2a2046}
+.spw header>svg{width:20px;height:20px;color:#fff}
+.spw header span{flex:1}
+.spw header button{position:relative;width:28px;height:28px;border:2px solid #2a2046;border-radius:8px;background:rgba(255,255,255,.7);display:grid;place-items:center;padding:0;color:#2a2046}
+.spw header button::after{content:"";position:absolute;inset:-6px -3px}
+.spw header button svg{width:11px;height:11px}
+.spw iframe{display:block;width:calc(100% - 16px);height:152px;margin:8px;border:0;border-radius:12px;background:var(--chip)}
+.spw.hide{display:none}
+@media(max-width:900px),(max-height:620px){.spw{display:none}}
 .empty{color:var(--soft);text-align:center;padding:24px 0}
 
 /* radio */
@@ -219,6 +233,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <b>currently</b>
     first semester of my CS master's at NYU: operating systems, networking and search engines, plus a data science bootcamp.
   </aside>
+
+  <section class="spw" id="spw" aria-label="Spotify player">
+    <header><svg aria-hidden="true"><use href="#i-vinyl"/></svg><span>now playing</span>
+      <button data-open="spotify" aria-label="Open the full Spotify player"><svg><use href="#x-max"/></svg></button>
+      <button id="spw-x" aria-label="Hide the Spotify widget"><svg><use href="#x-close"/></svg></button></header>
+    <iframe id="spw-f" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  </section>
 
   <div id="wins"></div>
 </div>
@@ -413,7 +434,9 @@ const GH_DESC = {
 const LANG = {'C++':'#f34b7d','HTML':'#e34c26','Python':'#3572a5','JavaScript':'#f1e05a','C':'#555555','CSS':'#663399','Jupyter Notebook':'#da5b0b'};
 
 /* Spotify: put a public playlist link in embed to show a playable player (works once the site is hosted on its own) */
-const SPOT = {name:'SXRX ✨', url:'https://open.spotify.com/user/sarasomani23', embed:''};
+const SPOT = {name:'SXRX ✨', url:'https://open.spotify.com/user/sarasomani23',
+  embed:'https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn', embedName:'lofi beats'};
+const spEmbed = () => SPOT.embed.split('?')[0].replace('open.spotify.com/', 'open.spotify.com/embed/') + '?utm_source=generator';
 /* -------------------------------------------- */
 
 const $ = s => document.querySelector(s);
@@ -496,6 +519,7 @@ async function ghLive() {
 function statusText(id) {
   const f = FS[id];
   if (f.kind === 'folder') return `${f.kids.length} ${f.kids.length === 1 ? 'item' : 'items'}`;
+  if (f.kind === 'spotify') return SPOT.embed ? `Playing from ${SPOT.embedName}` : '';
   if (f.kind === 'github') return GH.live ? 'Live from GitHub' : `Snapshot from ${GH.snapDate}`;
   if (f.kind === 'weather') return WX.data ? `Updated ${WX.updated.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}, refreshes every 15 minutes` : 'Forecast from Open-Meteo';
   return '';
@@ -506,9 +530,9 @@ function body(id) {
     <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'weather') return weatherBody();
-  if (f.kind === 'spotify') return `<div class="sp"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>My corner of Spotify. Come see what I've been listening to.</p></div>
-    <a class="btn c-pink" href="${esc(SPOT.url)}" target="_blank" rel="noopener">Open my Spotify</a>
-    ${SPOT.embed ? `<iframe src="${esc(SPOT.embed.replace('open.spotify.com/', 'open.spotify.com/embed/'))}" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}</div>`;
+  if (f.kind === 'spotify') return `<div class="sp"><div class="sp-head"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>What I've got on while I work. Press play.</p></div></div>
+    ${SPOT.embed ? `<iframe src="${esc(spEmbed())}" title="Spotify player: ${esc(SPOT.embedName)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
+    <div class="row">${SPOT.embed ? `<a class="btn c-pink" href="${esc(SPOT.embed)}" target="_blank" rel="noopener">Open in Spotify</a>` : ''}<a class="btn c-violet" href="${esc(SPOT.url)}" target="_blank" rel="noopener">My Spotify profile</a></div></div>`;
   if (f.kind === 'folder') return f.kids.length ? `<div class="files">${f.kids.map(fileBtn).join('')}</div>` : `<p class="empty">This folder is empty.</p>`;
   if (f.kind === 'item') return `<div class="head">${ico(f.icon)}<div><h2>${esc(f.t)}</h2></div></div>
     ${f.when || f.where ? `<dl class="meta">${f.when ? `<dt>When</dt><dd>${esc(f.when)}</dd>` : ''}${f.where ? `<dt>Where</dt><dd>${esc(f.where)}</dd>` : ''}</dl>` : ''}
@@ -782,6 +806,10 @@ function applyTheme() {
 }
 themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); try { localStorage.setItem('theme', theme); } catch (e) {} });
 applyTheme();
+
+/* spotify desktop widget */
+if (SPOT.embed) $('#spw-f').src = spEmbed(); else $('#spw').classList.add('hide');
+$('#spw-x').addEventListener('click', () => $('#spw').classList.add('hide'));
 
 applySky(); loadWeather();
 setInterval(loadWeather, 15 * 60 * 1000);
