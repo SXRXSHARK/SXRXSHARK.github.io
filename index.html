@@ -182,6 +182,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tbtn{height:40px;min-width:40px;padding:0 10px;border:2px solid var(--line);border-radius:11px;background:var(--win);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:15px var(--px);flex:none}
 .tbtn svg{width:24px;height:24px;flex:none}
 .tbtn:hover{background:var(--chip)}
+/* draggable widgets and pinned notes */
+.note,.pin{cursor:grab;touch-action:none;user-select:none}
+.spw header{cursor:grab;touch-action:none;user-select:none}
+.dragging{cursor:grabbing!important;box-shadow:9px 9px 0 rgba(26,14,58,.5)!important}
+.pin{position:absolute;width:210px;max-height:300px;overflow:hidden;padding:12px 14px 14px;background:var(--pc);color:#3a2457;border:2px solid #2a2046;border-radius:4px 4px 14px 4px;box-shadow:5px 5px 0 rgba(26,14,58,.45);font:400 19px/1.3 Gaegu,cursive;z-index:1;transform:rotate(var(--r))}
+.pin b{display:block;font:700 22px/1.15 Gaegu,cursive;color:#e8579b;margin:0 52px 4px 0;overflow-wrap:anywhere}
+.pin p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.pb{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.pb button{position:relative;width:26px;height:26px;border:2px solid #2a2046;border-radius:7px;background:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;color:#2a2046}
+.pb button::after{content:"";position:absolute;inset:-5px -2px}
+.pb svg{width:11px;height:11px}
+@media(max-width:700px){.pin{display:none}}
 /* boot screen */
 .boot{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;
   background:radial-gradient(circle at 78% 22%,rgba(255,211,231,.35),transparent 30%),linear-gradient(#1a1240,#3d2b78 55%,#a7649f);transition:opacity .6s ease,visibility .6s}
@@ -319,6 +331,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     <iframe id="spw-f" title="Spotify player" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
   </section>
 
+  <div id="pins"></div>
   <div id="wins"></div>
 </div>
 
@@ -439,6 +452,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
+  <symbol id="x-edit" viewBox="0 0 12 12"><path d="M2 10l.6-2.6L8.4 1.6l2 2L4.6 9.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   <symbol id="x-close" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="x-min" viewBox="0 0 12 12"><path d="M2 9h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="x-max" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
@@ -969,7 +983,7 @@ const NT = {ok:true, list:null, cur:null, q:'', msg:'', gone:null, timer:0, send
 try { Object.assign(NT.from, JSON.parse(localStorage.getItem('notes-from') || '{}')); } catch (e) {}
 try { NT.list = JSON.parse(localStorage.getItem('notes') || 'null'); localStorage.setItem('notes-test', '1'); } catch (e) { NT.ok = false; NT.list = null; }
 if (!Array.isArray(NT.list)) NT.list = [{id:Date.now(), body:"hi, welcome to notes!\nWrite anything here: ideas, a to-do list, or a message for me. Your notes stay in this browser, and you can email one to me with the button below.\n\nSara", color:'pink', at:Date.now()}];
-NT.list = NT.list.filter(n => n && typeof n.body === 'string').map(n => ({id:+n.id || Date.now(), body:n.body, color:NCOL[n.color] ? n.color : 'pink', at:+n.at || Date.now()}));
+NT.list = NT.list.filter(n => n && typeof n.body === 'string').map(n => ({id:+n.id || Date.now(), body:n.body, color:NCOL[n.color] ? n.color : 'pink', at:+n.at || Date.now(), pinned:!!n.pinned, px:+n.px || 0, py:+n.py || 0}));
 NT.cur = NT.list[0] ? NT.list[0].id : null;
 const nsave = () => { try { if (NT.ok) localStorage.setItem('notes', JSON.stringify(NT.list)); } catch (e) {} };
 const ntitle = n => (n.body.trim().split('\n')[0] || 'New note').slice(0, 60);
@@ -987,7 +1001,7 @@ function notesBody() {
       <ul class="nlist">${nlistHTML()}</ul></div>
     <div class="npaper">${n ? `<textarea class="ntext" aria-label="Note" data-ntext style="--nc:${NCOL[n.color]}">${esc(n.body)}</textarea>
       <div class="ntools">${Object.keys(NCOL).map(c => `<button class="sw" data-ncol="${c}" style="background:${NCOL[c]}" aria-label="Make this note ${c}" aria-pressed="${n.color === c}"></button>`).join('')}
-        <span class="gap"></span><button class="mini" data-nsendopen aria-expanded="${NT.send}">Send to Sara</button><button class="mini" data-ndel>Delete</button></div>${NT.send ? sendPanel(n) : ''}`
+        <span class="gap"></span><button class="mini" data-npin aria-pressed="${!!n.pinned}">${n.pinned ? 'Unpin' : 'Pin to desktop'}</button><button class="mini" data-nsendopen aria-expanded="${NT.send}">Send to Sara</button><button class="mini" data-ndel>Delete</button></div>${NT.send ? sendPanel(n) : ''}`
       : `<p class="empty">Make a new note to start writing.</p>`}</div></div>`;
 }
 function nrender(focus) {
@@ -1000,10 +1014,10 @@ document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-nnew]')) { const n = {id:Date.now(), body:'', color:['pink', 'blue', 'violet'][NT.list.length % 3], at:Date.now()}; NT.list.unshift(n); NT.cur = n.id; NT.q = ''; NT.gone = null; nsave(); nrender(true); }
   else if (t.closest('[data-note]')) { NT.cur = +t.closest('[data-note]').dataset.note; nrender(); }
-  else if (t.closest('[data-ncol]')) { const n = ncur(); n.color = t.closest('[data-ncol]').dataset.ncol; n.at = Date.now(); nsave(); nrender(); }
-  else if (t.closest('[data-ndel]')) { const i = NT.list.findIndex(n => n.id === NT.cur); NT.gone = {note:NT.list[i], i}; NT.list.splice(i, 1); NT.cur = NT.list[0] ? NT.list[0].id : null; nsave(); nrender();
+  else if (t.closest('[data-ncol]')) { const n = ncur(); n.color = t.closest('[data-ncol]').dataset.ncol; n.at = Date.now(); nsave(); nrender(); renderPins(); }
+  else if (t.closest('[data-ndel]')) { const i = NT.list.findIndex(n => n.id === NT.cur); NT.gone = {note:NT.list[i], i}; NT.list.splice(i, 1); NT.cur = NT.list[0] ? NT.list[0].id : null; nsave(); nrender(); renderPins();
     clearTimeout(NT.timer); NT.timer = setTimeout(() => { NT.gone = null; nrender(); }, 6000); }
-  else if (t.closest('[data-nundo]')) { if (NT.gone) { NT.list.splice(NT.gone.i, 0, NT.gone.note); NT.cur = NT.gone.note.id; NT.gone = null; nsave(); nrender(); } }
+  else if (t.closest('[data-nundo]')) { if (NT.gone) { NT.list.splice(NT.gone.i, 0, NT.gone.note); NT.cur = NT.gone.note.id; NT.gone = null; nsave(); nrender(); renderPins(); } }
   else if (t.closest('[data-nsendopen]')) { NT.send = !NT.send; NT.res = ''; nrender(); if (NT.send) { const i = open.notes.el.querySelector('.nsend input'); if (i) i.focus(); } }
 });
 /* sending: notes go straight to Sara's inbox through FormSubmit, with Gmail and copy as backups */
@@ -1045,6 +1059,7 @@ document.addEventListener('input', e => {
   if (e.target.matches('[data-ntext]')) {
     const n = ncur(); if (!n) return; n.body = e.target.value; n.at = Date.now(); nsave();
     const b = open.notes.el.querySelector(`[data-note="${n.id}"]`); if (b) { b.querySelector('b').textContent = ntitle(n); b.querySelector('small').textContent = nwhen(n.at); }
+    if (n.pinned) renderPins();
   } else if (e.target.matches('[data-nfrom]')) { NT.from[e.target.dataset.nfrom] = e.target.value;
   } else if (e.target.matches('[data-nq]')) { NT.q = e.target.value; open.notes.el.querySelector('.nlist').innerHTML = nlistHTML(); }
 });
@@ -1079,6 +1094,69 @@ $('#bskip').addEventListener('click', toLogin);
 $('#blogbtn').addEventListener('click', logIn);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && !boot.hidden && !$('#blogin').hidden && e.target.id !== 'blogbtn') { e.preventDefault(); logIn(); } });
 document.addEventListener('click', e => { if (e.target.closest('[data-restart]')) { for (const k of Object.keys(open)) closeWin(k); startBoot(); } });
+
+/* ---------- draggable widgets: the sticky note, the Spotify player and pinned notes ---------- */
+let WP = {};
+try { WP = JSON.parse(localStorage.getItem('wpos') || '{}') || {}; } catch (e) {}
+const saveWP = () => { try { localStorage.setItem('wpos', JSON.stringify(WP)); } catch (e) {} };
+function place(el, x, y) {
+  const W = desk.clientWidth, H = desk.clientHeight;
+  el.style.left = Math.round(Math.min(Math.max(x, 0), Math.max(0, W - el.offsetWidth))) + 'px';
+  el.style.top = Math.round(Math.min(Math.max(y, 0), Math.max(0, H - 48))) + 'px';
+  el.style.right = 'auto';
+}
+function bindDrag(el, handle, save) {
+  let sx, sy, ox, oy, on = false, moved = false;
+  handle.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || small.matches || e.target.closest('button, a, iframe, input, textarea')) return;
+    on = true; moved = false; sx = e.clientX; sy = e.clientY; ox = el.offsetLeft; oy = el.offsetTop;
+    handle.setPointerCapture(e.pointerId);
+    document.querySelectorAll('.note, .spw, .pin').forEach(w => { w.style.zIndex = 1; }); el.style.zIndex = 2;
+  });
+  handle.addEventListener('pointermove', e => {
+    if (!on) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    moved = true; el.classList.add('dragging'); place(el, ox + dx, oy + dy);
+  });
+  const end = () => { if (on && moved) save(el.offsetLeft, el.offsetTop); on = false; el.classList.remove('dragging'); };
+  handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+}
+const stickies = [[document.querySelector('.note'), null, 'note'], [$('#spw'), $('#spw header'), 'spw']];
+for (const [el, h, k] of stickies) {
+  if (WP[k]) place(el, WP[k].x, WP[k].y);
+  bindDrag(el, h || el, (x, y) => { WP[k] = {x, y}; saveWP(); });
+}
+function renderPins() {
+  const box = $('#pins'), pinned = NT.list.filter(n => n.pinned);
+  box.innerHTML = pinned.map(n => {
+    const lines = n.body.trim().split('\n'), head = lines[0] || 'New note', rest = lines.slice(1).join('\n').trim().slice(0, 400);
+    return `<article class="pin" data-pin="${n.id}" style="--pc:${NCOL[n.color]};--r:${((n.id % 7) - 3) * .8}deg" aria-label="Pinned note: ${esc(head)}">
+      <div class="pb"><button data-pedit="${n.id}" aria-label="Edit this note"><svg><use href="#x-edit"/></svg></button><button data-punpin="${n.id}" aria-label="Unpin this note"><svg><use href="#x-close"/></svg></button></div>
+      <b>${esc(head)}</b>${rest ? `<p>${esc(rest)}</p>` : ''}</article>`;
+  }).join('');
+  box.querySelectorAll('.pin').forEach(el => {
+    const n = NT.list.find(x => x.id === +el.dataset.pin);
+    place(el, n.px, n.py);
+    bindDrag(el, el, (x, y) => { n.px = x; n.py = y; nsave(); });
+  });
+}
+document.addEventListener('click', e => {
+  const pin = e.target.closest('[data-npin]'), ed = e.target.closest('[data-pedit]'), un = e.target.closest('[data-punpin]');
+  if (pin) {
+    const n = ncur(); if (!n) return;
+    n.pinned = !n.pinned;
+    if (n.pinned && !n.px && !n.py) { const k = NT.list.filter(x => x.pinned).length - 1; n.px = desk.clientWidth * .52 + k * 28; n.py = 40 + k * 28; }
+    NT.msg = n.pinned ? (small.matches ? 'Pinned. Pinned notes show on bigger screens.' : 'Pinned to your desktop. Drag it anywhere.') : 'Unpinned from your desktop.';
+    nsave(); nrender(); renderPins(); clearTimeout(NT.mt); NT.mt = setTimeout(() => { NT.msg = ''; nrender(); }, 4000);
+  } else if (ed) { NT.cur = +ed.dataset.pedit; if (open.notes) { open.notes.el.classList.remove('min'); nrender(true); focusWin('notes'); } else { openWin('notes'); const t = open.notes.el.querySelector('.ntext'); if (t) t.focus(); } }
+  else if (un) { const n = NT.list.find(x => x.id === +un.dataset.punpin); if (n) { n.pinned = false; nsave(); renderPins(); nrender(); } }
+});
+renderPins();
+addEventListener('resize', () => {
+  for (const [el, , k] of stickies) if (WP[k]) place(el, el.offsetLeft, el.offsetTop);
+  document.querySelectorAll('.pin').forEach(el => place(el, el.offsetLeft, el.offsetTop));
+});
 
 /* spotify desktop widget */
 if (SPOT.embed) $('#spw-f').src = spEmbed(); else $('#spw').classList.add('hide');
