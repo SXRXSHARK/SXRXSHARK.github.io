@@ -821,8 +821,7 @@ function statusText(id) {
 function body(id) {
   const f = FS[id];
   if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
-    <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>
-    <p class="fine">Tip: the sara.os button at the bottom left has Lock, Sleep, Shut down and Restart.</p>`;
+    <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
   if (f.kind === 'licard') return liBody();
