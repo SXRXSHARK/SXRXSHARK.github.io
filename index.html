@@ -182,6 +182,67 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .tbtn{height:40px;min-width:40px;padding:0 10px;border:2px solid var(--line);border-radius:11px;background:var(--win);color:var(--ink);display:inline-flex;align-items:center;gap:6px;font:15px var(--px);flex:none}
 .tbtn svg{width:24px;height:24px;flex:none}
 .tbtn:hover{background:var(--chip)}
+/* boot screen */
+.boot{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;
+  background:radial-gradient(circle at 78% 22%,rgba(255,211,231,.35),transparent 30%),linear-gradient(#1a1240,#3d2b78 55%,#a7649f);transition:opacity .6s ease,visibility .6s}
+.boot[hidden]{display:none}
+.boot.out{opacity:0;visibility:hidden}
+.boot .st{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{display:grid;justify-items:center;gap:14px;position:relative;width:min(380px,100%)}
+.stage[hidden]{display:none}
+.mascot{width:132px;height:120px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.blink{animation:blink 3.2s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.logo{font:600 clamp(40px,8vw,52px)/1 var(--px);margin:0;color:#fff;text-shadow:3px 3px 0 #e8579b}
+.pbar{width:100%;height:26px;border:2px solid #fff;border-radius:10px;padding:3px;display:flex;gap:3px;background:rgba(26,18,64,.5)}
+.pbar i{flex:1;border-radius:4px;background:transparent;transition:background .15s}
+.pbar i.on:nth-child(3n+1){background:#ffb3d4}.pbar i.on:nth-child(3n+2){background:#cbb8ff}.pbar i.on:nth-child(3n){background:#a9d4ff}
+.bmsg{font:16px var(--px);min-height:1.6em;color:#f4ecff;margin:0}
+.skip{position:absolute;top:16px;right:16px;min-height:40px;padding:4px 14px;border:2px solid rgba(255,255,255,.7);border-radius:10px;background:transparent;color:#fff;font:15px var(--px)}
+.skip[hidden]{display:none}
+.av-big{width:104px;height:104px;border-radius:50%;border:3px solid #fff;background:#ffb3d4;display:grid;place-items:center;font:600 50px var(--px);color:#2a2046;box-shadow:5px 5px 0 rgba(26,14,58,.5)}
+.who{font:600 26px var(--px);margin:0}
+.boot .btn{min-width:160px;font-size:18px}
+.hint{font-size:14px;color:#e6dcff;margin:0}
+/* notes */
+.notes{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;min-height:340px}
+.nside{display:flex;flex-direction:column;gap:8px;min-height:0}
+.nsearch{width:100%;min-height:40px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--win);color:var(--ink);font:16px Nunito,sans-serif}
+.nlist{list-style:none;margin:0;padding:0;display:grid;gap:6px;overflow:auto;max-height:300px;align-content:start}
+.nlist button{width:100%;text-align:start;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--win);color:var(--ink);display:grid;gap:0}
+.nlist button[aria-current=true]{background:var(--nc);color:#2a2046}
+.nlist b{font:600 15px var(--px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlist small{font-size:13px;opacity:.75}
+.npaper{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ntext{flex:1;min-height:260px;width:100%;resize:vertical;border:2px solid var(--line);border-radius:12px;padding:6px 14px;color:#2a2046;font:16px/32px Nunito,sans-serif;
+  background:repeating-linear-gradient(transparent 0 31px,rgba(42,32,70,.14) 31px 32px) 0 5px/100% 32px,var(--nc);background-attachment:local}
+.ntools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid #2a2046;padding:0;position:relative}
+.sw::after{content:"";position:absolute;inset:-6px}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--win),0 0 0 5px #2a2046}
+.ntools .gap{flex:1}
+.mini{min-height:40px;padding:4px 12px;border:2px solid var(--line);border-radius:10px;background:var(--win);color:var(--ink);font:15px var(--px);text-decoration:none;display:inline-flex;align-items:center}
+.mini:hover{background:var(--chip)}
+.undo{background:none;border:0;padding:0 4px;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:#ff7fb8}
+/* linkedin card */
+.li{margin:-22px -24px 0}
+.li-ban{height:118px;display:block;width:100%}
+.li-top{padding:0 24px;margin-top:-52px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;position:relative}
+.li-av{width:104px;height:104px;border-radius:50%;border:4px solid var(--win);background:#ffb3d4;display:grid;place-items:center;font:600 48px var(--px);color:#2a2046;flex:none}
+.li-body{padding:10px 24px 4px}
+.li-body h2{margin:6px 0 2px}
+.li-head{margin:0 0 4px;font-size:16px}
+.li-loc{color:var(--soft);font-size:14px;margin:0 0 12px}
+.li-sec{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.li-sec h3{margin:0 0 10px}
+.li-row{display:flex;gap:12px;padding:8px 0}
+.li-row+.li-row{border-top:1px dashed var(--soft)}
+.li-logo{width:44px;height:44px;border:2px solid #2a2046;border-radius:10px;display:grid;place-items:center;font:600 15px var(--px);color:#2a2046;flex:none}
+.li-row b{display:block;font-size:16px}
+.li-row span{display:block;font-size:14px;color:var(--soft)}
+@media(max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}.nlist{max-height:150px}}
+@media(prefers-reduced-motion:reduce){.mascot,.blink{animation:none}.boot{transition:none}}
 @media(max-width:700px){
   .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
   .ic{width:100%}
@@ -242,6 +303,33 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </section>
 
   <div id="wins"></div>
+</div>
+
+<div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="sara.os is starting" hidden>
+  <svg class="st" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="bootstars" fill="#fff"></svg>
+  <button class="skip" id="bskip">Skip</button>
+  <div class="stage" id="bload">
+    <svg class="mascot" viewBox="0 0 132 120" aria-hidden="true">
+      <rect x="40" y="98" width="52" height="10" rx="4" fill="#cbb8ff" stroke="#2a2046" stroke-width="3"/>
+      <rect x="56" y="86" width="20" height="14" fill="#cbb8ff" stroke="#2a2046" stroke-width="3"/>
+      <rect x="8" y="6" width="116" height="84" rx="16" fill="#ffb3d4" stroke="#2a2046" stroke-width="3"/>
+      <rect x="20" y="17" width="92" height="60" rx="10" fill="#2b1d52" stroke="#2a2046" stroke-width="3"/>
+      <g class="blink"><rect x="44" y="34" width="9" height="14" rx="4" fill="#fff"/><rect x="79" y="34" width="9" height="14" rx="4" fill="#fff"/></g>
+      <path d="M58 56q8 7 16 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="38" cy="58" r="5" fill="#e8579b" opacity=".7"/><circle cx="94" cy="58" r="5" fill="#e8579b" opacity=".7"/>
+      <circle cx="116" cy="82" r="3" fill="#a9d4ff" stroke="#2a2046" stroke-width="2"/>
+    </svg>
+    <p class="logo">sara.os</p>
+    <div class="pbar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar"></div>
+    <p class="bmsg" id="bmsg" aria-live="polite">booting up…</p>
+  </div>
+  <div class="stage" id="blogin" hidden>
+    <div class="av-big" aria-hidden="true">S</div>
+    <p class="who">Sara Anurag Somani</p>
+    <p class="hint">welcome to my little corner of the internet</p>
+    <button class="btn c-pink" id="blogbtn">Log in</button>
+    <p class="hint">or press Enter</p>
+  </div>
 </div>
 
 <footer class="bar" id="bar">
@@ -311,6 +399,22 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <symbol id="w-fog" viewBox="0 0 48 48"><path d="M13 26h24a8 8 0 0 0 0-16 11 11 0 0 0-21 2 7 7 0 0 0-3 14z" fill="#d9d2ee" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 33h32M12 39h28M8 45h24" stroke="#2a2046" stroke-width="2.5" stroke-linecap="round"/></symbol>
   <symbol id="t-sun" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g><circle cx="12" cy="12" r="4.5" fill="#ffe2a6" stroke="currentColor" stroke-width="2"/></symbol>
   <symbol id="t-moon" viewBox="0 0 24 24"><path d="M15 3a8.5 8.5 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#cbb8ff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 48 58">
+    <rect x="5" y="6" width="38" height="49" rx="5" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M5 11a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v7H5z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <g fill="#fff" stroke="#2a2046" stroke-width="2"><circle cx="15" cy="6" r="3"/><circle cx="24" cy="6" r="3"/><circle cx="33" cy="6" r="3"/></g>
+    <path d="M11 28h26M11 36h26M11 44h16" stroke="#cbb8ff" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-card" viewBox="0 0 48 58">
+    <rect x="3" y="10" width="42" height="40" rx="6" fill="#fff" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M3 16a6 6 0 0 1 6-6h30a6 6 0 0 1 6 6v6H3z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="16" cy="31" r="6" fill="#ffb3d4" stroke="#2a2046" stroke-width="2"/>
+    <path d="M10 44a6 6 0 0 1 12 0M27 29h12M27 36h9" stroke="#2a2046" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  </symbol>
+  <symbol id="i-web" viewBox="0 0 48 58">
+    <circle cx="24" cy="30" r="19" fill="currentColor" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M5 30h38M24 11c-7 8-7 30 0 38M24 11c7 8 7 30 0 38M8 21h32M8 39h32" fill="none" stroke="#2a2046" stroke-width="2"/>
+  </symbol>
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
@@ -399,6 +503,10 @@ const FS = {
   github:{name:'github',kind:'github',c:'blue',icon:'code',w:640},
   spotify:{name:'spotify',kind:'spotify',c:'pink',icon:'vinyl',w:420},
   weather:{name:'weather',kind:'weather',c:'blue',icon:'weather',w:560},
+  linkedin:{name:'linkedin',kind:'folder',c:'blue',icon:'folder',kids:['li_card','exp','edu','li_link']},
+  li_card:{name:'profile_card',kind:'licard',c:'blue',icon:'card',w:560},
+  li_link:{name:'open_linkedin',kind:'link',c:'blue',icon:'web',href:'https://www.linkedin.com/in/sara-somani-b30052217'},
+  notes:{name:'notes',kind:'notes',c:'violet',icon:'notes',w:660},
   skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
   contact:{name:'contact.txt',kind:'contact',c:'violet',icon:'doc',w:500},
   radio:{name:'lofi.radio',kind:'radio',c:'violet',icon:'radio',w:340},
@@ -411,7 +519,7 @@ const SKILLS = [
   ['Hardware',['Eagle CAD schematics & PCB layout','STM32 Nucleo','Arduino','H-bridge & motor control','SolidWorks']],
   ['Tools',['Excel (advanced)','LaTeX','Word','PowerPoint']],
   ['Languages',['English','Hindi']]];
-const DESK = ['about','ach','proj','exp','edu','skills','contact','github','spotify','weather','radio','trash'];
+const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','weather','notes','radio','trash'];
 
 /* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
 const GH_USER = 'SXRXSHARK';
@@ -468,7 +576,7 @@ $('#clouds').innerHTML = Array.from({length:14}, (_, i) => {
 $('#icons').innerHTML = DESK.map(id => `<button class="ic c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`).join('');
 
 /* window bodies */
-const fileBtn = id => `<button class="file c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`;
+const fileBtn = id => FS[id].kind === 'link' ? `<a class="file c-${FS[id].c}" href="${esc(FS[id].href)}" target="_blank" rel="noopener" style="text-decoration:none">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></a>` : `<button class="file c-${FS[id].c}" data-open="${id}">${ico(FS[id].icon)}<span>${esc(FS[id].name)}</span></button>`;
 const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
 const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const fmt = (d, o) => d.toLocaleDateString('en-US', o);
@@ -519,6 +627,7 @@ async function ghLive() {
 function statusText(id) {
   const f = FS[id];
   if (f.kind === 'folder') return `${f.kids.length} ${f.kids.length === 1 ? 'item' : 'items'}`;
+  if (f.kind === 'notes') return NT.msg || (NT.ok ? 'Notes save in this browser only' : 'Notes clear when you close this page');
   if (f.kind === 'spotify') return SPOT.embed ? `Playing from ${SPOT.embedName}` : '';
   if (f.kind === 'github') return GH.live ? 'Live from GitHub' : `Snapshot from ${GH.snapDate}`;
   if (f.kind === 'weather') return WX.data ? `Updated ${WX.updated.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'})}, refreshes every 15 minutes` : 'Forecast from Open-Meteo';
@@ -527,8 +636,11 @@ function statusText(id) {
 function body(id) {
   const f = FS[id];
   if (f.kind === 'welcome') return `<h1 class="hi">hi, i'm ${esc(ME.name.toLowerCase())}.</h1><p>${esc(ME.bio)}</p>
-    <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
+    <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>
+    <p class="fine"><button class="undo" data-restart>Restart sara.os</button></p>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
+  if (f.kind === 'notes') return notesBody();
+  if (f.kind === 'licard') return liBody();
   if (f.kind === 'weather') return weatherBody();
   if (f.kind === 'spotify') return `<div class="sp"><div class="sp-head"><svg aria-hidden="true"><use href="#i-vinyl"/></svg><div><h2>${esc(SPOT.name)}</h2><p>What I've got on while I work. Press play.</p></div></div>
     ${SPOT.embed ? `<iframe src="${esc(spEmbed())}" title="Spotify player: ${esc(SPOT.embedName)}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>` : ''}
@@ -807,6 +919,106 @@ function applyTheme() {
 themeBtn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; applyTheme(); try { localStorage.setItem('theme', theme); } catch (e) {} });
 applyTheme();
 
+/* ---------- linkedin profile card ---------- */
+const LI_LOGO = {e1:['AI','#cbb8ff'], e2:['SS','#a9d4ff'], e3:['ED','#ffb3d4'], e4:['EG','#ffe2a6'], d1:['NYU','#cbb8ff'], d2:['UoL','#a9d4ff'], d3:['NYP','#ffb3d4']};
+function liBody() {
+  const row = id => { const f = FS[id], [l, c] = LI_LOGO[id];
+    return `<div class="li-row"><div class="li-logo" style="background:${c}" aria-hidden="true">${l}</div><div><b>${esc(f.t)}</b><span>${esc(f.where || '')}</span><span>${esc(f.when || '')}</span></div></div>`; };
+  return `<div class="li"><svg class="li-ban" viewBox="0 0 560 118" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="lib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3f9e"/><stop offset="1" stop-color="#ffb3d4"/></linearGradient></defs>
+      <rect width="560" height="118" fill="url(#lib)"/><circle cx="470" cy="40" r="22" fill="#ffe3f1"/>
+      <g fill="#fff" opacity=".8"><circle cx="60" cy="20" r="1.6"/><circle cx="150" cy="38" r="1.2"/><circle cx="260" cy="16" r="1.5"/><circle cx="380" cy="30" r="1.2"/><circle cx="520" cy="14" r="1.4"/></g>
+      <path d="M0 118V84h30V70h26v14h20V60h34v58zM180 118V76h24V58h30v22h22V66h28v52zM330 118V72h30V54h22v26h26V64h34v54zM470 118V80h28V62h32v56z" fill="#3a2a78"/></svg>
+    <div class="li-top"><div class="li-av" aria-hidden="true">S</div></div>
+    <div class="li-body"><h2>${esc(ME.full)}</h2>
+      <p class="li-head">MSc Computer Science at NYU Tandon | BEng Mechatronics and Robotics, University of Leeds</p>
+      <p class="li-loc">New York, United States</p>
+      <div class="quick" style="margin-top:0"><a class="btn c-blue" href="${esc(FS.li_link.href)}" target="_blank" rel="noopener">View my LinkedIn</a><button class="btn c-pink" data-open="contact">Get in touch</button></div>
+      <section class="li-sec"><h3>About</h3><p style="margin:0">Engineer moving from hardware to software: semiconductors in Singapore, robotics in Leeds, and now computer science in New York. I like using technology to solve real-world problems, and I've led teams, taught students and volunteered along the way.</p></section>
+      <section class="li-sec"><h3>Experience</h3>${['e1', 'e2', 'e3', 'e4'].map(row).join('')}</section>
+      <section class="li-sec"><h3>Education</h3>${['d1', 'd2', 'd3'].map(row).join('')}</section>
+      <section class="li-sec"><h3>Top skills</h3><ul class="tags" style="margin:0">${['ROS 2', 'Python', 'C / C++', 'PyTorch', 'LiDAR perception', 'PCB design', 'Excel VBA'].map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>
+    </div></div>`;
+}
+
+/* ---------- notes app: saved in the visitor's own browser ---------- */
+const NCOL = {pink:'#ffd3e7', blue:'#d6ebff', violet:'#e6ddff'};
+const NT = {ok:true, list:null, cur:null, q:'', msg:'', gone:null, timer:0};
+try { NT.list = JSON.parse(localStorage.getItem('notes') || 'null'); localStorage.setItem('notes-test', '1'); } catch (e) { NT.ok = false; NT.list = null; }
+if (!Array.isArray(NT.list)) NT.list = [{id:Date.now(), body:"hi, welcome to notes!\nWrite anything here: ideas, a to-do list, or a message for me. Your notes stay in this browser, and you can email one to me with the button below.\n\nSara", color:'pink', at:Date.now()}];
+NT.list = NT.list.filter(n => n && typeof n.body === 'string').map(n => ({id:+n.id || Date.now(), body:n.body, color:NCOL[n.color] ? n.color : 'pink', at:+n.at || Date.now()}));
+NT.cur = NT.list[0] ? NT.list[0].id : null;
+const nsave = () => { try { if (NT.ok) localStorage.setItem('notes', JSON.stringify(NT.list)); } catch (e) {} };
+const ntitle = n => (n.body.trim().split('\n')[0] || 'New note').slice(0, 60);
+const nwhen = t => { const d = new Date(t), now = new Date(); return d.toDateString() === now.toDateString() ? d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}) : d.toLocaleDateString([], {month:'short', day:'numeric'}); };
+const ncur = () => NT.list.find(n => n.id === NT.cur);
+function nlistHTML() {
+  const q = NT.q.toLowerCase(), items = NT.list.filter(n => !q || n.body.toLowerCase().includes(q));
+  if (!items.length) return `<li class="empty" style="padding:8px 0">${NT.list.length ? 'No notes match.' : 'No notes yet.'}</li>`;
+  return items.map(n => `<li><button data-note="${n.id}" aria-current="${n.id === NT.cur}" style="--nc:${NCOL[n.color]}"><b>${esc(ntitle(n))}</b><small>${esc(nwhen(n.at))}</small></button></li>`).join('');
+}
+function notesBody() {
+  const n = ncur();
+  return `<div class="notes"><div class="nside"><button class="btn c-violet" data-nnew>New note</button>
+      <input class="nsearch" type="search" placeholder="Search notes" aria-label="Search notes" value="${esc(NT.q)}" data-nq>
+      <ul class="nlist">${nlistHTML()}</ul></div>
+    <div class="npaper">${n ? `<textarea class="ntext" aria-label="Note" data-ntext style="--nc:${NCOL[n.color]}">${esc(n.body)}</textarea>
+      <div class="ntools">${Object.keys(NCOL).map(c => `<button class="sw" data-ncol="${c}" style="background:${NCOL[c]}" aria-label="Make this note ${c}" aria-pressed="${n.color === c}"></button>`).join('')}
+        <span class="gap"></span><a class="mini" data-nmail href="#">Email to Sara</a><button class="mini" data-ndel>Delete</button></div>`
+      : `<p class="empty">Make a new note to start writing.</p>`}</div></div>`;
+}
+function nrender(focus) {
+  if (!open.notes) return;
+  const bd = open.notes.el.querySelector('.bd'); bd.innerHTML = notesBody();
+  open.notes.el.querySelector('.status').innerHTML = NT.gone ? `Note deleted. <button class="undo" data-nundo>Undo</button>` : esc(statusText('notes'));
+  if (focus) { const t = bd.querySelector('.ntext'); if (t) { t.focus(); t.setSelectionRange(t.value.length, t.value.length); } }
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.closest('[data-nnew]')) { const n = {id:Date.now(), body:'', color:['pink', 'blue', 'violet'][NT.list.length % 3], at:Date.now()}; NT.list.unshift(n); NT.cur = n.id; NT.q = ''; NT.gone = null; nsave(); nrender(true); }
+  else if (t.closest('[data-note]')) { NT.cur = +t.closest('[data-note]').dataset.note; nrender(); }
+  else if (t.closest('[data-ncol]')) { const n = ncur(); n.color = t.closest('[data-ncol]').dataset.ncol; n.at = Date.now(); nsave(); nrender(); }
+  else if (t.closest('[data-ndel]')) { const i = NT.list.findIndex(n => n.id === NT.cur); NT.gone = {note:NT.list[i], i}; NT.list.splice(i, 1); NT.cur = NT.list[0] ? NT.list[0].id : null; nsave(); nrender();
+    clearTimeout(NT.timer); NT.timer = setTimeout(() => { NT.gone = null; nrender(); }, 6000); }
+  else if (t.closest('[data-nundo]')) { if (NT.gone) { NT.list.splice(NT.gone.i, 0, NT.gone.note); NT.cur = NT.gone.note.id; NT.gone = null; nsave(); nrender(); } }
+  else if (t.closest('[data-nmail]')) { e.preventDefault(); const n = ncur(); if (!n) return;
+    location.href = `mailto:${ME.email}?subject=${encodeURIComponent('A note from your portfolio')}&body=${encodeURIComponent(n.body)}`;
+    NT.msg = `Opening your email app. If nothing opens, write to ${ME.email}`; nrender(); setTimeout(() => { NT.msg = ''; if (!NT.gone) nrender(); }, 7000); }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-ntext]')) {
+    const n = ncur(); if (!n) return; n.body = e.target.value; n.at = Date.now(); nsave();
+    const b = open.notes.el.querySelector(`[data-note="${n.id}"]`); if (b) { b.querySelector('b').textContent = ntitle(n); b.querySelector('small').textContent = nwhen(n.at); }
+  } else if (e.target.matches('[data-nq]')) { NT.q = e.target.value; open.notes.el.querySelector('.nlist').innerHTML = nlistHTML(); }
+});
+
+/* ---------- boot screen: once per visit ---------- */
+const boot = $('#boot'), MSG = ['waking up the moon…', 'tuning the lofi radio…', 'checking the sky over New York…', 'watering the desk plant…', 'polishing achievements…', 'almost ready…'];
+$('#bootstars').innerHTML = Array.from({length:60}, () => `<circle cx="${(Math.random()*1600)|0}" cy="${(Math.random()*1000)|0}" r="${(Math.random()*1.8+.6).toFixed(1)}" opacity="${(Math.random()*.6+.3).toFixed(2)}"/>`).join('');
+$('#pbar').innerHTML = '<i></i>'.repeat(12);
+let bootTimer = 0;
+function startBoot() {
+  boot.hidden = false; boot.classList.remove('out'); $('#bload').hidden = false; $('#blogin').hidden = true; $('#bskip').hidden = false;
+  const segs = [...document.querySelectorAll('#pbar i')]; segs.forEach(x => x.classList.remove('on'));
+  $('#bmsg').textContent = 'booting up…';
+  if (still.matches) { toLogin(); return; }
+  let i = 0; clearInterval(bootTimer);
+  bootTimer = setInterval(() => {
+    if (i < segs.length) { segs[i].classList.add('on'); $('#pbar').setAttribute('aria-valuenow', Math.round((i + 1) / segs.length * 100)); if (i % 2 === 0) $('#bmsg').textContent = MSG[i / 2]; i++; }
+    else { clearInterval(bootTimer); setTimeout(toLogin, 300); }
+  }, 230);
+}
+function toLogin() { clearInterval(bootTimer); $('#bload').hidden = true; $('#bskip').hidden = true; $('#blogin').hidden = false; $('#blogbtn').focus(); }
+function logIn() {
+  boot.classList.add('out'); setTimeout(() => { boot.hidden = true; }, 650);
+  try { sessionStorage.setItem('booted', '1'); } catch (e) {}
+  if (!open.welcome) openWin('welcome');
+}
+$('#bskip').addEventListener('click', toLogin);
+$('#blogbtn').addEventListener('click', logIn);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !boot.hidden && !$('#blogin').hidden && e.target.id !== 'blogbtn') { e.preventDefault(); logIn(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-restart]')) { for (const k of Object.keys(open)) closeWin(k); startBoot(); } });
+
 /* spotify desktop widget */
 if (SPOT.embed) $('#spw-f').src = spEmbed(); else $('#spw').classList.add('hide');
 $('#spw-x').addEventListener('click', () => $('#spw').classList.add('hide'));
@@ -815,7 +1027,9 @@ applySky(); loadWeather();
 setInterval(loadWeather, 15 * 60 * 1000);
 setInterval(applySky, 60 * 1000);
 
-openWin('welcome');
+let booted = false;
+try { booted = sessionStorage.getItem('booted') === '1'; } catch (e) {}
+if (booted) openWin('welcome'); else startBoot();
 }
 </script>
 </body>
