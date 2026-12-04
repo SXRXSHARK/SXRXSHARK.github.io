@@ -306,6 +306,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .who{font:600 26px var(--px);margin:0}
 .boot .btn{min-width:160px;font-size:18px}
 .hint{font-size:14px;color:#e6dcff;margin:0}
+.lchoices{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lchoices[hidden]{display:none}
+.lsara{min-height:44px;padding:6px 14px;border:2px solid rgba(255,255,255,.7);border-radius:12px;background:transparent;color:#fff;font:600 16px var(--px)}
+.lsara:hover{background:rgba(255,255,255,.12)}
+.lform{display:grid;gap:10px;justify-items:center;width:min(300px,100%)}
+.lform[hidden]{display:none}
+.lpw{display:grid;gap:6px;width:100%;font:700 20px Gaegu,'Comic Sans MS',cursive;color:#ffd3e7;text-align:start}
+.lpw input{min-height:46px;padding:8px 12px;border:2px solid #fff;border-radius:12px;background:rgba(26,18,64,.6);color:#fff;font:16px Nunito,system-ui,sans-serif}
+.lpw input:focus{outline:3px dashed #ff9ecb;outline-offset:2px}
+.lerr{margin:0;min-height:1.3em;font:700 19px/1.25 Gaegu,'Comic Sans MS',cursive;color:#ffe2a6}
+.smenu .who2 small{display:block;font:700 15px Gaegu,'Comic Sans MS',cursive;color:var(--soft)}
+body:not(.owner) [data-npin],body:not(.owner) #pins{display:none!important}
 .tag{font:700 23px/1.2 Gaegu,'Comic Sans MS',cursive;color:#ffd3e7;margin:-4px 0 4px;letter-spacing:.2px}
 /* notes */
 .notes{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;min-height:340px}
@@ -474,7 +486,15 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
     </svg></div></div>
     <p class="who">Sara Anurag Somani</p>
     <p class="tag">welcome to my little corner of the internet</p>
-    <button class="btn c-pink" id="blogbtn">Log in</button>
+    <div class="lchoices" id="lchoices">
+      <button class="btn c-pink" id="blogbtn">Enter as guest</button>
+      <button class="lsara" id="bsara">I'm Sara</button>
+    </div>
+    <form class="lform" id="lform" hidden>
+      <label class="lpw">Password<input type="password" id="lpw" autocomplete="current-password" spellcheck="false"></label>
+      <p class="lerr" id="lerr" aria-live="polite"></p>
+      <div class="lchoices"><button class="btn c-violet" type="submit" id="lgo">Log in</button><button class="lsara" type="button" id="lback">Back</button></div>
+    </form>
   </div>
 </div>
 
@@ -508,8 +528,9 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 </div>
 
 <div class="smenu" id="smenu" role="menu" aria-label="Start menu" hidden>
-  <div class="who2" aria-hidden="true"><i>S</i><b>Sara Anurag Somani</b></div>
+  <div class="who2" aria-hidden="true"><i id="smav">S</i><span><b id="smname">Guest</b><small id="smrole">visiting sara's pixel nook</small></span></div>
   <button role="menuitem" data-sm="welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.8 6.2 6.7.7-5 4.6 1.4 6.6L12 16.8 6.1 20.1l1.4-6.6-5-4.6 6.7-.7z" fill="#ffb3d4"/></svg>Welcome</button>
+  <button role="menuitem" data-sm="account" id="smacct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4" fill="#ffb3d4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span id="smacctl">Log in as Sara</span></button>
   <button role="menuitem" data-sm="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="#cbb8ff"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg>Lock</button>
   <button role="menuitem" data-sm="sleep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 3a8.5 8.5 0 1 0 6 13A7 7 0 0 1 15 3z" fill="#e6ddff"/></svg>Sleep</button>
   <button role="menuitem" data-sm="shutdown"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg>Shut down</button>
@@ -1014,6 +1035,7 @@ smenu.addEventListener('click', e => {
   if (a === 'welcome') openWin('welcome');
   else if (a === 'sleep') sleepNow(true);
   else if (a === 'lock') lockScreen();
+  else if (a === 'account') { if (OWNER.on) { setOwner(false); lockScreen(); } else { lockScreen(); showPw(); } }
   else if (a === 'restart') restartOS();
   else if (a === 'shutdown') shutDown();
 });
@@ -1398,13 +1420,50 @@ function startBoot() {
 }
 function toLogin() { clearInterval(bootTimer); $('#bload').hidden = true; $('#bskip').hidden = true; $('#blogin').hidden = false; $('#blogbtn').focus(); }
 function logIn() {
+  hidePw();
   boot.classList.add('out'); setTimeout(() => { boot.hidden = true; }, 650);
   try { sessionStorage.setItem('booted', '1'); } catch (e) {}
   if (!open.welcome) openWin('welcome');
 }
 $('#bskip').addEventListener('click', toLogin);
-$('#blogbtn').addEventListener('click', logIn);
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && !boot.hidden && !$('#blogin').hidden && e.target.id !== 'blogbtn') { e.preventDefault(); logIn(); } });
+$('#blogbtn').addEventListener('click', () => { setOwner(false); logIn(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !boot.hidden && !$('#blogin').hidden && $('#lform').hidden && !['blogbtn', 'bsara'].includes(e.target.id)) { e.preventDefault(); setOwner(false); logIn(); } });
+
+/* ---------- owner login: a friendly lock, not real security (the site is static and public).
+   Only a slow PBKDF2 fingerprint of the password is stored here, never the password itself. ---------- */
+const OWNER = {on:false, salt:'be9a7577d91d72633699ef9499d0fba6', hash:'846e21d30bd6421d070a382678c35f2932506b9d68906e1c5b46860326ca9895', iter:310000};
+try { OWNER.on = localStorage.getItem('owner') === '1'; } catch (e) {}
+function setOwner(on) {
+  OWNER.on = on; try { on ? localStorage.setItem('owner', '1') : localStorage.removeItem('owner'); } catch (e) {}
+  document.body.classList.toggle('owner', on);
+  $('#smname').textContent = on ? 'Sara Anurag Somani' : 'Guest';
+  $('#smrole').textContent = on ? 'owner ✦ welcome home' : "visiting sara's pixel nook";
+  $('#smav').textContent = on ? 'S' : 'G';
+  $('#smacctl').textContent = on ? 'Log out' : 'Log in as Sara';
+  if (typeof renderPins === 'function') renderPins();
+  if (typeof nrender === 'function' && open.notes) nrender();
+}
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function checkPw(pw) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const salt = new Uint8Array(OWNER.salt.match(/../g).map(h => parseInt(h, 16)));
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt, iterations:OWNER.iter, hash:'SHA-256'}, k, 256)) === OWNER.hash;
+}
+function showPw() { $('#lchoices').hidden = true; $('#lform').hidden = false; $('#lerr').textContent = ''; $('#lpw').value = ''; setTimeout(() => $('#lpw').focus(), 30); }
+function hidePw() { $('#lchoices').hidden = false; $('#lform').hidden = true; $('#lpw').value = ''; }
+$('#bsara').addEventListener('click', showPw);
+$('#lback').addEventListener('click', () => { hidePw(); $('#blogbtn').focus(); });
+$('#lform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const pw = $('#lpw').value; if (!pw) { $('#lerr').textContent = 'Type your password first.'; return; }
+  if (!(window.crypto && crypto.subtle)) { $('#lerr').textContent = 'Logging in only works on the live site.'; return; }
+  $('#lgo').disabled = true; $('#lerr').textContent = 'checking…';
+  let ok = false; try { ok = await checkPw(pw); } catch (err) {}
+  $('#lgo').disabled = false;
+  if (ok) { setOwner(true); $('#lerr').textContent = ''; logIn(); }
+  else { $('#lerr').textContent = "That's not quite it. Try again, or go back and enter as a guest."; $('#lpw').select(); }
+});
+setOwner(OWNER.on);
 document.addEventListener('click', e => { if (e.target.closest('[data-restart]')) { for (const k of Object.keys(open)) closeWin(k); startBoot(); } });
 
 /* ---------- draggable widgets: the sticky note, the Spotify player and pinned notes ---------- */
