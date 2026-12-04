@@ -6,7 +6,7 @@
 <title>sara's pixel nook</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=VT323&family=Gaegu:wght@400;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: soft, late-night, a little playful; a bedroom desktop at 1am with the radio on.
    IDEA: the portfolio is a personal computer: folders, files, windows, a taskbar.
@@ -211,6 +211,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .pb button{position:relative;width:26px;height:26px;border:2px solid #2a2046;border-radius:7px;background:rgba(255,255,255,.75);display:grid;place-items:center;padding:0;color:#2a2046}
 .pb button::after{content:"";position:absolute;inset:-5px -2px}
 .pb svg{width:11px;height:11px}
+/* guest counter */
+.guests{position:absolute;right:16px;bottom:14px;z-index:1;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 8px;border:2px solid #2a2046;border-radius:99px;background:var(--win);color:var(--ink);box-shadow:3px 3px 0 rgba(26,14,58,.45);font:700 19px/1.1 Gaegu,'Comic Sans MS',cursive}
+.guests[hidden]{display:none}
+.guests svg{width:22px;height:22px;flex:none}
+.guests b{font:600 17px var(--px);color:#e8579b}
+/* terminal */
+.term{margin:-22px -24px -24px;min-height:380px;padding:14px 16px 18px;background:#1d1438;color:#efe7ff;font:21px/1.2 VT323,ui-monospace,Menlo,monospace;cursor:text}
+.term .ln{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.2em}
+.tp{color:#ff9ecb}.th{color:#a9d4ff}.tv{color:#cbb8ff}.ty{color:#ffe2a6}.tg{color:#9fe6c1}.tm{color:#9a8fc4}
+.trow{display:flex;gap:8px;align-items:baseline}
+.tin{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0;color:#fff;font:inherit;caret-color:#ff9ecb}
+.term::selection,.term *::selection{background:#e8579b;color:#fff}
 /* start menu + shut down */
 .smenu{position:fixed;left:10px;bottom:64px;z-index:10001;width:230px;padding:8px;background:var(--win);color:var(--ink);border:2px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 rgba(26,14,58,.5);display:grid;gap:2px;transform-origin:bottom left;animation:pop .18s cubic-bezier(.2,.9,.3,1.2)}
 .smenu[hidden]{display:none}
@@ -362,6 +374,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .nsearch,.nsend input{font-size:16px;font-family:Nunito,system-ui,sans-serif}
 .nsend label{font-size:17px}
 @media(max-width:700px){
+  .guests{position:relative;right:auto;bottom:auto;margin:16px auto 24px;width:max-content;max-width:calc(100% - 32px)}
   .icons{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));right:12px;justify-items:center}
   .ic{width:100%}
   .desk{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -430,6 +443,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   </section>
 
   <div id="pins"></div>
+  <div class="guests" id="guests" hidden><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 19S2.5 13.6 2.5 7.8A4.3 4.3 0 0 1 11 6a4.3 4.3 0 0 1 8.5 1.8C19.5 13.6 11 19 11 19z" fill="#ffb3d4" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 8.2a2 2 0 0 1 2-1.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><b id="gnum">0</b><span id="gword">guests have visited</span></div>
   <div id="wins"></div>
 </div>
 
@@ -609,6 +623,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
   <symbol id="g-blocks" viewBox="0 0 48 48"><g stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="24" width="17" height="17" rx="2" fill="#fff"/><rect x="25" y="24" width="17" height="17" rx="2" fill="#ffe2a6"/><rect x="15.5" y="6" width="17" height="17" rx="2" fill="#a9d4ff" transform="rotate(8 24 14.5)"/></g></symbol>
   <symbol id="g-shield" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#ffe2a6" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="13" fill="#fff" stroke="#2a2046" stroke-width="2"/><path d="M24 11v26M11 24h26" stroke="#2a2046" stroke-width="2.5"/><circle cx="24" cy="24" r="4.5" fill="#e8579b" stroke="#2a2046" stroke-width="2"/></symbol>
   <symbol id="g-car" viewBox="0 0 48 48"><path d="M6 30v-5l5-9a4 4 0 0 1 3.5-2h19a4 4 0 0 1 3.5 2l5 9v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#fff" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/><path d="M13 24l3.5-6h15l3.5 6z" fill="#a9d4ff" stroke="#2a2046" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="34" cy="34" r="5" fill="#2b1d52" stroke="#2a2046" stroke-width="2"/><circle cx="9" cy="27" r="1.8" fill="#ffe2a6"/><circle cx="39" cy="27" r="1.8" fill="#ffe2a6"/></symbol>
+  <symbol id="i-term" viewBox="0 0 64 54">
+    <rect x="2" y="4" width="60" height="46" rx="7" fill="#2b1d52" stroke="#2a2046" stroke-width="2.5"/>
+    <path d="M2 11a7 7 0 0 1 7-7h46a7 7 0 0 1 7 7v4H2z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="10" cy="9.5" r="1.8" fill="#fff"/><circle cx="16" cy="9.5" r="1.8" fill="#fff"/>
+    <path d="M12 26l7 5-7 5" fill="none" stroke="#ff9ecb" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 37h12" stroke="#a9d4ff" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
   <symbol id="i-star" viewBox="0 0 48 58">
     <path d="M24 6l6 13 14 1.6-10.4 9.4 3 13.8L24 37 11.4 43.8l3-13.8L4 20.6 18 19z" fill="currentColor" stroke="#2a2046" stroke-width="2.5" stroke-linejoin="round"/>
   </symbol>
@@ -713,6 +734,7 @@ const FS = {
   li_card:{name:'profile_card',kind:'licard',c:'blue',icon:'card',w:560},
   li_link:{name:'open_linkedin',kind:'link',c:'blue',icon:'web',href:'https://www.linkedin.com/in/sara-somani-b30052217'},
   notes:{name:'notes',kind:'notes',c:'violet',icon:'notes',w:660},
+  terminal:{name:'terminal',kind:'terminal',c:'pink',icon:'term',w:640},
   games:{name:'games.exe',kind:'games',c:'violet',icon:'pad',w:660},
   discord:{name:'discord',kind:'discord',c:'violet',icon:'chat',w:420},
   skills:{name:'skills.txt',kind:'skills',c:'blue',icon:'doc',w:500},
@@ -736,7 +758,7 @@ const GAMES = [
   ['Roblox', 'Sandbox', 'blocks', '#cbb8ff', 'A huge world of player-made games, from obbies to tycoons to hangouts.'],
   ['God of War', 'Action adventure', 'shield', '#ffb3d4', 'An epic journey through Greek and Norse myth with powerful combat and a big heart.'],
   ['GTA', 'Open world', 'car', '#a9d4ff', 'Heists, chaos and cruising around a huge city with no rules.']];
-const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','discord','games','weather','notes','radio','trash'];
+const DESK = ['about','ach','proj','exp','edu','linkedin','skills','contact','github','spotify','discord','games','weather','notes','terminal','radio','trash'];
 
 /* GitHub: a snapshot (Dec 3, 2026) shown until live data loads. Live data loads wherever the page is allowed to reach GitHub. */
 const GH_USER = 'SXRXSHARK';
@@ -862,6 +884,7 @@ function body(id) {
     <div class="quick"><button class="btn c-pink" data-open="ach">See achievements</button><button class="btn c-blue" data-open="proj">See projects</button><button class="btn c-violet" data-open="contact">Say hi</button></div>`;
   if (f.kind === 'github') { ghLive(); return githubBody(); }
   if (f.kind === 'notes') return notesBody();
+  if (f.kind === 'terminal') return termBody();
   if (f.kind === 'licard') return liBody();
   if (f.kind === 'games') return `<h2>games i love to play</h2><p>When I'm not studying or building robots, you'll probably find me in one of these.</p>
     <div class="shelf">${GAMES.map(([n, g, icon, c, d]) => `<article class="cart" style="--gc:${c}"><div class="cart-top"><svg aria-hidden="true"><use href="#g-${icon}"/></svg></div>
@@ -925,6 +948,7 @@ function openWin(id) {
   el.style.cssText = `left:${left}px;top:${Math.min(top, dh - 200)}px;width:${w}px;z-index:${++z}`;
   wins.appendChild(el);
   el.querySelectorAll('.cal').forEach(c => { c.scrollLeft = c.scrollWidth; });
+  if (f.kind === 'terminal') termInit(el);
   if (!small.matches) el.style.top = Math.max(10, Math.min(el.offsetTop, dh - el.offsetHeight - 10)) + 'px';
   const task = document.createElement('button');
   task.className = `task c-${f.c}`; task.textContent = f.name; task.dataset.task = id;
@@ -1444,6 +1468,172 @@ renderPins();
 addEventListener('resize', () => {
   for (const [el, , k] of stickies) if (WP[k]) place(el, el.offsetLeft, el.offsetTop);
   document.querySelectorAll('.pin').forEach(el => place(el, el.offsetLeft, el.offsetTop));
+});
+
+/* ---------- guest counter: one shared count, each browser counted once ---------- */
+const GUESTS = {ns:'sxrxshark-pixel-nook', key:'guests', n:null};
+async function loadGuests() {
+  let counted = false;
+  try { counted = localStorage.getItem('guest-counted') === '1'; } catch (e) {}
+  try {
+    const r = await fetch(`https://abacus.jasoncameron.dev/${counted ? 'get' : 'hit'}/${GUESTS.ns}/${GUESTS.key}`);
+    if (!r.ok) throw 0;
+    const j = await r.json(), v = Number(j.value);
+    if (!Number.isFinite(v)) throw 0;
+    GUESTS.n = v;
+    if (!counted) try { localStorage.setItem('guest-counted', '1'); } catch (e) {}
+    const g = $('#guests');
+    $('#gnum').textContent = v.toLocaleString();
+    $('#gword').textContent = v === 1 ? 'guest has visited' : 'guests have visited';
+    g.hidden = false;
+  } catch (e) { /* counter unavailable: keep the pill hidden */ }
+}
+loadGuests();
+
+/* ---------- terminal ---------- */
+const T0 = Date.now();
+const TERM = {hist:[], hi:0};
+const tline = (el, parts) => {
+  const d = document.createElement('div'); d.className = 'ln';
+  (Array.isArray(parts) ? parts : [[parts]]).forEach(([t, c]) => { const s = document.createElement('span'); if (c) s.className = c; s.textContent = t; d.appendChild(s); });
+  el.appendChild(d);
+};
+const prompt = () => [['sara', 'tp'], ['@', 'tm'], ['pixel-nook', 'th'], [':~$ ', 'tv']];
+const allItems = () => Object.keys(FS).filter(k => FS[k].name);
+const findItem = q => {
+  q = (q || '').toLowerCase().replace(/\/$/, '');
+  if (!q) return null;
+  return allItems().find(k => FS[k].name.toLowerCase() === q || k === q)
+    || allItems().find(k => FS[k].name.toLowerCase().startsWith(q))
+    || allItems().find(k => FS[k].name.toLowerCase().includes(q));
+};
+const walk = id => (FS[id].kids || []).flatMap(k => FS[k].kind === 'folder' ? walk(k) : [k]);
+const CMDS = {
+  help: 'show this list', whoami: 'who is sara?', about: 'a little intro', ls: 'list files (try: ls projects)',
+  cat: 'read a file (try: cat about_me.txt)', open: 'open any app or file (try: open games)', projects: 'every project at a glance',
+  skills: 'what i work with', contact: 'how to reach me', socials: 'all my links', games: 'games i love', weather: 'the sky in new york',
+  guests: 'how many guests have visited', neofetch: 'system info, but cute', catsay: 'a kitty says something', tea: 'take a break',
+  date: 'today\'s date and time', echo: 'repeat after me', theme: 'theme light or theme dark', history: 'commands you typed',
+  sleep: 'put sara.os to sleep', clear: 'clear the screen', exit: 'close the terminal'
+};
+function termBody() {
+  return `<div class="term" data-term><div class="tout" aria-live="polite"></div>
+    <label class="trow"><span class="tps"><span class="tp">sara</span><span class="tm">@</span><span class="th">pixel-nook</span><span class="tv">:~$</span></span>
+    <input class="tin" data-tin autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command, then press Enter"></label></div>`;
+}
+function termInit(win) {
+  const out = win.querySelector('.tout');
+  tline(out, [['sara.os terminal ', 'tp'], ['v2.0', 'tm'], [' (lofi edition)', 'tv']]);
+  tline(out, [['welcome! type ', ''], ['help', 'ty'], [' to see what i can do, or ', ''], ['neofetch', 'ty'], [' for a cute surprise ♡', '']]);
+  tline(out, '');
+  setTimeout(() => { const i = win.querySelector('.tin'); if (i) i.focus({preventScroll:true}); }, 60);
+}
+function catText(out, id) {
+  const f = FS[id];
+  if (f.kind === 'folder') { tline(out, [[`cat: ${f.name} is a folder. try `, ''], [`ls ${f.name}`, 'ty']]); return; }
+  if (f.kind === 'link') { tline(out, [[`${f.name} → `, ''], [f.href, 'th']]); return; }
+  if (f.kind === 'about') { tline(out, [[ME.full, 'tp']]); tline(out, ME.bio); return; }
+  if (f.kind === 'skills') { SKILLS.forEach(([g, l]) => tline(out, [[`${g}: `, 'tp'], [l.join(', ')]])); return; }
+  if (f.kind === 'contact') { CMDS_RUN.contact(out); return; }
+  if (f.kind === 'item') {
+    tline(out, [[f.t, 'tp']]);
+    if (f.when || f.where) tline(out, [[[f.when, f.where].filter(Boolean).join(', '), 'tm']]);
+    tline(out, f.what);
+    (f.pts || []).forEach(p => tline(out, [['  ✦ ', 'tv'], [p]]));
+    if (f.tags && f.tags.length) tline(out, [[`  #${f.tags.join(' #')}`, 'th']]);
+    return;
+  }
+  tline(out, [[`cat: can't read ${f.name} here, but you can `, ''], [`open ${f.name}`, 'ty']]);
+}
+const CMDS_RUN = {
+  help: out => { tline(out, [['commands', 'tp']]); Object.entries(CMDS).forEach(([c, d]) => tline(out, [[`  ${c.padEnd(10)}`, 'ty'], [d, 'tm']])); tline(out, [['tip: press tab to autocomplete, ↑ ↓ for history', 'tv']]); },
+  whoami: out => tline(out, [['sara anurag somani', 'tp'], [': cs master\'s student @ nyu tandon, robotics + hardware nerd, professional late-night driver ♡']]),
+  about: out => { tline(out, ME.bio); tline(out, [['psst: ', 'tm'], ['cat about_me.txt', 'ty'], [' for the full story', 'tm']]); },
+  ls: (out, a) => {
+    const id = a ? findItem(a) : null;
+    if (a && (!id || FS[id].kind !== 'folder')) { tline(out, [[`ls: ${a}: not a folder`, 'tp']]); return; }
+    const list = id ? FS[id].kids : DESK;
+    tline(out, list.map(k => [FS[k].name + (FS[k].kind === 'folder' ? '/' : '') + '   ', FS[k].kind === 'folder' ? 'th' : FS[k].kind === 'item' ? '' : 'ty']));
+  },
+  cat: (out, a) => { const id = findItem(a); if (!a) tline(out, [['usage: cat <file>', 'tm']]); else if (!id) tline(out, [[`cat: ${a}: no such file`, 'tp']]); else catText(out, id); },
+  open: (out, a) => {
+    const alias = {linkedin:'li_card', resume:'about'}, id = alias[(a || '').toLowerCase()] || findItem(a);
+    if (!a) { tline(out, [['usage: open <name>', 'tm']]); return; }
+    if (!id) { tline(out, [[`open: couldn't find ${a}`, 'tp']]); return; }
+    if (FS[id].kind === 'link') { const w = window.open(FS[id].href, '_blank', 'noopener'); tline(out, [[w === null ? 'here you go: ' : 'opening ', ''], [FS[id].href, 'th']]); return; }
+    tline(out, [['opening ', ''], [FS[id].name, 'ty'], [' ✦', 'tv']]); openWin(id);
+  },
+  projects: out => { tline(out, [['projects', 'tp']]); walk('proj').forEach(k => tline(out, [['  ✦ ', 'tv'], [FS[k].t || FS[k].name], [`  (${FS[k].name})`, 'tm']])); tline(out, [['read one with ', 'tm'], ['cat <name>', 'ty']]); },
+  skills: out => SKILLS.forEach(([g, l]) => tline(out, [[`${g}: `, 'tp'], [l.join(', ')]])),
+  contact: out => { tline(out, [['email   ', 'ty'], [ME.email]]); ME.links.forEach(([n, u, t]) => tline(out, [[`${n.toLowerCase().padEnd(8)}`, 'ty'], [u, 'th']])); },
+  socials: out => CMDS_RUN.contact(out),
+  games: out => { tline(out, [['games i love', 'tp']]); GAMES.forEach(([n, g]) => tline(out, [['  ▸ ', 'tv'], [n], [`  ${g.toLowerCase()}`, 'tm']])); },
+  weather: out => {
+    if (!WX.data) { tline(out, [['the weather service is unreachable right now ☁', 'tm']]); return; }
+    const c = WX.data.current;
+    tline(out, [[`${PLACE.name}: `, 'tp'], [`${deg(c.temperature_2m)}°${WX.unit}, ${KINDS[kindOf(c.weather_code)].toLowerCase()}`], [`, feels like ${deg(c.apparent_temperature)}°`, 'tm']]);
+  },
+  guests: out => tline(out, GUESTS.n == null ? [['the guest counter is napping right now', 'tm']] : [['♡ ', 'tp'], [`${GUESTS.n.toLocaleString()} ${GUESTS.n === 1 ? 'guest has' : 'guests have'} visited sara's pixel nook`]]),
+  neofetch: out => {
+    const up = Math.max(1, Math.round((Date.now() - T0) / 60000));
+    const wx = WX.data ? `${deg(WX.data.current.temperature_2m)}°${WX.unit} ${KINDS[kindOf(WX.data.current.weather_code)].toLowerCase()}` : 'cozy indoors';
+    const art = ['   /\\_/\\   ', '  ( -.- )  ', '   > ^ <   ', '  /  ♡  \\  ', ' (__)_(__) ', '           ', '           ', '           ', '           '];
+    const info = [['sara', '@pixel-nook'], ['os', 'sara.os 2.0 lofi edition'], ['host', 'nyu tandon, new york'], ['uptime', `${up} min`], ['shell', 'cozysh'],
+      ['theme', 'pink, blue & violet'], ['music', SPOT.embedName || 'lofi radio'], ['weather', wx], ['guests', GUESTS.n == null ? 'a few lovely ones' : GUESTS.n.toLocaleString()]];
+    info.forEach(([k, v], i) => tline(out, i === 0 ? [[art[i], 'tp'], [k, 'tp'], [v, 'th']] : [[art[i], 'tp'], [`${k}: `, 'ty'], [v]]));
+    tline(out, [[' '.repeat(11)], ['███', 'tp'], ['███', 'th'], ['███', 'tv'], ['███', 'ty'], ['███', 'tg']]);
+  },
+  catsay: (out, a) => {
+    const msg = (a || 'meow! hire sara ♡').slice(0, 40);
+    [` ${'_'.repeat(msg.length + 2)}`, `< ${msg} >`, ` ${'-'.repeat(msg.length + 2)}`, '    \\   /\\_/\\', '     \\ ( o.o )', '        > ^ <'].forEach(l => tline(out, [[l, 'tp']]));
+  },
+  tea: out => { tline(out, [['( ˘▽˘)っ♨ ', 'ty'], ['here\'s a warm cup of tea. take a breath, you\'re doing great.']]); },
+  date: out => tline(out, new Date().toLocaleString([], {weekday:'long', month:'long', day:'numeric', hour:'numeric', minute:'2-digit'})),
+  echo: (out, a) => tline(out, a || ''),
+  theme: (out, a) => {
+    const t = (a || '').toLowerCase();
+    if (t !== 'light' && t !== 'dark') { tline(out, [['usage: theme light | theme dark', 'tm']]); return; }
+    theme = t; applyTheme(); try { localStorage.setItem('theme', theme); } catch (e) {}
+    tline(out, [[`switched to ${t} mode ✦`, 'tv']]);
+  },
+  history: out => TERM.hist.forEach((h, i) => tline(out, [[`${String(i + 1).padStart(3)}  `, 'tm'], [h]])),
+  sleep: out => { tline(out, [['goodnight… z z Z', 'tv']]); setTimeout(() => sleepNow(true), 500); },
+  sudo: out => tline(out, [['nice try! sara.os runs on good vibes only ✨', 'tp']]),
+  rm: out => tline(out, [['absolutely not. everything here is precious ♡', 'tp']]),
+  cd: out => tline(out, [['this desktop is too cozy for cd. try ', ''], ['ls', 'ty'], [' or ', ''], ['open <name>', 'ty']]),
+  hello: out => tline(out, [['hi there! ', 'tp'], ['thanks for stopping by ♡ type '], ['help', 'ty'], [' to explore']]),
+  exit: () => { setTimeout(() => closeWin('terminal'), 150); }
+};
+CMDS_RUN.hi = CMDS_RUN.hello; CMDS_RUN.hey = CMDS_RUN.hello;
+function termRun(win, raw) {
+  const out = win.querySelector('.tout'), cmd = raw.trim();
+  tline(out, [...prompt(), [raw]]);
+  if (cmd) { TERM.hist.push(cmd); TERM.hi = TERM.hist.length; }
+  const [c, ...rest] = cmd.split(/\s+/), arg = rest.join(' '), name = (c || '').toLowerCase();
+  if (!name) {}
+  else if (name === 'clear' || name === 'cls') out.innerHTML = '';
+  else if (CMDS_RUN[name]) CMDS_RUN[name](out, arg);
+  else tline(out, [[`command not found: ${c}. try `, ''], ['help', 'ty'], [' ♡', 'tp']]);
+  const bd = win.querySelector('.bd'); bd.scrollTop = bd.scrollHeight;
+}
+document.addEventListener('keydown', e => {
+  const i = e.target.closest && e.target.closest('[data-tin]'); if (!i) return;
+  const win = i.closest('.win');
+  if (e.key === 'Enter') { e.preventDefault(); termRun(win, i.value); i.value = ''; }
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    e.preventDefault(); if (!TERM.hist.length) return;
+    TERM.hi = Math.min(TERM.hist.length, Math.max(0, TERM.hi + (e.key === 'ArrowUp' ? -1 : 1)));
+    i.value = TERM.hist[TERM.hi] || '';
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    const parts = i.value.split(' ');
+    if (parts.length === 1) { const m = Object.keys(CMDS).filter(c => c.startsWith(parts[0].toLowerCase())); if (m.length === 1) i.value = m[0] + ' '; else if (m.length) tline(win.querySelector('.tout'), m.join('   ')); }
+    else { const q = parts.slice(1).join(' ').toLowerCase(), m = allItems().map(k => FS[k].name).filter(n => n.toLowerCase().startsWith(q)); if (m.length === 1) i.value = `${parts[0]} ${m[0]}`; else if (m.length) tline(win.querySelector('.tout'), m.join('   ')); }
+  }
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-term]'); if (!t || window.getSelection().toString()) return;
+  const i = t.querySelector('.tin'); if (i) i.focus({preventScroll:true});
 });
 
 /* spotify desktop widget */
